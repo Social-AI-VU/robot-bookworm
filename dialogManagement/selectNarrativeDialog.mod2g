@@ -1,0 +1,20 @@
+use '../util/*.pl' as knowledge.
+use '../minidialogs/*.pl' as knowledge.
+use '../minidialogs/chitchat/*.pl' as knowledge.
+use '../minidialogs/co_creation/*.pl' as knowledge.
+use '../minidialogs/functional/*.pl' as knowledge.
+use '../minidialogs/math/*.pl' as knowledge.
+use '../minidialogs/narrative/*.pl' as knowledge.
+use '../minidialogs/util/*.pl' as knowledge.
+use '../agent_actions' as actionspec.
+
+order=linear.
+
+module selectNarrativeDialog(Thread, Pos, RemainingSessionElements) {
+			if bel(minidialog(Minidialog, [type=narrative, thread=Thread, position=Pos]),
+				dependencies(Minidialog, Dependencies), matchesDepencencies(Dependencies))
+				then insert(selectedMinidialog(Minidialog, RemainingSessionElements)).
+			
+			if bel(minidialog(Minidialog, [type=narrative, thread=Thread, position=Pos]), not(dependencies(Minidialog, _)))
+				then insert(selectedMinidialog(Minidialog, RemainingSessionElements)).
+}

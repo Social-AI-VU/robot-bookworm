@@ -1,0 +1,66 @@
+use '../util/*.pl' as knowledge.
+use '../minidialogs/*.pl' as knowledge.
+use '../minidialogs/chitchat/*.pl' as knowledge.
+use '../minidialogs/co_creation/*.pl' as knowledge.
+use '../minidialogs/functional/*.pl' as knowledge.
+use '../minidialogs/math/*.pl' as knowledge.
+use '../minidialogs/narrative/*.pl' as knowledge.
+use '../minidialogs/util/*.pl' as knowledge.
+use '../agent_actions' as actionspec.
+
+module handleMemoryData(Key, Value) {
+
+	if bel(Value \= 'None', Key \= 'DialogHistory', Key \= 'NarrativeHistory', Key \= 'MoveHistory', Key \= 'TopicsOfInterest', waitingForMemoryData(Key), userModel(UserModel)) then {
+		% import user model data (except led data)
+		if bel(not(waitingForMemoryLed(Key)), updateUserModel(Key, Value, UserModel, NewUserModel))
+			then delete(userModel(UserModel)) + insert(userModel(NewUserModel)). 
+		
+		% import user led data
+		if bel(waitingForMemoryLed(Key), string_to_nested_list(Value, LedAnim), 
+				updateUserModel(Key, LedAnim, UserModel, NewUserModel))
+			then delete(userModel(UserModel), waitingForMemoryLed(Key)) + insert(userModel(NewUserModel)).
+	}
+	
+	% import dialog history
+	if bel(Value \= 'None', Key = 'DialogHistory', waitingForMemoryData('DialogHistory')) then 
+	{
+		if bel(dialogHistory(History), term_string(NewHistory, Value))
+			then delete(dialogHistory(History)) + insert(dialogHistory(NewHistory)).
+		if bel(not(waitingForMemoryData('NarrativeHistory')), not(waitingForMemoryData('MoveHistory')), 
+				not(waitingForMemoryData('TopicsOfInterest')), waitingForHistory)
+			then delete(waitingForHistory).
+	}
+		
+	% import narrative history
+	if bel(Value \= 'None', Key = 'NarrativeHistory', waitingForMemoryData('NarrativeHistory')) then 
+	{
+		if bel(narrativeHistory(History))
+			then delete(narrativeHistory(History)) + insert(narrativeHistory(Value)).
+		if bel(not(waitingForMemoryData('DialogHistory')), not(waitingForMemoryData('MoveHistory')),
+				not(waitingForMemoryData('TopicsOfInterest')), waitingForHistory)
+			then delete(waitingForHistory).
+	}
+	
+	% import move history
+	if bel(Value \= 'None', Key = 'MoveHistory', waitingForMemoryData('MoveHistory')) then 
+	{
+		if bel(moveHistory(History))
+			then delete(moveHistory(History)) + insert(moveHistory(Value)).
+		if bel(not(waitingForMemoryData('NarrativeHistory')), not(waitingForMemoryData('DialogHistory')), 
+				not(waitingForMemoryData('TopicsOfInterest')), waitingForHistory)
+			then delete(waitingForHistory).
+	}
+	
+	% import topics of interest
+	if bel(Value \= 'None', Key = 'TopicsOfInterest', waitingForMemoryData('TopicsOfInterest')) then 
+	{
+		if bel(topicsOfInterest(Topics), importTopicsOfInterest(Value, ToI))
+			then delete(topicsOfInterest(Topics)) + insert(topicsOfInterest(ToI)).
+		if bel(not(waitingForMemoryData('DialogHistory')), not(waitingForMemoryData('NarrativeHistory')), 
+				not(waitingForMemoryData('MoveHistory')), waitingForHistory)
+			then delete(waitingForHistory).
+	}
+	
+	% release key if not data could be imported
+	if bel(waitingForMemoryData(Key)) then delete(waitingForMemoryData(Key)).
+}

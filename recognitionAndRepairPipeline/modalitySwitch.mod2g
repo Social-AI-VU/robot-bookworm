@@ -1,0 +1,19 @@
+use '../util/*.pl' as knowledge.
+use '../minidialogs/*.pl' as knowledge.
+use '../minidialogs/chitchat/*.pl' as knowledge.
+use '../minidialogs/co_creation/*.pl' as knowledge.
+use '../minidialogs/functional/*.pl' as knowledge.
+use '../minidialogs/math/*.pl' as knowledge.
+use '../minidialogs/narrative/*.pl' as knowledge.
+use '../minidialogs/util/*.pl' as knowledge.
+use '../agent_actions' as actionspec.
+
+order=linearall.
+
+module modalitySwitch(Minidialog, Move, NewModality) {
+	if bel(getModalitySwitchResponse(Minidialog, Move, NewModality, Response)) then say(Response).
+	
+	if bel(modalityCounter(ModCount), currentInputModality(OldModality), currentAttempt(CurrentAttempt), NewModCount is ModCount + 1) 
+		then delete(currentInputModality(OldModality), modalityCounter(ModCount), currentAttempt(CurrentAttempt), waitingForAnswer, started) 
+			+ insert(start, currentInputModality(NewModality), modalityCounter(NewModCount), currentAttempt(1)).
+}

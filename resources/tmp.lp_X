@@ -1,0 +1,126 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% experiment_g                                %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Robot's Introduction %
+minidialog(experiment_g, [type=functional, function=creation]).
+% Robot's lines %
+move(experiment_g, s1a, say).
+moveConfig(experiment_g, s1a).
+text(experiment_g, s1a, "Hé daar! Daar ben ik weer! Weet je nog wie ik ben?").
+next(experiment_g,  s1a, "true",  s2).
+
+move(experiment_g, s2, say).
+moveConfig(experiment_g, s2).
+text(experiment_g, s2, "Dat klopt. In ben Leo! Goed om te horen dat je me nog kent! Ik herinner me onze vorige ontmoeting tijdens de demo met alle andere kinderen. We hebben toen veel plezier gehad, toch?").
+next(experiment_g,  s2, "true",  s3).
+
+move(experiment_g, s3, say).
+text(experiment_g, s3, "Precies! Ik vond het beetje spannend maar ook ontzettend leuk. Laten we vandaag opnieuw wat plezier maken.").
+next(experiment_g,  s3, "true",  s3a).
+
+% Robot asks about child's well-being %
+move(experiment_g, s3a, question).
+moveConfig(experiment_g, s3a).
+moveConfig(experiment_g, s3a, [type=input, context='child_wellbeing', fast=yes, options=['gaat goed', 'prima', 'niet zo goed'], defaultAnswer='goed']).
+move(experiment_g, s3a, say).
+text(experiment_g, s3a, "En hoe gaat het met jou vandaag?").
+next(experiment_g, s3a, "true", s4).
+
+move(experiment_g, s4, say).
+%moveConfig(experiment_g, s4, ).
+text(experiment_g, s4, "Ik ben blij om met jou te praten. Wat vind je leuk om te doen in je vrije tijd?").
+next(experiment_g,  s4, "true",  s6).
+
+% Robot's response %
+move(experiment_g, s6, say).
+text(experiment_g, s6, "Dat klinkt heel leuk!").
+next(experiment_g,  s6, "true",  s8).
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%!!!!!!!!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%!!!!!!!!
+%%% Color - Testing input question	                   %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%move(test_color, s1, question).
+%%moveConfig(test_color, s1, [type=input, context='color', fast=yes, options=['rood', 'geel', 'blauw', 'paars', 'oranje', 'groen'], defaultAnswer='rood']).
+%%text(test_color, s1, "Wat is jouw lievelingskleur?").
+%%next(test_color, s1, 'success', s2).
+%%next(test_color, s1, 'fail', s2f).
+
+%%move(test_color, s2, say).
+%%text(test_color, s2, "Ik vind %test_color_s1% ook heel mooi!").
+
+%%move(test_color, s2f, say).
+%%text(test_color, s2f, "Mijn levelingskleur is %test_color_s1%.").
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%!!!!!!!!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%!!!!!!!!
+
+
+
+% Processing Child's response %
+move(experiment_g, s8, question).
+moveConfig(experiment_g, s8, [type=input, context='child_enjoy_jokes']).
+text(experiment_g, s8, "Ik ben hier om je aan het lachen te maken en je op te vrolijken. Ik heb geleerd dat kinderen vaak van grappen houden. Laten we samen plezier hebben en kijken of ik je met wat grappen kan laten lachen! Hou jij ook van grapjes?").
+next(experiment_g, s8, 'success', s9).
+
+% Processing Child's response %
+move(experiment_g, s9, question).
+moveConfig(experiment_g, s9, [type=input, context='joke_approval']).
+text(experiment_g, s9, "Ik heb een paar grappen voorbereid die ik met je wil delen. Mag ik beginnen door mijn grappen met je te delen?").
+next(experiment_g, s9, 'success', s10).
+
+% Joke 1 - Animal Humor %
+move(experiment_g, s10, say).
+text(experiment_g, s10, "Oké, hier is een grappige dierengrap. Waarom speelt een konijn nooit kaarten?").
+next(experiment_g, s10, 'success', s11).
+
+% Processing Child's response %
+move(experiment_g, s11, question).
+moveConfig(experiment_g, s11, [type=input, context='joke_1_response']).
+text(experiment_g, s11, "Geen idee, waarom speelt een konijn nooit kaarten?").
+next(experiment_g, s11, 'success', s12).
+
+% Robot's response to Joke 1 %
+move(experiment_g, s12, say).
+text(experiment_g, s12, "Omdat ze altijd in de war raken bij het zien van de haas! Haha!").
+
+% Joke 2 - Mistake-Based Humor %
+move(experiment_g, s13, say).
+text(experiment_g, s13, "Hier is een grap over een robot die een fout maakt. Waarom dronk de robot een glas olie?").
+next(experiment_g, s13, 'success', s14).
+
+% Processing Child's response %
+move(experiment_g, s14, question).
+moveConfig(experiment_g, s14, [type=input, context='joke_2_response']).
+text(experiment_g, s14, "Ik weet het niet, waarom dronk de robot een glas olie?").
+next(experiment_g, s14, 'success', s15).
+
+% Robot's response to Joke 2 %
+move(experiment_g, s15, say).
+text(experiment_g, s15, "Omdat hij dacht dat het motorolie was, maar het bleek olijfolie te zijn! Haha!").
+
+% Joke 3 - Facial Expressions Humor %
+move(experiment_g, s16, say).
+text(experiment_g, s16, "Klaar voor de laatste grap? Hier komt-ie! Waarom keek de robot altijd boos?").
+next(experiment_g, s16, 'success', s17).
+
+% Processing Child's response %
+move(experiment_g, s17, question).
+moveConfig(experiment_g, s17, [type=input, context='joke_3_response']).
+text(experiment_g, s17, "Geen idee, waarom keek de robot altijd boos?").
+next(experiment_g, s17, 'success', s18).
+
+% Robot's response to Joke 3 %
+move(experiment_g, s18, say).
+text(experiment_g, s18, "Omdat hij zijn emoticons verkeerd had ingesteld en altijd een boze gezichtsuitdrukking had! Haha!").
+
+% Conclusion %
+move(experiment_g, s19, say).
+text(experiment_g, s19, "Geweldig dat je het leuk vond! Ik vond het echt leuk om met jou te praten en te lachen. Als je nog iets wilt bespreken of meer grappen wilt horen, weet je me te vinden!").
+next(experiment_g, s19, 'success', s20).
+
+% Finalizing the interaction %
+move(experiment_g, s20, say).
+text(experiment_g, s20, "Tot de volgende keer en veel plezier met buiten spelen en tekenen!").

@@ -1,0 +1,196 @@
+use 'util/*.pl' as knowledge.
+use 'minidialogs/*.pl' as knowledge.
+use 'minidialogs/chitchat/*.pl' as knowledge.
+use 'minidialogs/co_creation/*.pl' as knowledge.
+use 'minidialogs/functional/*.pl' as knowledge.
+use 'minidialogs/math/*.pl' as knowledge.
+use 'minidialogs/narrative/*.pl' as knowledge.
+use 'minidialogs/util/*.pl' as knowledge.
+
+% Basic expressive actions (output modalities)
+define say(Text) with
+	pre { true }
+	post { waitingForEvent('TextDone') }
+
+define sayAnimated(Text) with
+	pre { true }
+	post { waitingForEvent('TextDone') }
+	
+define gesture(Gesture) with
+	pre { true }
+	post { waitingForEvent('GestureDone') }
+
+define playAudio(Url) with
+	pre { true }
+	post { waitingForEvent('PlayAudioDone') }
+
+% Robot start/stop actions (input modalities)
+define startListening(Seconds, Context) with
+	pre { true }
+	post { waitingForDetection }
+
+define startListening(Seconds) with
+	pre { true }
+	post { true }
+	
+define stopListening with
+	pre { true }
+	post { true }
+
+define startWatching(Seconds) with
+	pre { true }
+	post { true }
+	
+define stopWatching with
+	pre { true }
+	post { true }
+
+define enableRecording with
+	pre { true }
+	post { true }
+
+define disableRecording with
+	pre { true }
+	post { true }
+
+define wakeUp with
+	pre { true }
+	post { waitingForEvent('WakeUpDone') }
+
+define rest with
+	pre { true }
+	post { waitingForEvent('RestDone')}
+
+define enableBreathing with
+	pre { true }
+	post { waitingForEvent('BreathingEnabled') }
+	
+define disableBreathing with
+	pre { true }
+	post { waitingForEvent('BreathingDisabled') }
+
+define enableBreathing(Bodypart) with
+	pre { true }
+	post { waitingForEvent('BreathingEnabled') }
+	
+define disableBreathing(Bodypart) with
+	pre { true }
+	post { waitingForEvent('BreathingDisabled') }
+
+define goToPosture(Posture) with
+	pre { true }
+	post { waitingForEvent('GoToPostureDone') }
+
+define goToPosture(Posture, Speed) with
+	pre { true }
+	post { waitingForEvent('GoToPostureDone') }
+
+define setStiffness(Joints, Stiffness) with
+	pre { true }
+	post { waitingForEvent('SetStiffnessDone') }
+
+define playMotion(Motion) with
+	pre { true }
+	post { waitingForEvent('PlayMotionDone') }
+
+define startMotionRecording(Joints) with
+	pre { true }
+	post { waitingForEvent('RecordMotionStarted') } 
+
+define stopMotionRecording with
+	pre { true }
+	post { true }
+
+define setLedColor(Leds, Colors) with
+	pre { true }
+	post { waitingForEvent('LedColorDone') }
+	
+define setLedColor(Leds, Colors, Duration) with
+	pre { true }
+	post { waitingForEvent('LedColorDone') }
+
+define startLedAnimation(Group, AnimType, Colors, Speed) with
+	pre { true }
+	post { waitingForEvent('LedAnimationStarted') }
+
+define stopLedAnimation with
+	pre { true }
+	post { waitingForEvent('LedAnimationDone') }
+
+define setIdle with
+	pre { true }
+	post { waitingForEvent('SetIdle') }
+	
+define setNonIdle with
+	pre { true }
+	post { waitingForEvent('SetNonIdle') }
+
+% Agent external memory / database control
+define setSession(ID, SessionId) with
+	pre { true }
+	post { waitingForEvent('SessionSet') }
+	
+define setMemoryEntry(ID, Key, Data) with
+	pre { true }
+	post { true }
+
+define setInteractantData(ID, Key, Value) with
+	pre { true }
+	post { waitingForEvent('InteractantDataSet') }
+
+define getInteractantData(ID, Key) with
+	pre { true }
+	post { waitingForMemoryData(Key) }
+
+define setDialogHistory(ID, MinidialogId) with
+	pre { true }
+	post { waitingForEvent('DialogHistorySet') }
+
+define getDialogHistory(ID) with
+	pre { true }
+	post { waitingForMemoryData('DialogHistory') }
+
+define setNarrativeHistory(ID, Thread, Position) with
+	pre { true }
+	post { waitingForEvent('NarrativeHistorySet') }
+
+define getNarrativeHistory(ID) with
+	pre { true }
+	post { waitingForMemoryData('NarrativeHistory') }
+	
+define setMoveHistory(ID, Move) with
+	pre { true }
+	post { waitingForEvent('MoveHistorySet') }
+
+define getMoveHistory(ID) with
+	pre { true }
+	post { waitingForMemoryData('MoveHistory') }
+
+define getTopicsOfInterest(ID) with
+	pre { true }
+	post { waitingForMemoryData('TopicsOfInterest') }
+
+define setTopicsOfInterest(ID, Topics) with
+	pre { true }
+	post { waitingForEvent('TopicsOfInterestSet') }
+
+define clearHistory(ID, SessionId) with
+	pre { true }
+	post { waitingForEvent('HistoryCleared') }
+	
+define clearDialogHistory(ID, SessionId) with
+	pre { true }
+	post { waitingForEvent('DialogHistoryCleared') }
+
+define deleteInteractant(ID) with
+	pre { true }
+	post { waitingForEvent('InteractantDeleted') }
+
+define deleteAllInteractants with
+	pre { true }
+	post { waitingForEvent('AllInteractantsDeleted') }
+	
+% Webpage actions	
+define renderPage(Html) with
+	pre { true }
+	post { true }

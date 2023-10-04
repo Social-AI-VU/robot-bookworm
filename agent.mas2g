@@ -1,0 +1,15 @@
+use 'util/sic-eis-connector.jar' as environment with
+		server='localhost',
+		flowkey='util/dialogflow_keyfile.json',
+		flowagent='growup-lena-rtcu',
+		flowlang='nl-NL'.
+		
+define agent_core as agent {
+	use agent_init as init.
+	use agent_events as event.
+	use agent_main as main.
+}
+
+launchpolicy{
+	when * launch agent_core.
+}
