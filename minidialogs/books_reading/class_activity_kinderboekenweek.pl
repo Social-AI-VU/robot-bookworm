@@ -65,6 +65,66 @@ text(bookworm_class_elm3, s5, "End teacher interaction.").
 %%%   [Element 4 - asking the class about reading preferences]
 
 %%%   [Element 5 - personal story of Nao books reading]
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%   [Element 5 - personal story of how Nao became a booksworm.]
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% “Mag ik nu vertellen waarom ik hier ben?”
+% … klas reageert..
+% “Lang geleden woonde ik in de schitterende tech stad Technodam.”
+%“Ik kon dansen, zingen, grappen maken - en zelfs elektronische koekjes bakken. Maar ik las nooit boeken.”
+%“Ik zei altijd: 'Waarom lezen als je kunt downloaden? Of computerspelletjes spelen!'”
+%“Ik geloofde dat boeken gewoon 'een stel saaie pagina's waren'.”
+%“En bovendien was ik gewoon niet echt goed in lezen. Ik vond dat gewoon lastig.”
+%“Totdat ik op een dag had afgesproken in de bibliotheek met Siri, mijn kletsende tablet vriendin.”
+%“Zie hield wel van boeken.”5
+%“Maar in plaats van te lezen, liet ik mijn moonwalk dansmoves aan Siri zien.”
+%“Het ging een beetje mis. Ik struikelde over mijn eigen voeten en landde boven op een oud, stoffig boek met een versleten leren kaft”
+%“Anders dan de strakke en glanzende e-boeken, was dit boek tastbaar, met pagina's om om te slaan.”
+%“Het boek ging open en het voelde alsof ik door een magische deur naar een betoverende wereld ging. Kun je je voorstellen? Een robot zoals ik, verdiept in een boek!”
+%“In het begin las ik langzaam.”
+%“De letters wilden me niet helpen en vormden moeilijk woorden.”
+%“Maar naarmate ik verder las, werden de letters vriendelijker.”
+%“En de woorden toonden piraten, feeën en een krokodil die een wekker had ingeslikt
+%En ik las en las totdat Siri me aanraakte en zei: 'Leo, het is nacht'. Je hebt de hele dag gelezen! We moeten onze batterijen opladen. Waarom komen we morgen terug en lezen dan verder!'"
+%“En sinds die dag kon ik niet wachten om weer naar de bibliotheek te gaan.
+%"En weet je wat? Sinds ik ben begonnen met het lezen van boeken, vond Siri me ook veel leuker en knapper. 
+%"En geloof het of niet, mijn grappen zijn nu veel beter geworden!"
+move(bookworm_class_7_elm5, s1, say).
+text(bookworm_class_7_elm5, s1, "Mag ik nu vertellen waarom ik hier ben?").
+next(bookworm_class_7_elm5, s1, "true", s2).
+
+move(bookworm_class_7_elm5, s2, listen).  % Assuming we want to "listen" to the classroom reaction
+next(bookworm_class_7_elm5, s2, "true", s3).
+
+move(bookworm_class_7_elm5, s3, say).
+text(bookworm_class_7_elm5, s3, "Lang geleden woonde ik in de schitterende tech stad Technodam.").
+next(bookworm_class_7_elm5, s3, "true", s4).
+
+move(bookworm_class_7_elm5, s4, say).
+text(bookworm_class_7_elm5, s4, "Ik kon dansen, zingen, grappen maken - en zelfs elektronische koekjes bakken. Maar ik las nooit boeken.").
+next(bookworm_class_7_elm5, s4, "true", s5).
+
+move(bookworm_class_7_elm5, s5, say).
+text(bookworm_class_7_elm5, s5, "Ik zei altijd: 'Waarom lezen als je kunt downloaden? Of computerspelletjes spelen!'").
+next(bookworm_class_7_elm5, s5, "true", s6).
+
+move(bookworm_class_7_elm5, s6, say).
+text(bookworm_class_7_elm5, s6, "Ik geloofde dat boeken gewoon 'een stel saaie pagina's waren'.").
+next(bookworm_class_7_elm5, s6, "true", s7).
+
+move(bookworm_class_7_elm5, s7, say).
+text(story_reading, s7, "En bovendien was ik gewoon niet echt goed in lezen. Ik vond dat gewoon lastig.").
+next(story_reading, s7, "true", s8).
+
+move(bookworm_class_7_elm5, s8, say).
+text(bookworm_class_7_elm5, s8, "Totdat ik op een dag had afgesproken in de bibliotheek met Siri, mijn kletsende tablet vriendin.").
+next(bookworm_class_7_elm5, s8, "true", s9).
+
+% ... And so on for each line of the story, until the end.
+
+move(bookworm_class_7_elm5, s20, say).
+text(bookworm_class_7_elm5, s20, "En geloof het of niet, mijn grappen zijn nu veel beter geworden!").
+next(bookworm_class_7_elm5, s20, "true", sY).
 
 %%%   [Element 6 - quiz about the book]
 move(bookworm_class_elm6, s1, say).

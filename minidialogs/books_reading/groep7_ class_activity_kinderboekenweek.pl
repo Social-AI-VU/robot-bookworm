@@ -11,7 +11,7 @@ next(bookworm_class_7_elm1, s1, "true",  s2).
 
 move(bookworm_class_7_elm1, s2, say).
 anim(bookworm_class_7_elm1, s2, file, 'resources/gestures/wave1.json').
-leds(bookworm_class_7_elm1,  s2, reset).
+leds(bookworm_class_7_elm1, s2, reset).
 next(bookworm_class_7_elm1, s2, "true",  s3).
 
 move(bookworm_class_7_elm1, s3, say).
@@ -101,16 +101,112 @@ next(bookworm_class_7_elm3, s4, "fail", s5).
 move(bookworm_class_7_elm3, s5, say).
 text(bookworm_class_7_elm3, s5, "Dat klinkt als een heel interessant boek!” Bedankt voor het delen!").
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%   [Element 4 - asking the class about reading preferences]
+%%%   [Element 4 - asking the class about reading preferences] OPTIONAL
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+%“Steek je hand op als je lezen leuk vind”
+%“Steek je hand op als je lezen niet zo leuk vind”
+
+%“Wie leest er nu een boek”
+%* point to a few children and ask them which book they are reading and what they like about it.
+%“Steek je hand op als je het wel wat lijkt als Leo met jou het boek bespreekt”
+%* point to a few children and ask them why?
+%“Wie lijkt het helemaal niks?”
+%* ask them why not.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 5 - personal story of how Nao became a booksworm.]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+minidialog(bookworm_class_7_elm5, [type=classwide, function=nao_reader]).
 
+move(bookworm_class_7_elm5, s1, question).
+moveConfig(bookworm_class_7_elm5, s1, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(bookworm_class_7_elm5, s1, "Mag ik nu vertellen waarom ik hier ben?").
+next(bookworm_class_7_elm3, s1, "success", s3).
+next(bookworm_class_7_elm3, s1, "fail", s3).
 
-%%%   [Element 6 - quiz about the book]
+move(bookworm_class_7_elm5, s3, say).
+text(bookworm_class_7_elm5, s3, "Lang geleden woonde ik in de schitterende tech stad Technodam.").
+next(bookworm_class_7_elm5, s3, "true", s4).
+
+move(bookworm_class_7_elm5, s4, say).
+text(bookworm_class_7_elm5, s4, "Ik kon dansen, zingen, grappen maken - en zelfs elektronische koekjes bakken. Maar ik las nooit boeken.").
+next(bookworm_class_7_elm5, s4, "true", s5).
+
+move(bookworm_class_7_elm5, s5, say).
+text(bookworm_class_7_elm5, s5, "Ik zei altijd: 'Waarom lezen als je kunt downloaden? Of computerspelletjes spelen!'").
+next(bookworm_class_7_elm5, s5, "true", s6).
+
+move(bookworm_class_7_elm5, s6, say).
+text(bookworm_class_7_elm5, s6, "Ik geloofde dat boeken gewoon 'een stel saaie pagina's waren'.").
+next(bookworm_class_7_elm5, s6, "true", s7).
+
+move(bookworm_class_7_elm5, s7, say).
+text(story_reading, s7, "En bovendien was ik gewoon niet echt goed in lezen. Ik vond dat gewoon lastig.").
+next(story_reading, s7, "true", s8).
+
+move(bookworm_class_7_elm5, s8, say).
+text(bookworm_class_7_elm5, s8, "Totdat ik op een dag had afgesproken in de bibliotheek met Siri, mijn leuke tablet-vriendin.").
+next(bookworm_class_7_elm5, s8, "true", s9).
+
+move(bookworm_class_7_elm5, s9, say).
+text(bookworm_class_7_elm5, s9, "Zij hield wel van boeken.").
+next(bookworm_class_7_elm5, s9, "true", s10).
+
+move(bookworm_class_7_elm5, s10, say).
+text(bookworm_class_7_elm5, s10, "Maar in plaats van te lezen, liet ik mijn moonwalk dansmoves aan Siri zien.").
+next(bookworm_class_7_elm5, s10, "true", s11).
+
+move(bookworm_class_7_elm5, s11, say).
+text(bookworm_class_7_elm5, s11, "Het ging een beetje mis. Ik struikelde over mijn eigen voeten en landde boven op een oud, stoffig boek met een versleten leren kaft.").
+next(bookworm_class_7_elm5, s11, "true", s12).
+
+move(bookworm_class_7_elm5, s12, say).
+text(bookworm_class_7_elm5, s12, "Anders dan de strakke en glanzende e-boeken, was dit boek tastbaar, met pagina's om om te slaan.").
+next(bookworm_class_7_elm5, s12, "true", s13).
+
+move(bookworm_class_7_elm5, s13, say).
+text(bookworm_class_7_elm5, s13, "Het boek ging open en het voelde alsof ik door een magische deur naar een betoverende wereld ging. Kun je je voorstellen? Een robot zoals ik, verdiept in een boek!").
+next(bookworm_class_7_elm5, s13, "true", s14).
+
+move(bookworm_class_7_elm5, s14, say).
+text(bookworm_class_7_elm5, s14, "In het begin las ik langzaam.").
+next(bookworm_class_7_elm5, s14, "true", s15).
+
+move(bookworm_class_7_elm5, s15, say).
+text(bookworm_class_7_elm5, s15, "De letters wilden me niet helpen en vormden moeilijk woorden.").
+next(bookworm_class_7_elm5, s15, "true", s16).
+
+move(bookworm_class_7_elm5, s16, say).
+text(bookworm_class_7_elm5, s16, "Maar naarmate ik verder las, werden de letters vriendelijker.").
+next(bookworm_class_7_elm5, s16, "true", s17).
+
+move(bookworm_class_7_elm5, s17, say).
+text(bookworm_class_7_elm5, s17, "En de woorden toonden piraten, feeën en een krokodil die een wekker had ingeslikt.").
+next(bookworm_class_7_elm5, s17, "true", s18).
+
+move(bookworm_class_7_elm5, s18, say).
+text(bookworm_class_7_elm5, s18, "En ik las en las totdat Siri me aanraakte en zei: 'Leo, het is nacht'. Je hebt de hele dag gelezen! We moeten onze batterijen opladen. Waarom komen we morgen terug en lezen dan verder!'").
+next(bookworm_class_7_elm5, s18, "true", s19).
+
+move(bookworm_class_7_elm5, s19, say).
+text(bookworm_class_7_elm5, s19, "En sinds die dag kon ik niet wachten om weer naar de bibliotheek te gaan.").
+next(bookworm_class_7_elm5, s19, "true", s20).
+
+move(bookworm_class_7_elm5, s20, say).
+text(bookworm_class_7_elm5, s20, "En weet je wat? Sinds ik ben begonnen met het lezen van boeken, vond Siri me ook veel leuker en knapper.").
+next(bookworm_class_7_elm5, s20, "true", s21).
+
+move(bookworm_class_7_elm5, s21, say).
+text(bookworm_class_7_elm5, s21, "En geloof het of niet, mijn grappen zijn nu veel beter geworden!").
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%   [Element 6 - quiz about the book] - OPTIONAL
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 move(bookworm_class_7_elm6, s1, say).
 text(bookworm_class_7_elm6, s1, "Bla bla krokodil met klok").
 next(bookworm_class_7_elm6, s1, "true",  s2).
@@ -146,4 +242,28 @@ text(bookworm_class_7_elm6, s3fail, "Het is Peter Pan.").
 leds(bookworm_class_7_elm6, s3fail, reset).
 next(bookworm_class_7_elm6, s3fail, "true",  s4).
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 7 - conclusion]
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+move(bookworm_class_7_elm7, s1, say).
+text(bookworm_class_7_elm7, s1, "Ik ben hier vooral om mijn liefde voor boeken en het plezier van lezen met jullie te delen.").
+next(bookworm_class_7_elm7, s1, "true",  s2).
+
+move(bookworm_class_7_elm7, s2, question).
+moveConfig(bookworm_class_7_elm7, s2, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(bookworm_class_7_elm7, s2, "Kinderen, zou het leuk zijn om gesprekjes met mij te hebben en samen boeken te lezen??").
+next(bookworm_class_7_elm7, s2, "success", s3).
+next(bookworm_class_7_elm7, s2, "fail", s3).
+
+move(bookworm_class_7_elm7, s3, say).
+text(bookworm_class_7_elm7, s3, "Geweldig. Dan ga ik naar de bibliotheek en begin ik me voor te bereiden op onze toekomstige boekreis. Ik kan niet wachten om samsamen nieuwe verhalen te ontdekken!").
+next(bookworm_class_7_elm7, s3, "true",  s4).
+
+move(humor_creation_demo, s4, say).
+text(humor_creation_demo,  s4, "Nu ga ik jullie uitzwaiien en wensen jullie veel success met alle activiteiten vandaag. Dag!").
+anim(humor_creation_demo,  s4, file, 'resources/gestures/wave1.json').
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
