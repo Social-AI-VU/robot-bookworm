@@ -95,4 +95,3 @@ next(bookworm_individual,  s13ja3, "true",  s14).
 move(bookworm_individual, s13nee1, say).
 text(bookworm_individual,  s13nee1, "Dan raad ik de Robot van de Rommelmarkt aan.").
 next(bookworm_individual,  s13nee1, "true",  s14).
-

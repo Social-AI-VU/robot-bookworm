@@ -67,5 +67,39 @@ text(demo_intro_elm3, s5, "End teacher interaction.").
 %%%   [Element 5 - personal story of Nao books reading]
 
 %%%   [Element 6 - quiz about the book]
+move(demo_intro_elm6, s1, say).
+text(demo_intro_elm6, s1, "Bla bla krokodil met klok").
+next(demo_intro_elm6, s1, "true",  s2).
+
+move(demo_intro_elm6, s2, say).
+text(demo_intro_elm6, s2, "Weet je over welk boek ik het heb").
+moveConfig(demo_intro_elm6, s2, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
+leds(demo_intro_elm6, s2, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
+next(demo_intro_elm6, s2, "correct", s3).
+next(demo_intro_elm6, s2, "incorrect", s2hint2).
+
+move(demo_intro_elm6, s2hint2, say).
+text(demo_intro_elm6, s2hint2, "Hint1").
+moveConfig(demo_intro_elm6, s2hint2, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
+leds(demo_intro_elm6, s2hint2, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
+next(demo_intro_elm6, s2hint2, "correct", s3).
+next(demo_intro_elm6, s2hint2, "incorrect", s2hint3).
+
+move(demo_intro_elm6, s2hint3, say).
+text(demo_intro_elm6, s2hint3, "Hint2").
+moveConfig(demo_intro_elm6, s2hint3, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
+leds(demo_intro_elm6, s2hint2, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
+next(demo_intro_elm6, s2hint3, "correct", s3).
+next(demo_intro_elm6, s2hint3, "incorrect", s3fail).
+
+move(demo_intro_elm6, s3, say).
+text(demo_intro_elm6, s3, "Ja Peter Pan!").
+leds(demo_intro_elm6, s3, reset).
+next(demo_intro_elm6, s3, "true",  s4).
+
+move(demo_intro_elm6, s3fail, say).
+text(demo_intro_elm6, s3fail, "Het is Peter Pan.").
+leds(demo_intro_elm6, s3fail, reset).
+next(demo_intro_elm6, s3fail, "true",  s4).
 
 %%%   [Element 7 - conclusion]
