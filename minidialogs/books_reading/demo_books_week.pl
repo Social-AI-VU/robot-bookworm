@@ -1,11 +1,71 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%   Demo for project kickoff during Kinderboekenweek for project%%%
+%%%   Classwide/Plenary activity for project kickoff during Kinderboekenweek for project%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-minidialog(books_demo_intro, [type=functional, function=creation]).
 
-move(books_demo_intro, s1, say).
-text(books_demo_intro,  s1, "Hallo lieve groep %group_level%!. Wat leuk dat ik jullie vandaag mag ontmoeten!”).
-anim(books_demo_intro,  s2, file, 'resources/gestures/wave1.json').
-leds(books_demo_intro,  s2, reset).
-next(books_demo_intro,  s1, "true",  s2).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%   [Element 1 - class greeting]
+minidialog(demo_intro_elm1, [type=classwide, function=greeting]).
+move(demo_intro_elm1, s1, say).
+text(demo_intro_elm1, s1, "Hallo lieve groep XXX . Wat leuk dat ik jullie vandaag mag ontmoeten!").
+next(demo_intro_elm1, s1, "true",  s2).
 
+move(demo_intro_elm1, s2, say).
+anim(demo_intro_elm1, s2, file, 'resources/gestures/wave1.json').
+leds(humor_creation_demo,  s2, reset).
+next(demo_intro_elm1, s2, "true",  s3).
+
+move(demo_intro_elm1, s3, question).
+moveConfig(demo_intro_elm1, s3, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(demo_intro_elm1, s3, "Vorig jaar hebben wij TBC.").
+next(demo_intro_elm1, s3, "success", s4).
+next(demo_intro_elm1, s3, "fail", s4).
+
+move(demo_intro_elm1, s3, say).
+text(demo_intro_elm1, s3, "End greeting.").
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%   [Element 2 - engaging with the teacher]
+minidialog(demo_intro_elm2, [type=classwide, function=teacher_greeting]).
+move(demo_intro_elm2, s1, say).
+text(demo_intro_elm2, s1, "En mag ik vragen of de leraar naar me toe komt om gedag te zeggen?").
+next(demo_intro_elm2, s1, "true",  s2).
+
+move(demo_intro_elm2, s2, say).
+text(demo_intro_elm2, s2, "End greeting.").
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%   [Element 3 - interviewing the teacher]
+minidialog(demo_intro_elm3, [type=classwide, function=teacher_chat]).
+
+move(demo_intro_elm3, s1, question).
+moveConfig(demo_intro_elm3, s1, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(demo_intro_elm3, s1, "Juffrouw Danique, mag ik een vraag stellen?").
+next(demo_intro_elm3, s1, "success", s2).
+next(demo_intro_elm3, s1, "fail", s2).
+
+move(demo_intro_elm3, s2, say).
+anim(demo_intro_elm3, s2, file, 'resources/gestures/one_finger_up.json').
+leds(demo_intro_elm3,  s2, reset).
+next(demo_intro_elm3, s2, "true",  s3).
+
+move(demo_intro_elm3, s3, question).
+moveConfig(demo_intro_elm3, s3, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(demo_intro_elm3, s3, "Houd je van boeken lezen?").
+next(demo_intro_elm3, s3, "success", s4).
+next(demo_intro_elm3, s3, "fail", s4).
+
+move(demo_intro_elm3, s4, question).
+moveConfig(demo_intro_elm3, s4, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(demo_intro_elm3, s4, "Houd je van boeken lezen?").
+next(demo_intro_elm3, s4, "success", s5).
+next(demo_intro_elm3, s4, "fail", s5).
+
+move(demo_intro_elm3, s5, say).
+text(demo_intro_elm3, s5, "End teacher interaction.").
+%%%   [Element 4 - asking the class about reading preferences]
+
+%%%   [Element 5 - personal story of Nao books reading]
+
+%%%   [Element 6 - quiz about the book]
+
+%%%   [Element 7 - conclusion]
