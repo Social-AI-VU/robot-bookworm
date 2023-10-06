@@ -11,7 +11,7 @@ next(bookworm_class_5_elm1, s1, "true",  s2).
 
 move(bookworm_class_5_elm1, s2, say).
 anim(bookworm_class_5_elm1, s2, file, 'resources/gestures/wave1.json').
-leds(humor_creation_demo,  s2, reset).
+leds(bookworm_class_5_elm1,  s2, reset).
 next(bookworm_class_5_elm1, s2, "true",  s3).
 
 move(bookworm_class_5_elm1, s3, question).

@@ -7,8 +7,8 @@
 %%% SESSION SETTINGS		    %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% User setting 		    %%%
-userId('222').
-localVariable(first_name, "Test").
+userId('999').
+localVariable(first_name, "Anna").
 localVariable(robot_name,"Leo").
 localVariable(operator_name, "Lena").
 localVariable(group_level, "5").
@@ -16,21 +16,11 @@ localVariable(teacher_name, "Dorothy").
 
 
 %%% Session settings		    %%%
-%multiSessionDesignId(test).
-
-%multiSessionDesignId(motion_creation).
-
-%multiSessionDesignId(experiment_1).
-%multiSessionDesignId(experiment_control).
-
-%multiSessionDesignId(experiment_groep_8).
-multiSessionDesignId(experiment_groep_7).
-%multiSessionDesignId(experiment_groep_6).
-
-%multiSessionDesignId(experiment_groep_5).
-
-%multiSessionDesignId(experiment_control).
-
+multiSessionDesignId(kinderboekenweek_individual). 
+%kinderboekenweek_groep5
+%kinderboekenweek_groep6
+%kinderboekenweek_groep7
+%kinderboekenweek_individual
 sessionId(1).
 
 %%% Memory settings		    %%%

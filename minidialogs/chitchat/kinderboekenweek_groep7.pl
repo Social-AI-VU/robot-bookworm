@@ -36,7 +36,7 @@ next(bookworm_class_7_elm1, s6, "true",  s7).
 
 move(bookworm_class_7_elm1, s7, say).
 text(bookworm_class_7_elm1, s7, "Last year I came here with Lena, and this time we also have Mike to join us. Mike and I had so many adventures together in the past, 
-I am very glad he is here with us today when we start a new journey.")
+I am very glad he is here with us today when we start a new journey.").
 %Point towards Mike?
 
 %% Mike takes over here
@@ -51,11 +51,11 @@ text(bookworm_class_7_elm2, s1, "Ik zou ook heel graag jullie nieuwe lerares wil
 next(bookworm_class_7_elm2, s1, "success", s2).
 next(bookworm_class_7_elm2, s1, "fail", s2).
 
-move(bookworm_class_7_elm2, s2 say).
+move(bookworm_class_7_elm2, s2, say).
 text(bookworm_class_7_elm2, s2, "En mag ik vragen of juf Danique naar me toe komt om even te kletsen?").
 next(bookworm_class_7_elm2, s2, "true",  s3).
 
-move(bookworm_class_7_elm2, s3 say).
+move(bookworm_class_7_elm2, s3, say).
 text(bookworm_class_7_elm2, s3, "Hallo! Leuk om te ontmoeten!").
 next(bookworm_class_7_elm2, s3, "true",  s4).
 
@@ -99,7 +99,7 @@ next(bookworm_class_7_elm3, s4, "success", s5).
 next(bookworm_class_7_elm3, s4, "fail", s5).
 
 move(bookworm_class_7_elm3, s5, say).
-text(bookworm_class_7_elm3, s5, "Dat klinkt als een heel interessant boek!” Bedankt voor het delen!").
+text(bookworm_class_7_elm3, s5, "Dat klinkt als een heel interessant boek! Bedankt voor het delen!").
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 4 - asking the class about reading preferences] OPTIONAL
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

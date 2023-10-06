@@ -4,15 +4,20 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% Example			                           %%%
+%%% Kinderboekenweek		                           %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%multiSessionDesign(file_name, [session_local_name_this]).
-%sessionDesign(session_local_name_this, [general_wakeup, mini_dialog_inside_session_file_name), general_rest]).
+multiSessionDesign(kinderboekenweek_individual, [kinderboekenweek_individual]).
+sessionDesign(kinderboekenweek_individual, [general_wakeup, kinderboekenweek_individual, general_rest]).
 
-%multiSessionDesign(experiment, [test_chocolate]).
-%sessionDesign(test_chocolate, [general_wakeup, experiment_1]).
-%sessionDesign(experiment_1, [general_wakeup, test_chocolate, experiment_g]).
-%sessionDesign(cocreation_1, [general_wakeup, humor_demo_young]).
+multiSessionDesign(kinderboekenweek_groep5, [kinderboekenweek_groep5]).
+sessionDesign(kinderboekenweek_groep5, [general_wakeup, bookworm_class_5_elm1, bookworm_class_5_elm2, general_rest]).
+
+multiSessionDesign(kinderboekenweek_groep6, [kinderboekenweek_groep6]).
+sessionDesign(kinderboekenweek_groep6, [general_wakeup, bookworm_class_elm1, general_rest]).
+
+multiSessionDesign(kinderboekenweek_groep7, [kinderboekenweek_groep7]).
+sessionDesign(kinderboekenweek_groep7, [general_wakeup, bookworm_class_7_elm1, bookworm_class_7_elm2, general_rest]).
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Test Suite			                           %%%
@@ -54,12 +59,12 @@
 %sessionDesign(motion_creation_1, [general_wakeup, create_motion, test_motion_file, general_rest]).
 
 % GROUP 7
-multiSessionDesign(experiment_groep_7, [experiment_this]).
+%multiSessionDesign(experiment_groep_7, [experiment_this]).
 %sessionDesign(experiment_this, [general_wakeup, group_7_joke_3_2, group_7_joke_3_3, group_7_joke_3_4, group_7_end]).
 %sessionDesign(experiment_this, [general_wakeup, group_7_joke_2, group_7_joke_2_2, group_7_joke_3_1, group_7_joke_3_2, group_7_joke_3_3, group_7_joke_3_4, group_7_end]).
 %sessionDesign(experiment_this, [general_wakeup, group_7_joke_3_1, group_7_joke_3_2, group_7_joke_3_3, group_7_joke_3_4]).
 %sessionDesign(experiment_this, [group_7_joke_1_1, group_7_joke_1_2, group_7_joke_2, group_7_joke_2_2, group_7_joke_3_1, group_7_joke_3_2, group_7_joke_3_3, group_7_joke_3_4, group7_end, general_rest]).
-sessionDesign(experiment_this, [general_wakeup, group_7_intro, group_7_joke_1_1, group_7_joke_1_2, group_7_joke_2, group_7_joke_2_2, group_7_joke_3_1, group_7_joke_3_2, group_7_joke_3_3, group_7_joke_3_4, group7_end, general_rest]).
+%sessionDesign(experiment_this, [general_wakeup, group_7_intro, group_7_joke_1_1, group_7_joke_1_2, group_7_joke_2, group_7_joke_2_2, group_7_joke_3_1, group_7_joke_3_2, group_7_joke_3_3, group_7_joke_3_4, group7_end, general_rest]).
 
 
 % GROUP 8
