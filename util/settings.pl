@@ -11,8 +11,8 @@ userId('999').
 localVariable(first_name, "Anna").
 localVariable(robot_name,"Leo").
 localVariable(operator_name, "Lena").
-localVariable(group_level, "5").
-localVariable(teacher_name, "Dorothy").
+localVariable(group_level, "7").
+localVariable(teacher_name, "Juf Danique").
 
 
 %%% Session settings		    %%%

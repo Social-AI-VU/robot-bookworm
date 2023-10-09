@@ -6,7 +6,7 @@
 %%%   [Element 1 - class greeting]
 minidialog(bookworm_class_7_elm1, [type=classwide, function=greeting]).
 move(bookworm_class_7_elm1, s1, say).
-text(bookworm_class_7_elm1, s1, "Hallo liefe groep 7! Wat leuk om al die bekende gezichten weer te zien.").
+text(bookworm_class_7_elm1, s1, "Hallo liefe groep %group_level%! Wat leuk om al die bekende gezichten weer te zien.").
 anim(bookworm_class_7_elm1, s1, file, 'resources/gestures/wave1.json').
 next(bookworm_class_7_elm1, s1, "true",  s3).
 
@@ -48,7 +48,7 @@ moveConfig(bookworm_class_7_elm2, s1, [eventListener=['resume'='RightBumperPress
 next(bookworm_class_7_elm2, s1, "resume", s2).
 
 move(bookworm_class_7_elm2, s2, say).
-text(bookworm_class_7_elm2, s2, "En mag ik vragen of Juf Danique naar me toe komt om even te kletsen?").
+text(bookworm_class_7_elm2, s2, "En mag ik vragen of %teacher_name% me toe komt om even te kletsen?").
 moveConfig(bookworm_class_7_elm2, s2, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(bookworm_class_7_elm2, s2, "resume", s3).
 
@@ -63,7 +63,7 @@ minidialog(bookworm_class_7_elm3, [type=classwide, function=teacher_chat]).
 
 move(bookworm_class_7_elm3, s1, question).
 moveConfig(bookworm_class_7_elm3, s1, [type=openend, context='answer_open']).
-text(bookworm_class_7_elm3, s1, "Juf Danique, mag ik een vraag stellen?").
+text(bookworm_class_7_elm3, s1, "%teacher_name%, mag ik een vraag stellen?").
 anim(bookworm_class_7_elm3, s1, file, 'resources/gestures/one_finger_up.json').
 next(bookworm_class_7_elm3, s1, "success", s3).
 next(bookworm_class_7_elm3, s1, "fail", s3).
@@ -103,7 +103,7 @@ moveConfig(bookworm_class_7_elm3, s5, [eventListener=['resume'='RightBumperPress
 next(bookworm_class_7_elm3, s5, "resume", s6).
 
 move(bookworm_class_7_elm3, s6, say).
-text(bookworm_class_7_elm3, s6, "Dat klinkt als een heel interessant boek! Bedankt voor het delen!").
+text(bookworm_class_7_elm3, s6, "Dat klinkt als een heel interessant boek! Bedankt voor het delen, %teacher_name% !").
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -6,7 +6,7 @@
 %%%   [Element 1 - class greeting]
 minidialog(bookworm_class_5_elm1, [type=classwide, function=greeting]).
 move(bookworm_class_5_elm1, s1, say).
-text(bookworm_class_5_elm1, s1, "Hallo lieve groep XXX . Wat leuk dat ik jullie vandaag mag ontmoeten!").
+text(bookworm_class_5_elm1, s1, "Hallo lieve groep %group_level%  . Wat leuk dat ik jullie vandaag mag ontmoeten!").
 next(bookworm_class_5_elm1, s1, "true",  s2).
 
 move(bookworm_class_5_elm1, s2, say).
