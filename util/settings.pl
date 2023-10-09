@@ -16,7 +16,9 @@ localVariable(teacher_name, "Dorothy").
 
 
 %%% Session settings		    %%%
-multiSessionDesignId(kinderboekenweek_individual). 
+%multiSessionDesignId(kinderboekenweek_individual).
+multiSessionDesignId(kinderboekenweek_groep7). 
+ 
 %kinderboekenweek_groep5
 %kinderboekenweek_groep6
 %kinderboekenweek_groep7
