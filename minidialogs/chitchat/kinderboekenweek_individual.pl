@@ -145,7 +145,7 @@ text(kinderboekenweek_individual,  s20ja1, "Super!").
 next(kinderboekenweek_individual,  s20ja1, "true",  s20ja2).
 
 move(kinderboekenweek_individual, s20ja2, say).
-text(kinderboekenweek_individual,  s20ja2, "Sla het boek open op pagina X en lees die bladzijde.").
+text(kinderboekenweek_individual,  s20ja2, "Sla het boek open op pagina 7 en lees die bladzijde.").
 next(kinderboekenweek_individual,  s20ja2, "true",  s20ja3).
 
 move(kinderboekenweek_individual, s20ja3, say).
@@ -164,29 +164,57 @@ text(kinderboekenweek_individual,  s20nee1, "Dan lees ik een stukje voor.").
 next(kinderboekenweek_individual,  s20nee1, "true",  s20nee2).
 
 move(kinderboekenweek_individual, s20nee2, say).
-text(kinderboekenweek_individual,  s20nee2, "Zo even tot hier.").
-next(kinderboekenweek_individual,  s20nee2, "true",  s21).
+text(kinderboekenweek_individual,  s20nee2, "De kinderen zaten aan hun witte tafels, allemaal met een koptelefoon op.").
+next(kinderboekenweek_individual,  s20nee2, "true",  s20nee3).
+
+move(kinderboekenweek_individual, s20nee3, say).
+text(kinderboekenweek_individual,  s20nee3, "Ze luisterden naar de centrale reken meester, die hun sommen opgaf").
+next(kinderboekenweek_individual,  s20nee3, "true",  s20nee4).
+
+move(kinderboekenweek_individual, s20nee4, say).
+text(kinderboekenweek_individual,  s20nee4, "Ze rekenden die uit door toetsen aan te slaan op de rekenmachientjes die voor hen stonden.").
+next(kinderboekenweek_individual,  s20nee4, "true",  s20nee5).
+
+move(kinderboekenweek_individual, s20nee5, say).
+text(kinderboekenweek_individual,  s20nee5, "Als het antwoord goed was, verscheen het het in blauwe cijfers op het scherm. Was het fout, dan waren de cijers oranje.").
+next(kinderboekenweek_individual,  s20nee5, "true",  s20nee6).
+
+move(kinderboekenweek_individual, s20nee6, say).
+text(kinderboekenweek_individual,  s20nee6, "Dat laatste gebeurde niet vaak, want de kinderen hoefden niets zelf uit te rekenen. Dat deden de machines.").
+next(kinderboekenweek_individual,  s20nee6, "true",  s20nee7).
+
+move(kinderboekenweek_individual, s20nee7, say).
+text(kinderboekenweek_individual,  s20nee7, "Maar ja, je kon altijd de verkeerde toets aanslaan.").
+next(kinderboekenweek_individual,  s20nee7, "true",  s20nee8).
+
+move(kinderboekenweek_individual, s20nee8, say).
+text(kinderboekenweek_individual,  s20nee8, "Zo even tot hier.").
+next(kinderboekenweek_individual,  s20nee8, "true",  s21).
 
 move(kinderboekenweek_individual, s21, say).
 text(kinderboekenweek_individual,  s21, "Vanmiddag als ik thuis ben ga ik gelijk verder lezen.").
 next(kinderboekenweek_individual,  s21, "true",  s22).
 
 move(kinderboekenweek_individual, s22, say).
-text(kinderboekenweek_individual,  s22, "Weet je, boeken kunnen ons naar zoveel verschillende plekken brengen, zelfs zonder dat we ons huis verlaten.").
+text(kinderboekenweek_individual,  s22, "Het klinkt wel een beetje als een saaie manier van rekenen, als je niets zelf meer hoeft uit te rekenen.").
 next(kinderboekenweek_individual,  s22, "true",  s23).
 
 move(kinderboekenweek_individual, s23, say).
-text(kinderboekenweek_individual,  s23, "En het beste is dat we elke keer iets nieuws kunnen ontdekken!").
+text(kinderboekenweek_individual,  s23, "Weet je, boeken kunnen ons naar zoveel verschillende plekken brengen, zelfs zonder dat we ons huis verlaten.").
 next(kinderboekenweek_individual,  s23, "true",  s24).
 
 move(kinderboekenweek_individual, s24, say).
-text(kinderboekenweek_individual,  s24, "Ik hoop dat je vele geweldige reizen zult hebben door de pagina's!").
+text(kinderboekenweek_individual,  s24, "En het beste is dat we elke keer iets nieuws kunnen ontdekken!").
 next(kinderboekenweek_individual,  s24, "true",  s25).
 
 move(kinderboekenweek_individual, s25, say).
-text(kinderboekenweek_individual,  s25, "Want elke keer dat je een boek opent, begint er een nieuw avontuur.").
+text(kinderboekenweek_individual,  s25, "Ik hoop dat je vele geweldige reizen zult hebben door de pagina's!").
 next(kinderboekenweek_individual,  s25, "true",  s26).
 
 move(kinderboekenweek_individual, s26, say).
-text(kinderboekenweek_individual,  s26, "Tot ziens, %first_name%, en blijf lezen met plezier!").
+text(kinderboekenweek_individual,  s26, "Want elke keer dat je een boek opent, begint er een nieuw avontuur.").
+next(kinderboekenweek_individual,  s26, "true",  s27).
+
+move(kinderboekenweek_individual, s27, say).
+text(kinderboekenweek_individual,  s27, "Tot ziens, %first_name%, en blijf lezen met plezier!").
 

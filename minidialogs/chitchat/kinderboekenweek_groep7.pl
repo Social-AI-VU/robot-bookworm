@@ -15,7 +15,7 @@ leds(bookworm_class_7_elm1, s2, reset).
 next(bookworm_class_7_elm1, s2, "true",  s3).
 
 move(bookworm_class_7_elm1, s3, say).
-text(bookworm_class_7_elm1, s3, "Jullie zijn allemaal zo veel gegroeid sinds de laatste keer dat ik jullie zag!")
+text(bookworm_class_7_elm1, s3, "Jullie zijn allemaal zo veel gegroeid sinds de laatste keer dat ik jullie zag!").
 %% hands up
 next(bookworm_class_7_elm1, s3, "true",  s4).
 
