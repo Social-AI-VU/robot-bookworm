@@ -17,7 +17,13 @@ next(bookworm_class_7_elm1, s2, "true",  s3).
 move(bookworm_class_7_elm1, s3, say).
 text(bookworm_class_7_elm1, s3, "Jullie zijn allemaal zo veel gegroeid sinds de laatste keer dat ik jullie zag!").
 %% hands up
-next(bookworm_class_7_elm1, s3, "true",  s4).
+next(bookworm_class_7_elm1, s3, "true",  s3a).
+
+move(bookworm_class_7_elm1, s3a, say).
+anim(bookworm_class_7_elm1, s3a, file, 'resources/gestures/arms_in_airs.json').
+leds(bookworm_class_7_elm1, s3a, reset).
+next(bookworm_class_7_elm1, s3a, "true",  s4).
+
 
 move(bookworm_class_7_elm1, s4, question).
 moveConfig(bookworm_class_7_elm1, s4, [type=openend, context='answer_open', inputModality=[speech=1]]).
@@ -108,19 +114,19 @@ minidialog(bookworm_class_7_elm4, [type=classwide, function=nao_reader]).
 
 move(bookworm_class_7_elm4, s1, question).
 moveConfig(bookworm_class_7_elm4, s1, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(bookworm_class_7_elm4, s1, "Nu ga ik nog wat vragen aan alle kinderen stelen. Steek je hand op als je lezen leuk vind").
+text(bookworm_class_7_elm4, s1, "Nu ga ik nog wat vragen aan alle kinderen stelen. Steek je hand op als je lezen leuk vind!").
 next(bookworm_class_7_elm4, s1, "success", s2).
 next(bookworm_class_7_elm4, s1, "fail", s2).
 
 move(bookworm_class_7_elm4, s2, question).
 moveConfig(bookworm_class_7_elm4, s2, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(bookworm_class_7_elm4, s2, "Steek je hand op als je lezen niet zo leuk vind").
+text(bookworm_class_7_elm4, s2, "Steek je hand op als je lezen niet zo leuk vind!").
 next(bookworm_class_7_elm4, s2, "success", s3).
 next(bookworm_class_7_elm4, s2, "fail", s3).
 
 move(bookworm_class_7_elm4, s3, question).
 moveConfig(bookworm_class_7_elm4, s3, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(bookworm_class_7_elm4, s3, "Wie leest er nu een boek").
+text(bookworm_class_7_elm4, s3, "En wie leest er nu een boek?").
 next(bookworm_class_7_elm4, s3, "success", s4).
 next(bookworm_class_7_elm4, s3, "fail", s4).
 
@@ -128,7 +134,7 @@ next(bookworm_class_7_elm4, s3, "fail", s4).
 
 move(bookworm_class_7_elm4, s4, question).
 moveConfig(bookworm_class_7_elm4, s4, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(bookworm_class_7_elm4, s4, "Steek je hand op als je het wel wat lijkt als Leo met jou het boek bespreekt").
+text(bookworm_class_7_elm4, s4, "Steek je hand op als je het wel leuk lijkt als een robot zoals ik met jou het boek bespreekt?").
 next(bookworm_class_7_elm4, s4, "success", s5).
 next(bookworm_class_7_elm4, s4, "fail", s5).
 
@@ -137,13 +143,17 @@ next(bookworm_class_7_elm4, s4, "fail", s5).
 move(bookworm_class_7_elm4, s5, question).
 moveConfig(bookworm_class_7_elm4, s5, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(bookworm_class_7_elm4, s5, "Wie lijkt het helemaal niks?").
-next(bookworm_class_7_elm4, s5, "success", s8).
-next(bookworm_class_7_elm4, s5, "fail", s8).
-
-%% * ask them why not
+next(bookworm_class_7_elm4, s5, "success", s6).
+next(bookworm_class_7_elm4, s5, "fail", s6).
 
 move(bookworm_class_7_elm4, s6, say).
-text(bookworm_class_7_elm4, s6, "Dat klinkt als een heel interessant boek! Bedankt voor het delen!").
+anim(bookworm_class_7_elm4, s6, file, 'resources/gestures/surprised.json').
+leds(bookworm_class_7_elm4, s6, reset).
+next(bookworm_class_7_elm4, s6, "true",  s7).
+
+%% * ask them why not
+move(bookworm_class_7_elm4, s7, say).
+text(bookworm_class_7_elm4, s7, "Nou, ik hoop dat ik kan het voor iedereen stukje leuker maken!").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 5 - personal story of how Nao became a booksworm.]
@@ -157,7 +167,7 @@ next(bookworm_class_7_elm5, s1, "success", s3).
 next(bookworm_class_7_elm5, s1, "fail", s3).
 
 move(bookworm_class_7_elm5, s3, say).
-text(bookworm_class_7_elm5, s3, "Lang geleden woonde ik in de schitterende tech stad Technodam.").
+text(bookworm_class_7_elm5, s3, "Prima! Hier komt mijn verhaal. Lang geleden woonde ik in de schitterende tech stad Technodam.").
 next(bookworm_class_7_elm5, s3, "true", s4).
 
 move(bookworm_class_7_elm5, s4, say).
@@ -213,7 +223,7 @@ text(bookworm_class_7_elm5, s16, "Maar naarmate ik verder las, werden de letters
 next(bookworm_class_7_elm5, s16, "true", s17).
 
 move(bookworm_class_7_elm5, s17, say).
-text(bookworm_class_7_elm5, s17, "En de woorden toonden piraten, feeën en een krokodil die een wekker had ingeslikt.").
+text(bookworm_class_7_elm5, s17, "En de woorden toonden piraten, enfeeën. En ook nog een krokodil die een wekker had ingeslikt.").
 next(bookworm_class_7_elm5, s17, "true", s18).
 
 move(bookworm_class_7_elm5, s18, say).
@@ -239,18 +249,18 @@ text(bookworm_class_7_elm5, s21, "En geloof het of niet, mijn grappen zijn nu ve
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 move(bookworm_class_7_elm6, s1, say).
-text(bookworm_class_7_elm6, s1, "Bla bla krokodil met klok").
+text(bookworm_class_7_elm6, s1, "Dat was mijn verhaal over mijn aller eerste lievelingsboek!").
 next(bookworm_class_7_elm6, s1, "true",  s2).
 
 move(bookworm_class_7_elm6, s2, say).
-text(bookworm_class_7_elm6, s2, "Weet je over welk boek ik het heb").
+text(bookworm_class_7_elm6, s2, "Weten jullie misschien over welk boek ik het heb? Wie kun het raden?").
 moveConfig(bookworm_class_7_elm6, s2, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
 leds(bookworm_class_7_elm6, s2, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
 next(bookworm_class_7_elm6, s2, "correct", s3).
 next(bookworm_class_7_elm6, s2, "incorrect", s2hint2).
 
 move(bookworm_class_7_elm6, s2hint2, say).
-text(bookworm_class_7_elm6, s2hint2, "Dit verhaal speelt zich af in een magisch land waar kinderen nooit opgroeien.").
+text(bookworm_class_7_elm6, s2hint2, "Dit verhaal speelt zich af in een magisch land waar kinderen nooit opgroeien. Weet ieman het?").
 moveConfig(bookworm_class_7_elm6, s2hint2, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
 leds(bookworm_class_7_elm6, s2hint2, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
 next(bookworm_class_7_elm6, s2hint2, "correct", s3).
@@ -264,21 +274,25 @@ next(bookworm_class_7_elm6, s2hint3, "correct", s3).
 next(bookworm_class_7_elm6, s2hint3, "incorrect", s3fail).
 
 move(bookworm_class_7_elm6, s3, say).
-text(bookworm_class_7_elm6, s3, "Ja Peter Pan, geschreven door James Barrie!").
+text(bookworm_class_7_elm6, s3, "Ja!  Het is inderdaat boek 'Piter Pan', geschreven door James Barrie!").
 leds(bookworm_class_7_elm6, s3, reset).
 next(bookworm_class_7_elm6, s3, "true",  s4).
 
 move(bookworm_class_7_elm6, s3fail, say).
-text(bookworm_class_7_elm6, s3fail, "Het is Peter Pan, geschreven door James Barrie.").
+text(bookworm_class_7_elm6, s3fail, "Mijn aller eerste lievelingsboek is Piter Pan, geschreven door James Barrie.").
 leds(bookworm_class_7_elm6, s3fail, reset).
 next(bookworm_class_7_elm6, s3fail, "true",  s4).
+
+move(bookworm_class_7_elm6, s4, say).
+text(bookworm_class_7_elm6, s4, "En nu hou ik echt veel van boeken lezen.").
+leds(bookworm_class_7_elm6, s4, reset).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 7 - conclusion]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 move(bookworm_class_7_elm7, s1, say).
-text(bookworm_class_7_elm7, s1, "Ik ben hier vooral om mijn liefde voor boeken en het plezier van lezen met jullie te delen.").
+text(bookworm_class_7_elm7, s1, "En daarom ben hier vooral naar jullie toe gekomen om mijn liefde voor boeken en het plezier van lezen met jullie te delen.").
 next(bookworm_class_7_elm7, s1, "true",  s2).
 
 move(bookworm_class_7_elm7, s2, question).
