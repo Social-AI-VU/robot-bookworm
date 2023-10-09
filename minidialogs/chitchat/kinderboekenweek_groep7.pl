@@ -15,7 +15,8 @@ leds(bookworm_class_7_elm1, s2, reset).
 next(bookworm_class_7_elm1, s2, "true",  s3).
 
 move(bookworm_class_7_elm1, s3, say).
-text(bookworm_class_7_elm1, s3, "Jullie zijn allemaal zo veel gegroeid sinds de laatste keer dat ik jullie zag!").
+text(bookworm_class_7_elm1, s3, "Jullie zijn allemaal zo veel gegroeid sinds de laatste keer dat ik jullie zag!")
+%% hands up
 next(bookworm_class_7_elm1, s3, "true",  s4).
 
 move(bookworm_class_7_elm1, s4, question).
@@ -94,7 +95,7 @@ next(bookworm_class_7_elm3, s4, "fail", s5).
 move(bookworm_class_7_elm3, s5, question).
 moveConfig(bookworm_class_7_elm3, s5, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(bookworm_class_7_elm3, s5, "Waar ging het over?").
-next(bookworm_class_7_elm3, s5, "success", s5).
+next(bookworm_class_7_elm3, s5, "success", s6).
 next(bookworm_class_7_elm3, s5, "fail", s6).
 
 move(bookworm_class_7_elm3, s6, say).
@@ -107,7 +108,7 @@ minidialog(bookworm_class_7_elm4, [type=classwide, function=nao_reader]).
 
 move(bookworm_class_7_elm4, s1, question).
 moveConfig(bookworm_class_7_elm4, s1, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(bookworm_class_7_elm4, s1, "Steek je hand op als je lezen leuk vind").
+text(bookworm_class_7_elm4, s1, "Nu ga ik nog wat vragen aan alle kinderen stelen. Steek je hand op als je lezen leuk vind").
 next(bookworm_class_7_elm4, s1, "success", s2).
 next(bookworm_class_7_elm4, s1, "fail", s2).
 
