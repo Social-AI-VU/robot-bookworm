@@ -103,15 +103,46 @@ text(bookworm_class_7_elm3, s6, "Dat klinkt als een heel interessant boek! Bedan
 %%%   [Element 4 - asking the class about reading preferences] OPTIONAL
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%“Steek je hand op als je lezen leuk vind”
-%“Steek je hand op als je lezen niet zo leuk vind”
+minidialog(bookworm_class_7_elm4, [type=classwide, function=nao_reader]).
 
-%“Wie leest er nu een boek”
-%* point to a few children and ask them which book they are reading and what they like about it.
-%“Steek je hand op als je het wel wat lijkt als Leo met jou het boek bespreekt”
-%* point to a few children and ask them why?
-%“Wie lijkt het helemaal niks?”
-%* ask them why not.
+move(bookworm_class_7_elm4, s1, question).
+moveConfig(bookworm_class_7_elm4, s1, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(bookworm_class_7_elm4, s1, "Steek je hand op als je lezen leuk vind").
+next(bookworm_class_7_elm4, s1, "success", s2).
+next(bookworm_class_7_elm4, s1, "fail", s2).
+
+move(bookworm_class_7_elm4, s2, question).
+moveConfig(bookworm_class_7_elm4, s2, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(bookworm_class_7_elm4, s2, "Steek je hand op als je lezen niet zo leuk vind").
+next(bookworm_class_7_elm4, s2, "success", s3).
+next(bookworm_class_7_elm4, s2, "fail", s3).
+
+move(bookworm_class_7_elm4, s3, question).
+moveConfig(bookworm_class_7_elm4, s3, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(bookworm_class_7_elm4, s3, "Wie leest er nu een boek").
+next(bookworm_class_7_elm4, s3, "success", s4).
+next(bookworm_class_7_elm4, s3, "fail", s4).
+
+%% * point to a few children and ask them which book they are reading and what they like about it.").
+
+move(bookworm_class_7_elm4, s4, question).
+moveConfig(bookworm_class_7_elm4, s4, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(bookworm_class_7_elm4, s4, "Steek je hand op als je het wel wat lijkt als Leo met jou het boek bespreekt").
+next(bookworm_class_7_elm4, s4, "success", s5).
+next(bookworm_class_7_elm4, s4, "fail", s5).
+
+%% * point to a few children and ask them why?
+
+move(bookworm_class_7_elm4, s5, question).
+moveConfig(bookworm_class_7_elm4, s5, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(bookworm_class_7_elm4, s5, "Wie lijkt het helemaal niks?").
+next(bookworm_class_7_elm4, s5, "success", s8).
+next(bookworm_class_7_elm4, s5, "fail", s8).
+
+%% * ask them why not
+
+move(bookworm_class_7_elm4, s6, say).
+text(bookworm_class_7_elm4, s6, "Dat klinkt als een heel interessant boek! Bedankt voor het delen!").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 5 - personal story of how Nao became a booksworm.]
