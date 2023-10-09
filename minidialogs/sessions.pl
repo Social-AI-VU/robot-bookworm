@@ -16,7 +16,7 @@ multiSessionDesign(kinderboekenweek_groep6, [kinderboekenweek_groep6]).
 sessionDesign(kinderboekenweek_groep6, [general_wakeup, bookworm_class_elm1, general_rest]).
 
 multiSessionDesign(kinderboekenweek_groep7, [kinderboekenweek_groep7]).
-sessionDesign(kinderboekenweek_groep7, [general_wakeup, bookworm_class_7_elm3, bookworm_class_7_elm4, bookworm_class_7_elm5, bookworm_class_7_elm6, bookworm_class_7_elm7, general_rest]).
+sessionDesign(kinderboekenweek_groep7, [general_wakeup, bookworm_class_7_elm5, bookworm_class_7_elm6, bookworm_class_7_elm7, general_rest]).
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
