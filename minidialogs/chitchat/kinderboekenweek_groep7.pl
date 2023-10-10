@@ -16,7 +16,7 @@ text(bookworm_class_7_elm1, s3, "Jullie zijn allemaal zo veel gegroeid sinds de 
 next(bookworm_class_7_elm1, s3, "true",  s4).
 
 move(bookworm_class_7_elm1, s3a, say).
-anim(bookworm_class_7_elm1, s3a, file, 'resources/gestures/surprised').
+anim(bookworm_class_7_elm1, s3a, file, 'resources/gestures/surprised.json').
 leds(bookworm_class_7_elm1, s3a, reset).
 next(bookworm_class_7_elm1, s3a, "true",  s4).
 
@@ -154,7 +154,11 @@ next(bookworm_class_7_elm5, s1, "resume", s3).
 move(bookworm_class_7_elm5, s3, say).
 text(bookworm_class_7_elm5, s3, "Prima! Hier komt mijn verhaal. Lang geleden woonde ik in de schitterende tech stad, Techno-dam.").
 next(bookworm_class_7_elm5, s3, "true", s4).
-%techno mus
+
+move(bookworm_class_7_elm5, s7, say).
+audio(bookworm_class_7_elm5,  s7, file, 'resources/audio/techno_macarena.wav').
+anim(bookworm_class_7_elm5, s7, 'resources/gestures/I_am_a_robot.json').
+next(bookworm_class_7_elm5, s7, "true", s8).
 
 move(bookworm_class_7_elm5, s4, say).
 text(bookworm_class_7_elm5, s4, "Ik kon dansen, zingen, grappen maken, en zelfs elektronische koekjes bakken. Maar ik las nooit boeken.").
@@ -170,8 +174,9 @@ next(bookworm_class_7_elm5, s6, "true", s7).
 
 move(bookworm_class_7_elm5, s7, say).
 text(bookworm_class_7_elm5, s7, "En bovendien was ik niet echt goed in lezen. Ik vond dat gewoon lastig.").
+anim(bookworm_class_7_elm5, s7, 'resources/gestures/head_down.json').
 next(bookworm_class_7_elm5, s7, "true", s8).
-%%TODO: add gesture
+%%TODO: add sign
 
 move(bookworm_class_7_elm5, s8, say).
 text(bookworm_class_7_elm5, s8, "Totdat ik op een dag had afgesproken in de bibliotheek met Siri, mijn leuke tè blèet vriendin.").
@@ -186,8 +191,8 @@ text(bookworm_class_7_elm5, s10, "Maar in plaats van te lezen, liet ik mijn 'Mak
 next(bookworm_class_7_elm5, s10, "true", s10a).
 
 move(bookworm_class_7_elm5, s10a, say).
+audio(bookworm_class_7_elm5, s10a, file, 'resources/audio/macarena_techno_dance.wav').
 anim(bookworm_class_7_elm5, s10a, file, 'resources/gestures/macarena.json').
-%TODO: add macarena audio
 next(bookworm_class_7_elm5, s10a, "true",  s11).
 
 move(bookworm_class_7_elm5, s11, say).
@@ -196,14 +201,23 @@ next(bookworm_class_7_elm5, s11, "true", s12).
 
 move(bookworm_class_7_elm5, s12, say).
 text(bookworm_class_7_elm5, s12, "Anders dan de strakke en glanzende e-boeken, was dit boek tastbaar, met pagina's om om te slaan.").
-next(bookworm_class_7_elm5, s12, "true", s13).
+next(bookworm_class_7_elm5, s12, "true", s12a).
+
+move(bookworm_class_7_elm5, s12a, say).
+audio(bookworm_class_7_elm5, s12a, file, 'resources/sounds/magical_transition.wav').
+next(bookworm_class_7_elm5, s12a, "true",  s13).
 
 move(bookworm_class_7_elm5, s13, say).
-text(bookworm_class_7_elm5, s13, "Het boek ging open. en het voelde alsof ik door een magische deur, naar een betoverende wereld ging! Kun je je dat voorstellen? Een robot, zoals ik, verdiept in een boek!").
+text(bookworm_class_7_elm5, s13, "Het boek ging open. en het voelde alsof ik door een magische deur, naar een betoverende wereld ging!").
 next(bookworm_class_7_elm5, s13, "true", s14).
 
+move(bookworm_class_7_elm5, s13a, say).
+audio(bookworm_class_7_elm5, s13a, file, 'resources/sounds/door_sound.wav').
+next(bookworm_class_7_elm5, s13a, "true",  s14).
+
+
 move(bookworm_class_7_elm5, s14, say).
-text(bookworm_class_7_elm5, s14, "In het begin las ik langzaam.").
+text(bookworm_class_7_elm5, s14, "Kun je je dat voorstellen? Een robot, zoals ik, verdiept in een boek! In het begin las ik langzaam.").
 next(bookworm_class_7_elm5, s14, "true", s15).
 
 move(bookworm_class_7_elm5, s15, say).
@@ -215,12 +229,18 @@ text(bookworm_class_7_elm5, s16, "Maar naarmate ik verder las, werden de letters
 next(bookworm_class_7_elm5, s16, "true", s17).
 
 move(bookworm_class_7_elm5, s17, say).
-text(bookworm_class_7_elm5, s17, "En de woorden toonden een hele nieuwe wereld. Met piraten, en met grillige elfjes. En ook nog een Krokodil, die een wekker klok had ingeslikt! En de wekker ging tik-tok, tik-tok in de buik van de krokodil.").
+text(bookworm_class_7_elm5, s17, "En de woorden toonden een hele nieuwe wereld. Met piraten, en met grillige elfjes.").
+audio(bookworm_class_7_elm5, s17, file, 'resources/sounds/peter_pan_into.wav').
 next(bookworm_class_7_elm5, s17, "true", s18).
 
 move(bookworm_class_7_elm5, s18, say).
-text(bookworm_class_7_elm5, s18, "En ik las en las totdat Siri me aanraakte en zei, Leo, het is nacht. Je hebt de hele dag gelezen! We moeten nop onze batterijen opladen. Laten we morgen terugkomen om verder te lezen.").
-next(bookworm_class_7_elm5, s18, "true", s19).
+text(bookworm_class_7_elm5, s18, "En ook nog een Krokodil, die een wekker klok had ingeslikt! En de wekker ging tik-tok, tik-tok in de buik van de krokodil.").
+audio(bookworm_class_7_elm5, s18, file, 'resources/sounds/clock_ticking.wav').
+next(bookworm_class_7_elm5, s18, "true", s18a).
+
+move(bookworm_class_7_elm5, s18a, say).
+text(bookworm_class_7_elm5, s18a, "En ik las en las totdat Siri me aanraakte en zei, Leo, het is nacht. Je hebt de hele dag gelezen! We moeten nop onze batterijen opladen. Waarom komen we morgen niet terug en lezen dan verder?").
+next(bookworm_class_7_elm5, s18a, "true", s19).
 
 move(bookworm_class_7_elm5, s19, say).
 text(bookworm_class_7_elm5, s19, "En sinds die dag kon ik niet wachten om weer naar de bibliotheek te gaan.").
@@ -298,9 +318,9 @@ next(bookworm_class_7_elm7, s1, "true",  s4).
 %moveConfig(bookworm_class_7_elm7, s2, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 %next(bookworm_class_7_elm7, s2, "resume", s3).
 
-%move(bookworm_class_7_elm7, s3, say).
-%text(bookworm_class_7_elm7, s3, "Geweldig. Dan ga ik naar de bibliotheek en begin ik me voor te bereiden op onze toekomstige boekreis. Ik kan niet wachten om met jullie samen nieuwe verhalen te ontdekken!").
-%next(bookworm_class_7_elm7, s3, "true",  s4).
+move(bookworm_class_7_elm7, s3, say).
+audio(bookworm_class_7_elm7, s3, file, 'resources/sounds/peter_pan_into.wav').
+next(bookworm_class_7_elm7, s3, "true",  s4).
 
 move(bookworm_class_7_elm7, s4, say).
 text(bookworm_class_7_elm7,  s4, "Nu ga ik jullie uitzwaaien en wens ik jullie veel success met alle activiteiten vandaag. Dag en tot ziens!").
