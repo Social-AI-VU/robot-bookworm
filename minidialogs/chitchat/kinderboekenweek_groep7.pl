@@ -8,17 +8,12 @@ minidialog(bookworm_class_7_elm1, [type=classwide, function=greeting]).
 move(bookworm_class_7_elm1, s1, say).
 text(bookworm_class_7_elm1, s1, "Hallo liefe groep %group_level%! Wat leuk om al die bekende gezichten weer te zien.").
 anim(bookworm_class_7_elm1, s1, file, 'resources/gestures/wave1.json').
-next(bookworm_class_7_elm1, s1, "true",  s3).
+next(bookworm_class_7_elm1, s1, "true",  s2).
 
-move(bookworm_class_7_elm1, s3, say).
-text(bookworm_class_7_elm1, s3, "Jullie zijn allemaal zo veel gegroeid sinds de laatste keer dat ik jullie zag!").
-%% hands up
-next(bookworm_class_7_elm1, s3, "true",  s4).
-
-move(bookworm_class_7_elm1, s3a, say).
-anim(bookworm_class_7_elm1, s3a, file, 'resources/gestures/surprised.json').
-leds(bookworm_class_7_elm1, s3a, reset).
-next(bookworm_class_7_elm1, s3a, "true",  s4).
+move(bookworm_class_7_elm1, s2, say).
+text(bookworm_class_7_elm1, s2, "Jullie zijn allemaal zo veel gegroeid sinds de laatste keer dat ik jullie zag!").
+anim(bookworm_class_7_elm1, s2, file, 'resources/gestures/surprised.json').
+next(bookworm_class_7_elm1, s2, "true",  s4).
 
 move(bookworm_class_7_elm1, s4, say).
 text(bookworm_class_7_elm1, s4, "Herinneren jullie nog hoe ik vorig jaar van jullie leerde hoe ik een leuk en grappig vriendje kon worden?").
@@ -35,15 +30,14 @@ text(bookworm_class_7_elm1, s6, "Klopt! Ik ben Leo, een robot uit de NAO familie
 next(bookworm_class_7_elm1, s6, "true",  s7).
 
 move(bookworm_class_7_elm1, s7, say).
-text(bookworm_class_7_elm1, s7, "Vorig jaar kwam ik hier met Lena. En deze keer hebben we ook Mike die met ons meedoet. Mike en ik, hebben in het verleden zoveel avonturen samen beleefd. 
-Ik ben erg blij dat hij vandaag bij ons is, als we aan een nieuwe reis beginnen.").
+text(bookworm_class_7_elm1, s7, "Vorig jaar kwam ik hier met Lena. En deze keer hebben we ook Mike die met ons meedoet. Mike en ik, hebben in het verleden zoveel avonturen samen beleefd. Ik ben erg blij dat hij vandaag bij ons is, als we aan een nieuwe reis beginnen.").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 2 - engaging with the teacher]
 minidialog(bookworm_class_7_elm2, [type=classwide, function=teacher_greeting]).
 
 move(bookworm_class_7_elm2, s1, say).
-text(bookworm_class_7_elm2, s1, "Ik zou ook heel graag jullie nieuwe lerares willen ontmoeten. Kinderen, hoe heet jullie 'Juffrouw'?").
+text(bookworm_class_7_elm2, s1, "Ik zou ook heel graag jullie nieuwe lerares willen ontmoeten. Kinderen, hoe heet jullie Juffrouw?").
 moveConfig(bookworm_class_7_elm2, s1, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(bookworm_class_7_elm2, s1, "resume", s2).
 
@@ -114,7 +108,7 @@ moveConfig(bookworm_class_7_elm4, s2, [eventListener=['resume'='RightBumperPress
 next(bookworm_class_7_elm4, s2, "resume", s2a).
 
 move(bookworm_class_7_elm4, s2a, say).
-text(bookworm_class_7_elm4, s2a, "En nu als je lezen niet zo leuk vind!").
+text(bookworm_class_7_elm4, s2a, "En nu, als je lezen, eigelijk, niet zo leuk vind!").
 moveConfig(bookworm_class_7_elm4, s2a, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(bookworm_class_7_elm4, s2a, "resume", s3).
 
@@ -136,7 +130,6 @@ moveConfig(bookworm_class_7_elm4, s5, [eventListener=['resume'='RightBumperPress
 next(bookworm_class_7_elm4, s5, "resume", s7).
 %% * point to a few children and ask them why?
 
-
 %% * ask them why not
 move(bookworm_class_7_elm4, s7, say).
 text(bookworm_class_7_elm4, s7, "Nou, ik hoop dat ik het voor iedereen een stukje leuker kan maken!").
@@ -153,12 +146,12 @@ next(bookworm_class_7_elm5, s1, "resume", s3).
 
 move(bookworm_class_7_elm5, s3, say).
 text(bookworm_class_7_elm5, s3, "Prima! Hier komt mijn verhaal. Lang geleden woonde ik in de schitterende tech stad, Techno-dam.").
-next(bookworm_class_7_elm5, s3, "true", s4).
+next(bookworm_class_7_elm5, s3, "true", s3a).
 
-move(bookworm_class_7_elm5, s7, say).
-audio(bookworm_class_7_elm5,  s7, file, 'resources/audio/techno_macarena.wav').
-anim(bookworm_class_7_elm5, s7, 'resources/gestures/I_am_a_robot.json').
-next(bookworm_class_7_elm5, s7, "true", s8).
+move(bookworm_class_7_elm5, s3a, say).
+anim(bookworm_class_7_elm5, s3a, 'resources/gestures/I_am_a_robot.json').
+audio(bookworm_class_7_elm5,  s3a, file, 'resources/sounds/techno_macarena.wav').
+next(bookworm_class_7_elm5, s3a, "true", s4).
 
 move(bookworm_class_7_elm5, s4, say).
 text(bookworm_class_7_elm5, s4, "Ik kon dansen, zingen, grappen maken, en zelfs elektronische koekjes bakken. Maar ik las nooit boeken.").
@@ -174,7 +167,6 @@ next(bookworm_class_7_elm5, s6, "true", s7).
 
 move(bookworm_class_7_elm5, s7, say).
 text(bookworm_class_7_elm5, s7, "En bovendien was ik niet echt goed in lezen. Ik vond dat gewoon lastig.").
-anim(bookworm_class_7_elm5, s7, 'resources/gestures/head_down.json').
 next(bookworm_class_7_elm5, s7, "true", s8).
 %%TODO: add sign
 
@@ -191,7 +183,8 @@ text(bookworm_class_7_elm5, s10, "Maar in plaats van te lezen, liet ik mijn 'Mak
 next(bookworm_class_7_elm5, s10, "true", s10a).
 
 move(bookworm_class_7_elm5, s10a, say).
-audio(bookworm_class_7_elm5, s10a, file, 'resources/audio/macarena_techno_dance.wav').
+audio(bookworm_class_7_elm5, s10a, file, 'resources/sounds/macarena_techno_dance.wav').
+%TODO: make shorter music
 anim(bookworm_class_7_elm5, s10a, file, 'resources/gestures/macarena.json').
 next(bookworm_class_7_elm5, s10a, "true",  s11).
 
@@ -230,17 +223,23 @@ next(bookworm_class_7_elm5, s16, "true", s17).
 
 move(bookworm_class_7_elm5, s17, say).
 text(bookworm_class_7_elm5, s17, "En de woorden toonden een hele nieuwe wereld. Met piraten, en met grillige elfjes.").
-audio(bookworm_class_7_elm5, s17, file, 'resources/sounds/peter_pan_into.wav').
-next(bookworm_class_7_elm5, s17, "true", s18).
+next(bookworm_class_7_elm5, s17, "true", s17a).
+
+move(bookworm_class_7_elm5, s17a, say).
+audio(bookworm_class_7_elm5, s17a, file, 'resources/sounds/peter_pan_song.wav').
+next(bookworm_class_7_elm5, s17a, "true", s18).
 
 move(bookworm_class_7_elm5, s18, say).
 text(bookworm_class_7_elm5, s18, "En ook nog een Krokodil, die een wekker klok had ingeslikt! En de wekker ging tik-tok, tik-tok in de buik van de krokodil.").
-audio(bookworm_class_7_elm5, s18, file, 'resources/sounds/clock_ticking.wav').
 next(bookworm_class_7_elm5, s18, "true", s18a).
 
 move(bookworm_class_7_elm5, s18a, say).
-text(bookworm_class_7_elm5, s18a, "En ik las en las totdat Siri me aanraakte en zei, Leo, het is nacht. Je hebt de hele dag gelezen! We moeten nop onze batterijen opladen. Waarom komen we morgen niet terug en lezen dan verder?").
-next(bookworm_class_7_elm5, s18a, "true", s19).
+audio(bookworm_class_7_elm5, s18a, file, 'resources/sounds/clock_ticking.wav').
+next(bookworm_class_7_elm5, s18a, "true", s18b).
+
+move(bookworm_class_7_elm5, s18b, say).
+text(bookworm_class_7_elm5, s18b, "En ik las en las totdat Siri me aanraakte en zei, Leo, het is nacht. Je hebt de hele dag gelezen! We moeten nop onze batterijen opladen. Waarom komen we morgen niet terug en lezen dan verder?").
+next(bookworm_class_7_elm5, s18b, "true", s19).
 
 move(bookworm_class_7_elm5, s19, say).
 text(bookworm_class_7_elm5, s19, "En sinds die dag kon ik niet wachten om weer naar de bibliotheek te gaan.").
@@ -257,6 +256,10 @@ next(bookworm_class_7_elm5, s21, "true",  s22).
 
 move(bookworm_class_7_elm5, s22, say).
 text(bookworm_class_7_elm5, s22, "En geloof het of niet, mijn grappen zijn nu veel beter geworden!").
+next(bookworm_class_7_elm5, s22, "true",  s23).
+
+move(bookworm_class_7_elm5, s23, say).
+text(bookworm_class_7_elm5, s23, "En dat was mijn verhaal over mijn aller eerste lievelingsboek!").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -266,15 +269,11 @@ text(bookworm_class_7_elm5, s22, "En geloof het of niet, mijn grappen zijn nu ve
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 move(bookworm_class_7_elm6, s1, say).
-text(bookworm_class_7_elm6, s1, "En dat was mijn verhaal over mijn aller eerste lievelingsboek!").
-next(bookworm_class_7_elm6, s1, "true",  s2).
-
-move(bookworm_class_7_elm6, s2, say).
-text(bookworm_class_7_elm6, s2, "Weten jullie misschien over welk boek ik het heb? Wie kun het raden?").
-moveConfig(bookworm_class_7_elm6, s2, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
-leds(bookworm_class_7_elm6, s2, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
-next(bookworm_class_7_elm6, s2, "correct", s3).
-next(bookworm_class_7_elm6, s2, "incorrect", s2hint2).
+text(bookworm_class_7_elm6, s1, "Weten jullie misschien over welk boek ik het heb? Wie kun het raden?").
+moveConfig(bookworm_class_7_elm6, s1, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
+leds(bookworm_class_7_elm6, s1, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
+next(bookworm_class_7_elm6, s1, "correct", s3).
+next(bookworm_class_7_elm6, s1, "incorrect", s2hint2).
 
 move(bookworm_class_7_elm6, s2hint2, say).
 text(bookworm_class_7_elm6, s2hint2, "Dit verhaal speelt zich af in een magisch land, waar kinderen nooit, nooit opgroeien. En het hoofdpersonage had een vriend wiens naam Elfje,  Rinkelbel was. Weet ieman het?").
@@ -311,7 +310,7 @@ leds(bookworm_class_7_elm6, s4, reset).
 
 move(bookworm_class_7_elm7, s1, say).
 text(bookworm_class_7_elm7, s1, "Maar vandaag ben ik terug gekomen om mijn liefde voor boeken, en het plezier van lezen met jullie te delen.").
-next(bookworm_class_7_elm7, s1, "true",  s4).
+next(bookworm_class_7_elm7, s1, "true",  s3).
 
 %move(bookworm_class_7_elm7, s2, say).
 %text(bookworm_class_7_elm7, s2, "Kinderen, zou het leuk zijn om gesprekjes met mij te hebben en samen leuke boeken lezen?").

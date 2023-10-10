@@ -13,7 +13,11 @@ localVariable(robot_name,"Leo").
 localVariable(operator_name, "Lena").
 localVariable(group_level, "7").
 localVariable(teacher_name, "Juf Danique").
+%localVariable(group_level, "6").
+%localVariable(teacher_name, "Meester Toine").
 
+%localVariable(group_level, "5").
+%localVariable(teacher_name, "Meester Coen").
 
 %%% Session settings		    %%%
 %multiSessionDesignId(kinderboekenweek_individual).
