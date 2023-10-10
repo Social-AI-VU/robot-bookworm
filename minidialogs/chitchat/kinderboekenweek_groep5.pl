@@ -4,11 +4,11 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 1 - class greeting]
-"Hallo lieve groep %group_level%!. Wat leuk dat ik jullie vandaag mag ontmoeten!”
-“Vorig jaar hebben jullie me waarschijnlijk naar de klassen van de oudere kinderen zien gaan.”
-“Misschien dachten jullie toen - wanneer komt hij naar onze klas?”
-… class reacts …
-%"Ik herinner me nog de vorige keer dat ik hier was. Ik werd hier verwelkomd om te leren hoe ik een ‘grappig vriendje’ kon zijn. We hebben toen zoveel plezier gehad!”
+%"Hallo lieve groep %group_level%!. Wat leuk dat ik jullie vandaag mag ontmoeten!”
+%“Vorig jaar hebben jullie me waarschijnlijk naar de klassen van de oudere kinderen zien gaan.”
+%“Misschien dachten jullie toen - wanneer komt hij naar onze klas?”
+%… class reacts …
+%%"Ik herinner me nog de vorige keer dat ik hier was. Ik werd hier verwelkomd om te leren hoe ik een ‘grappig vriendje’ kon zijn. We hebben toen zoveel plezier gehad!”
 %“Ik stond hier op deze tafel bij de kinderen die vorig jaar in groep 5 zaten. ”
 %“Weet iemand waar ze allemaal heen zijn gegaan?”
 %… class reacts …
@@ -18,7 +18,7 @@
 %“Weten jullie misschien hoe ik heet?”
 % class reacts …
 
-"Ik ben Leo, dus, een robot uit de NAO familie". "Wat leuk om jullie te ontmoeten."
+%"Ik ben Leo, dus, een robot uit de NAO familie". "Wat leuk om jullie te ontmoeten."
 %[end Element 1 - greeting]
 
 minidialog(bookworm_class_5_elm2, [type=classwide, function=greeting]).
@@ -28,12 +28,12 @@ anim(bookworm_class_5_elm2, s1, file, 'resources/gestures/wave1.json').
 next(bookworm_class_5_elm2, s1, "true",  s3).
 
 move(bookworm_class_5_elm2, s3, say).
-text(bookworm_class_5_elm2, s3, "Vorig jaar hebben jullie me waarschijnlijk naar de groepen van de oudere kinderen zien gaan! Misschien dachten jullie toen: 'wanneer komt hij naar onze groep?'").
+text(bookworm_class_5_elm2, s3, "Vorig jaar hebben jullie me waarschijnlijk naar de groepen van de oudere kinderen zien gaan! Misschien dachten jullie toen: wanneer komt hij naar onze groep?").
 next(bookworm_class_5_elm2, s3, "true",  s4).
 
 move(bookworm_class_5_elm2, s4, say).
-text(bookworm_class_5_elm2, s4, "Ik herinner me nog de vorige keer dat ik hier was. Ik werd hier verwelkomd om te leren hoe ik een ‘grappig vriendje’ kon zijn. We hebben toen zoveel plezier gehad!”
-true",  s4).
+text(bookworm_class_5_elm2, s4, "Ik herinner me nog de vorige keer dat ik hier was. Ik werd hier verwelkomd om te leren hoe ik een 'grappig vriendje' kon zijn. We hebben toen zoveel plezier gehad!").
+next(bookworm_class_5_elm2, s3, "true",  s4).
 
 move(bookworm_class_5_elm2, s4, say).
 text(bookworm_class_5_elm2, s4, "k stond hier op deze tafel bij de kinderen die vorig jaar in groep 5 zaten. Weet iemand waar ze allemaal heen zijn gegaan?").
