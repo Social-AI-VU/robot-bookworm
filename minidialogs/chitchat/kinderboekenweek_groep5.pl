@@ -4,24 +4,58 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 1 - class greeting]
-minidialog(bookworm_class_5_elm1, [type=classwide, function=greeting]).
-move(bookworm_class_5_elm1, s1, say).
-text(bookworm_class_5_elm1, s1, "Hallo lieve groep %group_level%  . Wat leuk dat ik jullie vandaag mag ontmoeten!").
-next(bookworm_class_5_elm1, s1, "true",  s2).
+%"Hallo lieve groep %group_level%!. Wat leuk dat ik jullie vandaag mag ontmoeten!”
+%“Vorig jaar hebben jullie me waarschijnlijk naar de klassen van de oudere kinderen zien gaan.”
+%“Misschien dachten jullie toen - wanneer komt hij naar onze klas?”
+%… class reacts …
+%%"Ik herinner me nog de vorige keer dat ik hier was. Ik werd hier verwelkomd om te leren hoe ik een ‘grappig vriendje’ kon zijn. We hebben toen zoveel plezier gehad!”
+%“Ik stond hier op deze tafel bij de kinderen die vorig jaar in groep 5 zaten. ”
+%“Weet iemand waar ze allemaal heen zijn gegaan?”
+%… class reacts …
+%“Precies! Ze zitten nu in groep 6!”
+%“Dus nu heb ik het geluk dat ik jullie allemaal mag ontmoeten.”
+%“Laat me mezelf even voorstellen.”
+%“Weten jullie misschien hoe ik heet?”
+% class reacts …
 
-move(bookworm_class_5_elm1, s2, say).
-anim(bookworm_class_5_elm1, s2, file, 'resources/gestures/wave1.json').
-leds(bookworm_class_5_elm1,  s2, reset).
-next(bookworm_class_5_elm1, s2, "true",  s3).
+%"Ik ben Leo, dus, een robot uit de NAO familie". "Wat leuk om jullie te ontmoeten."
+%[end Element 1 - greeting]
 
-move(bookworm_class_5_elm1, s3, question).
-moveConfig(bookworm_class_5_elm1, s3, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(bookworm_class_5_elm1, s3, "Vorig jaar hebben wij TBC.").
-next(bookworm_class_5_elm1, s3, "success", s4).
-next(bookworm_class_5_elm1, s3, "fail", s4).
+minidialog(bookworm_class_5_elm2, [type=classwide, function=greeting]).
+move(bookworm_class_5_elm2, s1, say).
+text(bookworm_class_5_elm2, s1, "Hallo liefe groep %group_level%! Wat leuk dat ik jullie vandaag mag ontmoeten!").
+anim(bookworm_class_5_elm2, s1, file, 'resources/gestures/wave1.json').
+next(bookworm_class_5_elm2, s1, "true",  s3).
 
-move(bookworm_class_5_elm1, s3, say).
-text(bookworm_class_5_elm1, s3, "End greeting.").
+move(bookworm_class_5_elm2, s3, say).
+text(bookworm_class_5_elm2, s3, "Vorig jaar hebben jullie me waarschijnlijk naar de groepen van de oudere kinderen zien gaan! Misschien dachten jullie toen: wanneer komt hij naar onze groep?").
+next(bookworm_class_5_elm2, s3, "true",  s4).
+
+move(bookworm_class_5_elm2, s4, say).
+text(bookworm_class_5_elm2, s4, "Ik herinner me nog de vorige keer dat ik hier was. Ik werd hier verwelkomd om te leren hoe ik een 'grappig vriendje' kon zijn. We hebben toen zoveel plezier gehad!").
+next(bookworm_class_5_elm2, s3, "true",  s4).
+
+move(bookworm_class_5_elm2, s4, say).
+text(bookworm_class_5_elm2, s4, "k stond hier op deze tafel bij de kinderen die vorig jaar in groep 5 zaten. Weet iemand waar ze allemaal heen zijn gegaan?").
+moveConfig(bookworm_class_5_elm2, s4, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
+next(bookworm_class_5_elm2, s4, "resume", s5).
+
+%“Precies! Ze zitten nu in groep 6!”
+
+move(bookworm_class_7_elm1, s5, say).
+text(bookworm_class_7_elm1, s5, "En weten jullie misschien wie ik ben?").
+moveConfig(bookworm_class_7_elm1, s5, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
+next(bookworm_class_7_elm1, s5, "resume", s6).
+
+%“Dus nu heb ik het geluk dat ik jullie allemaal mag ontmoeten.”
+
+move(bookworm_class_7_elm1, s6, say).
+text(bookworm_class_7_elm1, s6, "Klopt! Ik ben Leo, een robot uit de NAO familie.").
+next(bookworm_class_7_elm1, s6, "true",  s7).
+
+move(bookworm_class_7_elm1, s7, say).
+text(bookworm_class_7_elm1, s7, "Vorig jaar kwam ik hier met Lena. En deze keer hebben we ook Mike die met ons meedoet. Mike en ik, hebben in het verleden zoveel avonturen samen beleefd. 
+Ik ben erg blij dat hij vandaag bij ons is als we aan een nieuwe reis beginnen.").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 2 - engaging with the teacher]
