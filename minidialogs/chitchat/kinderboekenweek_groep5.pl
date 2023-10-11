@@ -52,11 +52,12 @@ next(bookworm_class_5_elm2, s1, "resume", s2).
 
 move(bookworm_class_5_elm2, s2, say).
 text(bookworm_class_5_elm2, s2, "Juffrouw Dorothy? Juffrouw Dorothy, je bent zoveel veranderd. Je hebt nu zo'n mooie baard!").
-anim(bookworm_class_5_elm2, s2, file, 'resources/gestures/arm_close_mouth.json').
-audio(bookworm_class_5_elm2, s2, file, 'resources/sounds/nao_laugh.wav').
-moveConfig(bookworm_class_5_elm2, s2, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
-next(bookworm_class_5_elm2, s2, "resume", s3).
-%… class reacts …
+next(bookworm_class_5_elm2, s2, "true", s2a).
+
+move(bookworm_class_5_elm2, s2a, say).
+anim(bookworm_class_5_elm2, s2a, file, 'resources/gestures/arm_close_mouth.json').
+audio(bookworm_class_5_elm2, s2a, file, 'resources/sounds/nao_laugh.wav').
+next(bookworm_class_5_elm2, s2a, "true", s3).
 
 move(bookworm_class_5_elm2, s3, say).
 anim(bookworm_class_5_elm5, s3, file, 'resources/gestures/arms_to_face.json').
