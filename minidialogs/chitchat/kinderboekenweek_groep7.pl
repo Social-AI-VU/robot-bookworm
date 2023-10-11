@@ -149,8 +149,8 @@ text(bookworm_class_7_elm5, s3, "Prima! Hier komt mijn verhaal. Lang geleden woo
 next(bookworm_class_7_elm5, s3, "true", s3a).
 
 move(bookworm_class_7_elm5, s3a, say).
-anim(bookworm_class_7_elm5, s3a, 'resources/gestures/ik_ben_een_robot.json').
 audio(bookworm_class_7_elm5, s3a, file, 'resources/sounds/techno_macarena.wav').
+anim(bookworm_class_7_elm5, s3a, 'resources/gestures/I_am_a_robot.json').
 next(bookworm_class_7_elm5, s3a, "true", s4).
 
 move(bookworm_class_7_elm5, s4, say).
@@ -186,7 +186,7 @@ move(bookworm_class_7_elm5, s10a, say).
 audio(bookworm_class_7_elm5, s10a, file, 'resources/sounds/macarena_techno_dance.wav').
 %TODO: make shorter music
 anim(bookworm_class_7_elm5, s10a, file, 'resources/gestures/macarena.json').
-next(bookworm_class_7_elm5, s10a, "true",  s11).
+next(bookworm_class_7_elm5, s10a, "true",  s10b).
 
 move(bookworm_class_7_elm5, s10b, say).
 anim(bookworm_class_7_elm5, s10b, file, 'resources/gestures/macarena.json').
@@ -202,16 +202,15 @@ next(bookworm_class_7_elm5, s12, "true", s12a).
 
 move(bookworm_class_7_elm5, s12a, say).
 audio(bookworm_class_7_elm5, s12a, file, 'resources/sounds/magical_transition.wav').
-next(bookworm_class_7_elm5, s12a, "true",  s13).
+next(bookworm_class_7_elm5, s12a, "true",  s13a).
+
+move(bookworm_class_7_elm5, s13a, say).
+audio(bookworm_class_7_elm5, s13a, file, 'resources/sounds/door_sound.wav').
+next(bookworm_class_7_elm5, s13a, "true",  s13).
 
 move(bookworm_class_7_elm5, s13, say).
 text(bookworm_class_7_elm5, s13, "Het boek ging open. en het voelde alsof ik door een magische deur, naar een betoverende wereld ging!").
 next(bookworm_class_7_elm5, s13, "true", s13a).
-
-move(bookworm_class_7_elm5, s13a, say).
-audio(bookworm_class_7_elm5, s13a, file, 'resources/sounds/door_sound.wav').
-next(bookworm_class_7_elm5, s13a, "true",  s14).
-
 
 move(bookworm_class_7_elm5, s14, say).
 text(bookworm_class_7_elm5, s14, "Kun je je dat voorstellen? Een robot, zoals ik, verdiept in een boek! In het begin las ik langzaam.").
