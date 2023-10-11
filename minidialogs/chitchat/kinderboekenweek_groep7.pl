@@ -149,9 +149,8 @@ text(bookworm_class_7_elm5, s3, "Prima! Hier komt mijn verhaal. Lang geleden woo
 next(bookworm_class_7_elm5, s3, "true", s3a).
 
 move(bookworm_class_7_elm5, s3a, say).
-audio(bookworm_class_7_elm5, s3a, file, 'resources/sounds/techno_macarena.wav').
 anim(bookworm_class_7_elm5, s3a, 'resources/gestures/ik_ben_een_robot.json').
-
+audio(bookworm_class_7_elm5, s3a, file, 'resources/sounds/techno_macarena.wav').
 next(bookworm_class_7_elm5, s3a, "true", s4).
 
 move(bookworm_class_7_elm5, s4, say).
@@ -189,6 +188,10 @@ audio(bookworm_class_7_elm5, s10a, file, 'resources/sounds/macarena_techno_dance
 anim(bookworm_class_7_elm5, s10a, file, 'resources/gestures/macarena.json').
 next(bookworm_class_7_elm5, s10a, "true",  s11).
 
+move(bookworm_class_7_elm5, s10b, say).
+anim(bookworm_class_7_elm5, s10b, file, 'resources/gestures/macarena.json').
+next(bookworm_class_7_elm5, s10b, "true",  s11).
+
 move(bookworm_class_7_elm5, s11, say).
 text(bookworm_class_7_elm5, s11, "En toen, het ging een beetje mis. Ik struikelde over mijn eigen voeten en landde boven op een oud, stoffig boek. Een boek met een versleten leren kaft!").
 next(bookworm_class_7_elm5, s11, "true", s12).
@@ -203,7 +206,7 @@ next(bookworm_class_7_elm5, s12a, "true",  s13).
 
 move(bookworm_class_7_elm5, s13, say).
 text(bookworm_class_7_elm5, s13, "Het boek ging open. en het voelde alsof ik door een magische deur, naar een betoverende wereld ging!").
-next(bookworm_class_7_elm5, s13, "true", s14).
+next(bookworm_class_7_elm5, s13, "true", s13a).
 
 move(bookworm_class_7_elm5, s13a, say).
 audio(bookworm_class_7_elm5, s13a, file, 'resources/sounds/door_sound.wav').
@@ -322,7 +325,7 @@ next(bookworm_class_7_elm7, s1, "true",  s3).
 %next(bookworm_class_7_elm7, s2, "resume", s3).
 
 move(bookworm_class_7_elm7, s3, say).
-anim(bookworm_class_7_elm5, s21, file, 'resources/gestures/dance_move_slow.json').
+anim(bookworm_class_7_elm5, s3, file, 'resources/gestures/dance_move_slow.json').
 audio(bookworm_class_7_elm7, s3, file, 'resources/sounds/peter_pan_into.wav').
 next(bookworm_class_7_elm7, s3, "true",  s4).
 
