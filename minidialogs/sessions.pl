@@ -9,9 +9,10 @@
 multiSessionDesign(kinderboekenweek_individual, [kinderboekenweek_individual]).
 sessionDesign(kinderboekenweek_individual, [general_wakeup, kinderboekenweek_individual, general_rest]).
 
-multiSessionDesign(kinderboekenweek_groep5, [kinderboekenweek_groep5]).
+%multiSessionDesign(kinderboekenweek_groep5, [kinderboekenweek_groep5]).
 %sessionDesign(kinderboekenweek_groep5, [general_wakeup, bookworm_class_5_elm1, bookworm_class_5_elm2, general_rest]).
-sessionDesign(kinderboekenweek_groep5, [general_wakeup, bookworm_class_5_elm1, bookworm_class_5_elm2, bookworm_class_7_elm3, bookworm_class_7_elm4, bookworm_class_7_elm5, bookworm_class_7_elm7, general_rest]).
+%sessionDesign(kinderboekenweek_groep5, [general_wakeup, bookworm_class_5_elm1, bookworm_class_5_elm2, bookworm_class_7_elm3, bookworm_class_7_elm4, bookworm_class_7_elm5, bookworm_class_7_elm7, general_rest]).
+%sessionDesign(kinderboekenweek_groep5, [general_wakeup, bookworm_class_5_elm1, bookworm_class_5_elm2, general_rest]).
 
 
 multiSessionDesign(kinderboekenweek_groep6, [kinderboekenweek_groep6]).

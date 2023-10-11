@@ -17,13 +17,13 @@ text(bookworm_class_5_elm1, s4, "Ik herinner me nog de vorige keer dat ik hier w
 next(bookworm_class_5_elm1, s4, "true",  s5).
 
 move(bookworm_class_5_elm1, s5, say).
-anim(bookworm_class_7_elm1, s5, file, 'resources/gestures/arms_to_face.json').
+anim(bookworm_class_5_elm1, s5, file, 'resources/gestures/arms_to_face.json').
 text(bookworm_class_5_elm1, s5, "Ik stond hier op deze tafel bij de kinderen die vorig jaar in groep 5 zaten. Weet iemand waar ze allemaal heen zijn gegaan?").
 moveConfig(bookworm_class_5_elm1, s5, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(bookworm_class_5_elm1, s5, "resume", s6).
 
 move(bookworm_class_5_elm1, s6, say).
-text(bookworm_class_5_elm1, s6, "Precies! Ze zitten nu in groep 6! Dus nu heb ik het geluk dat ik jullie allemaal mag ontmoeten.").
+text(bookworm_class_5_elm1, s6, "Oh, dat is logisch! Ze zitten nu in groep 6! En nu zijn jullie nieuwe groep 5 kindjes. Dus nu heb ik het geluk dat ik jullie allemaal mag ontmoeten.").
 next(bookworm_class_5_elm1, s6, "true",  s7).
 
 move(bookworm_class_5_elm1, s7, say).
@@ -46,24 +46,27 @@ text(bookworm_class_5_elm1, s10, "Mike en ik, hebben in het verleden zoveel avon
 %%%   [Element 2 - engaging with the teacher]
 minidialog(bookworm_class_5_elm2, [type=classwide, function=teacher_greeting]).
 move(bookworm_class_5_elm2, s1, say).
-text(bookworm_class_5_elm2, s1, "En mag ik vragen of jullie leerkracht naar me toe komt om gedag te zeggen?").
-next(bookworm_class_5_elm2, s1, "true",  s2).
+text(bookworm_class_5_elm2, s1, "En mag ik vragen of jullie docent naar me toe komt om gedag te zeggen?").
+moveConfig(bookworm_class_5_elm2, s1, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
+next(bookworm_class_5_elm2, s1, "resume", s2).
 
 move(bookworm_class_5_elm2, s2, say).
 text(bookworm_class_5_elm2, s2, "Juffrouw Dorothy? Juffrouw Dorothy, je bent zoveel veranderd. Je hebt nu zo'n mooie baard!").
+anim(bookworm_class_5_elm2, s2, file, 'resources/gestures/arm_close_mouth.json').
+audio(bookworm_class_5_elm2, s2, file, 'resources/sounds/nao_laugh.wav').
 moveConfig(bookworm_class_5_elm2, s2, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(bookworm_class_5_elm2, s2, "resume", s3).
 %… class reacts …
 
 move(bookworm_class_5_elm2, s3, say).
-anim(bookworm_class_7_elm5, s3, file, 'resources/gestures/arms_to_face.json').
-text(bookworm_class_5_elm2, s3, "Oh nee, heb ik het fout? Wie is dit?").
+anim(bookworm_class_5_elm5, s3, file, 'resources/gestures/arms_to_face.json').
+text(bookworm_class_5_elm2, s3, "Oh nee, kinderen, ik denk dat dit, NIET, juffrouw Dorothy is! Wie is dit dan?").
 moveConfig(bookworm_class_5_elm2, s3, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(bookworm_class_5_elm2, s3, "resume", s4).
 %… class reacts …
 
 move(bookworm_class_5_elm2, s4, say).
-text(bookworm_class_5_elm2, s4, "Oh, dit is inderdaat meester Coen! Laat me eens kijken wat ik over deze meester weet.").
+text(bookworm_class_5_elm2, s4, "Oh, dat is inderdaad Meester Coen! Laat me eens kijken wat ik allemaal over Meester Coen weet.").
 moveConfig(bookworm_class_5_elm2, s4, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(bookworm_class_5_elm2, s4, "resume", s5).
 %… class reacts …
@@ -76,6 +79,8 @@ next(bookworm_class_5_elm2, s5, "resume", s6).
 
 move(bookworm_class_5_elm2, s6, say).
 text(bookworm_class_5_elm2, s6, "Oh, heb ik het weer fout! Dat was een andere leraar, Coen Tsjilman, op een andere school.").
+anim(bookworm_class_5_elm2, s6, file, 'resources/gestures/arm_close_mouth.json').
+audio(bookworm_class_5_elm2, s6, file, 'resources/sounds/nao_laugh.wav').
 next(bookworm_class_5_elm2, s6, "true",  s7).
 
 move(bookworm_class_5_elm2, s6, say).
@@ -83,7 +88,7 @@ text(bookworm_class_5_elm2, s6, "Mijn excuses, Meester Coen. Misschien moet ik m
 next(bookworm_class_5_elm2, s6, "true",  s7).
 
 move(bookworm_class_5_elm2, s7, say).
-text(bookworm_class_5_elm2, s7, "Of misschien kan ik in plaats van te raden, het zelf aan Meester Coen vragen. Is het waar dat je echt niks van judo vindt?").
+text(bookworm_class_5_elm2, s7, "Of misschien kan ik in plaats van te raden, het zelf aan Meester Coen vragen. Wat vind je van judo?").
 moveConfig(bookworm_class_5_elm2, s7, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(bookworm_class_5_elm2, s7, "resume", s8).
 
@@ -93,6 +98,6 @@ moveConfig(bookworm_class_5_elm2, s8, [eventListener=['resume'='RightBumperPress
 next(bookworm_class_5_elm2, s8, "resume", s9).
 
 move(bookworm_class_5_elm2, s9, say).
-text(bookworm_class_5_elm2, s9, "Fascinerend! Bedankt voor het delen!").
+text(bookworm_class_5_elm2, s9, "Fascinerend! Bedankt voor het delen! Nu, mag ik nog iets vragen.").
 
 
