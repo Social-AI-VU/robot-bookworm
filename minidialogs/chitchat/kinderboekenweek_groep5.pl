@@ -36,11 +36,11 @@ text(bookworm_class_5_elm1, s8, "Ik ben Leo, dus, een robot uit de Nao familie."
 next(bookworm_class_5_elm1, s8, "true",  s9).
 
 move(bookworm_class_5_elm1, s9, say).
-text(bookworm_class_5_elm1, s9, "Vorig jaar kwam ik hier met Lena. En deze keer hebben we ook Mike die met ons meedoet. ").
+text(bookworm_class_5_elm1, s9, "Vorig jaar kwam ik hier met Lena om grapjes te leren maken. En vandaag wil ik jullie graag uitnodigen om een nieuwe reis te beginnen.").
 next(bookworm_class_5_elm1, s9, "true",  s10).
 
 move(bookworm_class_5_elm1, s10, say).
-text(bookworm_class_5_elm1, s10, "Mike en ik, hebben in het verleden zoveel avonturen samen beleefd. Ik ben erg blij dat hij vandaag bij ons is als we aan een nieuwe reis beginnen.").
+text(bookworm_class_5_elm1, s10, "En wat onzettend leuk dat onze nieuwe reis begint tijdens de Kinderboekenweek!").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 2 - engaging with the teacher]
@@ -73,20 +73,23 @@ next(bookworm_class_5_elm2, s4, "resume", s5).
 %… class reacts …
 
 move(bookworm_class_5_elm2, s5, say).
-text(bookworm_class_5_elm2, s5, "Ah, ik zie het. Hij houdt niet echt van discipline, hè? Alles is hier gewoon lekker Tsjil hier, of niet?").
+text(bookworm_class_5_elm2, s5, "Ah, ik zie het. Hij houdt niet echt van discipline, hè? Alles is hier gewoon lekker Tsjil, of niet?").
 moveConfig(bookworm_class_5_elm2, s5, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(bookworm_class_5_elm2, s5, "resume", s6).
 %… class reacts … noooo
 
 move(bookworm_class_5_elm2, s6, say).
 text(bookworm_class_5_elm2, s6, "Oh, heb ik het weer fout! Dat was een andere leraar, Coen Tsjilman, op een andere school.").
-anim(bookworm_class_5_elm2, s6, file, 'resources/gestures/arm_close_mouth.json').
-audio(bookworm_class_5_elm2, s6, file, 'resources/sounds/nao_laugh.wav').
-next(bookworm_class_5_elm2, s6, "true",  s7).
+next(bookworm_class_5_elm2, s6, "true",  s6a).
 
-move(bookworm_class_5_elm2, s6, say).
-text(bookworm_class_5_elm2, s6, "Mijn excuses, Meester Coen. Misschien moet ik mijn data vaker bijwerken!?").
-next(bookworm_class_5_elm2, s6, "true",  s7).
+move(bookworm_class_5_elm2, s6a, say).
+anim(bookworm_class_5_elm2, s6a, file, 'resources/gestures/arm_close_mouth.json').
+audio(bookworm_class_5_elm2, s6a, file, 'resources/sounds/nao_laugh.wav').
+next(bookworm_class_5_elm2, s6a, "true",  s6b).
+
+move(bookworm_class_5_elm2, s6b, say).
+text(bookworm_class_5_elm2, s6b, "Mijn excuses, Meester Coen. Misschien moet ik mijn data vaker bijwerken!?").
+next(bookworm_class_5_elm2, s6b, "true",  s7).
 
 move(bookworm_class_5_elm2, s7, say).
 text(bookworm_class_5_elm2, s7, "Of misschien kan ik in plaats van te raden, het zelf aan Meester Coen vragen. Wat vind je van judo?").
@@ -321,46 +324,6 @@ text(bookworm_class_5_elm5, s23, "En dat was mijn verhaal over mijn aller eerste
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%   [Element 6 - quiz about the book] - OPTIONAL
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-move(bookworm_class_5_elm6, s1, say).
-text(bookworm_class_5_elm6, s1, "Weten jullie misschien over welk boek ik het heb? Wie kun het raden?").
-moveConfig(bookworm_class_5_elm6, s1, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
-leds(bookworm_class_5_elm6, s1, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
-next(bookworm_class_5_elm6, s1, "correct", s3).
-next(bookworm_class_5_elm6, s1, "incorrect", s2hint2).
-
-move(bookworm_class_5_elm6, s2hint2, say).
-text(bookworm_class_5_elm6, s2hint2, "Dit verhaal speelt zich af in een magisch land, waar kinderen nooit, nooit opgroeien. En het hoofdpersonage had een vriend wiens naam Elfje,  Rinkelbel was. Weet ieman het?").
-moveConfig(bookworm_class_5_elm6, s2hint2, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
-leds(bookworm_class_5_elm6, s2hint2, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
-next(bookworm_class_5_elm6, s2hint2, "correct", s3).
-next(bookworm_class_5_elm6, s2hint2, "incorrect", s2hint3).
-
-move(bookworm_class_5_elm6, s2hint3, say).
-text(bookworm_class_5_elm6, s2hint3, "De schurk in dit verhaal is een piraat met een haak voor een hand en hij is bang voor een krokodil die steeds een tikkend geluid maakt.").
-%TODO: add tick tock sound
-moveConfig(bookworm_class_5_elm6, s2hint3, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
-leds(bookworm_class_5_elm6, s2hint3, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
-next(bookworm_class_5_elm6, s2hint3, "correct", s3).
-next(bookworm_class_5_elm6, s2hint3, "incorrect", s3fail).
-
-move(bookworm_class_5_elm6, s3, say).
-text(bookworm_class_5_elm6, s3, "Ja!  Het was, inderdaat, het boek 'Peter Pan', geschreven door James Barri!").
-leds(bookworm_class_5_elm6, s3, reset).
-next(bookworm_class_5_elm6, s3, "true",  s4).
-
-move(bookworm_class_5_elm6, s3fail, say).
-text(bookworm_class_5_elm6, s3fail, "Mijn aller eerste lievelingsboek is Peter Pan, geschreven door James Barri.").
-leds(bookworm_class_5_elm6, s3fail, reset).
-next(bookworm_class_5_elm6, s3fail, "true",  s4).
-
-move(bookworm_class_5_elm6, s4, say).
-text(bookworm_class_5_elm6, s4, "En nu hou ik echt veel van boeken lezen.").
-leds(bookworm_class_5_elm6, s4, reset).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 7 - conclusion]

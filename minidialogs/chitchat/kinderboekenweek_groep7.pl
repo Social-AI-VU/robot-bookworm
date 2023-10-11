@@ -30,7 +30,7 @@ text(bookworm_class_7_elm1, s6, "Klopt! Ik ben Leo, een robot uit de NAO familie
 next(bookworm_class_7_elm1, s6, "true",  s7).
 
 move(bookworm_class_7_elm1, s7, say).
-text(bookworm_class_7_elm1, s7, "Vorig jaar kwam ik hier met Lena. En deze keer hebben we ook Mike die met ons meedoet. Mike en ik, hebben in het verleden zoveel avonturen samen beleefd. Ik ben erg blij dat hij vandaag bij ons is, als we aan een nieuwe reis beginnen.").
+text(bookworm_class_7_elm1, s7, "Vorig jaar kwam ik hier met Lena om grapjes te leren maken. En vandaag wil ik jullie graag uitnodigen om een nieuwe reis te beginnen.").
 next(bookworm_class_7_elm1, s7, "true",  s8).
 
 move(bookworm_class_7_elm1, s8, say).
