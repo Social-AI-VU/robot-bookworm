@@ -125,7 +125,7 @@ next(kinderboekenweek_individual, s16, "success", s17).
 next(kinderboekenweek_individual, s16, "fail", s17).
 
 move(kinderboekenweek_individual, s17, say).
-text(kinderboekenweek_individual,  s17, "Bizar!").
+text(kinderboekenweek_individual,  s17, "Leuk!").
 next(kinderboekenweek_individual,  s17, "true",  s18).
 
 move(kinderboekenweek_individual, s18, say).

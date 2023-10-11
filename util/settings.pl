@@ -22,9 +22,9 @@ localVariable(teacher_name, "Meester Toine").
 %localVariable(teacher_name, "Meester Coen").
 
 %%% Session settings		    %%%
-%multiSessionDesignId(kinderboekenweek_individual).
+multiSessionDesignId(kinderboekenweek_individual).
 %multiSessionDesignId(kinderboekenweek_groep7). 
-multiSessionDesignId(kinderboekenweek_groep7). 
+%multiSessionDesignId(kinderboekenweek_groep7). 
 %multiSessionDesignId(kinderboekenweek_groep5). 
  
 %kinderboekenweek_groep5
