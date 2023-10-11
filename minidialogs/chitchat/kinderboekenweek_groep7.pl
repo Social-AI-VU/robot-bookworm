@@ -40,7 +40,7 @@ text(bookworm_class_7_elm1, s8, "En wat onzettend leuk dat onze nieuwe reis begi
 minidialog(bookworm_class_7_elm2, [type=classwide, function=teacher_greeting]).
 
 move(bookworm_class_7_elm2, s1, say).
-text(bookworm_class_7_elm2, s1, "Ik zou ook heel graag jullie nieuwe lerares willen ontmoeten. Kinderen, hoe heet jullie Juffrouw?").
+text(bookworm_class_7_elm2, s1, "Ik zou ook heel graag jullie nieuwe lerares willen ontmoeten. Kinderen, hoe heet jullie docent?").
 moveConfig(bookworm_class_7_elm2, s1, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(bookworm_class_7_elm2, s1, "resume", s2).
 
