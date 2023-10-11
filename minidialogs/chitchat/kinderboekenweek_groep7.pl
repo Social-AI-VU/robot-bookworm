@@ -31,7 +31,10 @@ next(bookworm_class_7_elm1, s6, "true",  s7).
 
 move(bookworm_class_7_elm1, s7, say).
 text(bookworm_class_7_elm1, s7, "Vorig jaar kwam ik hier met Lena. En deze keer hebben we ook Mike die met ons meedoet. Mike en ik, hebben in het verleden zoveel avonturen samen beleefd. Ik ben erg blij dat hij vandaag bij ons is, als we aan een nieuwe reis beginnen.").
+next(bookworm_class_7_elm1, s7, "true",  s8).
 
+move(bookworm_class_7_elm1, s8, say).
+text(bookworm_class_7_elm1, s8, "En wat onzettend leuk dat onze nieuwe reis begint tijdens de Kinderboekenweek!").
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   [Element 2 - engaging with the teacher]
 minidialog(bookworm_class_7_elm2, [type=classwide, function=teacher_greeting]).
@@ -149,8 +152,8 @@ text(bookworm_class_7_elm5, s3, "Prima! Hier komt mijn verhaal. Lang geleden woo
 next(bookworm_class_7_elm5, s3, "true", s3a).
 
 move(bookworm_class_7_elm5, s3a, say).
-audio(bookworm_class_7_elm5, s3a, file, 'resources/sounds/techno_macarena.wav').
-anim(bookworm_class_7_elm5, s3a, 'resources/gestures/robot.json').
+audio(bookworm_class_7_elm5, s3a, file, 'resources/sounds/techno_1.wav').
+anim(bookworm_class_7_elm5, s3a, file, 'resources/gestures/I_am_a_robot.json').
 next(bookworm_class_7_elm5, s3a, "true", s4).
 
 move(bookworm_class_7_elm5, s4, say).
@@ -183,10 +186,9 @@ text(bookworm_class_7_elm5, s10, "Maar in plaats van te lezen, liet ik mijn 'Mak
 next(bookworm_class_7_elm5, s10, "true", s10a).
 
 move(bookworm_class_7_elm5, s10a, say).
-audio(bookworm_class_7_elm5, s10a, file, 'resources/sounds/macarena_techno_dance.wav').
+audio(bookworm_class_7_elm5, s10a, file, 'resources/sounds/macarena_techno_shorter.wav').
 %TODO: make shorter music
 anim(bookworm_class_7_elm5, s10a, file, 'resources/gestures/macarena.json').
-anim(bookworm_class_7_elm5, s10b, file, 'resources/gestures/macarena.json').
 next(bookworm_class_7_elm5, s10a, "true",  s11).
 
 move(bookworm_class_7_elm5, s11, say).
@@ -203,7 +205,7 @@ next(bookworm_class_7_elm5, s12a, "true",  s13).
 
 move(bookworm_class_7_elm5, s13, say).
 audio(bookworm_class_7_elm5, s13, file, 'resources/sounds/door_sound.wav').
-next(bookworm_class_7_elm5, s13, "true",  s13).
+next(bookworm_class_7_elm5, s13, "true",  s13a).
 
 move(bookworm_class_7_elm5, s13a, say).
 text(bookworm_class_7_elm5, s13a, "Het boek ging open. en het voelde alsof ik door een magische deur, naar een betoverende wereld ging!").
@@ -226,18 +228,12 @@ text(bookworm_class_7_elm5, s17, "En de woorden toonden een hele nieuwe wereld. 
 audio(bookworm_class_7_elm5, s17, file, 'resources/sounds/peter_pan_song.wav').
 next(bookworm_class_7_elm5, s17, "true", s18).
 
-%move(bookworm_class_7_elm5, s17a, say).
-%audio(bookworm_class_7_elm5, s17a, file, 'resources/sounds/peter_pan_song.wav').
-%TODO: wav too quite
-%next(bookworm_class_7_elm5, s17a, "true", s18).
-
 move(bookworm_class_7_elm5, s18, say).
 text(bookworm_class_7_elm5, s18, "En ook nog een Krokodil, die een wekker klok had ingeslikt! En de wekker ging tik-tok, tik-tok in de buik van de krokodil.").
 next(bookworm_class_7_elm5, s18, "true", s18a).
 
 move(bookworm_class_7_elm5, s18a, say).
 audio(bookworm_class_7_elm5, s18a, file, 'resources/sounds/clock_ticking.wav').
-anim(bookworm_class_7_elm5, s18a, file, 'resources/gestures/dance_move_faster.json').
 next(bookworm_class_7_elm5, s18a, "true", s18b).
 
 move(bookworm_class_7_elm5, s18b, say).
