@@ -8,24 +8,25 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% User setting 		    %%%
 userId('999').
-localVariable(first_name, "Anna").
+localVariable(first_name, "Adriana").
 localVariable(robot_name,"Leo").
 localVariable(operator_name, "Lena").
 
 %localVariable(group_level, "7").
 %localVariable(teacher_name, "Juf Danique").
 
-localVariable(group_level, "6").
-localVariable(teacher_name, "Meester Toine").
+%localVariable(group_level, "6").
+%localVariable(teacher_name, "Meester Toine").
 
-%localVariable(group_level, "5").
-%localVariable(teacher_name, "Meester Coen").
+localVariable(group_level, "6").
+localVariable(teacher_name, "Meester Sander").
 
 %%% Session settings		    %%%
-multiSessionDesignId(kinderboekenweek_individual).
+%multiSessionDesignId(kinderboekenweek_individual).
 %multiSessionDesignId(kinderboekenweek_groep7). 
 %multiSessionDesignId(kinderboekenweek_groep7). 
 %multiSessionDesignId(kinderboekenweek_groep5). 
+multiSessionDesignId(leesrobot_demo_mdr). 
  
 %kinderboekenweek_groep5
 %kinderboekenweek_groep6
