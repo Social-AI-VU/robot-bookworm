@@ -4,7 +4,7 @@
 
 minidialog(leesrobot_demo_elm1, [type=classwide, function=greeting]).
 move(leesrobot_demo_elm1, s1, say).
-text(leesrobot_demo_elm1, s1, "Hallo liefe groep %group_level%! Wat leuk dat ik jullie vandaag mag ontmoeten!").
+text(leesrobot_demo_elm1, s1, "Hallo lieve groep %group_level%! Wat leuk dat ik jullie vandaag mag ontmoeten!").
 anim(leesrobot_demo_elm1, s1, file, 'resources/gestures/wave1.json').
 next(leesrobot_demo_elm1, s1, "true",  s2).
 
@@ -27,7 +27,7 @@ text(leesrobot_demo_elm1, s3b, "Gelukkig! \pau=300\ ").
 next(leesrobot_demo_elm1, s3b, "true",  s4).
 
 move(leesrobot_demo_elm1, s4, say).
-text(leesrobot_demo_elm1,  s4, "Ik ben natuurlijk een robot, en daarom mag ik een kleine computer in mijn kop hebben.").
+text(leesrobot_demo_elm1,  s4, "Ik ben natuurlijk een robot, en heb ik een kleine computer in mijn kop.").
 next(leesrobot_demo_elm1,  s4, "true",  s5).
 
 move(leesrobot_demo_elm1, s5, say).
@@ -91,7 +91,7 @@ anim(leesrobot_demo_elm1,  s23a, file, 'resources/gestures/saxophone.json').
 next(leesrobot_demo_elm1,  s23a, "true",  s26).
 
 move(leesrobot_demo_elm1, s26, say).
-text(leesrobot_demo_elm1,  s26, "Ben ik toch goed in? \pau=900\ ").
+text(leesrobot_demo_elm1,  s26, "Ben ik er goed in? \pau=900\ ").
 leds(leesrobot_demo_elm1,  s26, reset).
 next(leesrobot_demo_elm1,  s26, "true",  s27).
 
@@ -146,7 +146,7 @@ next(leesrobot_demo_elm3,  s3nee2, "true",  s4).
 
 move(leesrobot_demo_elm3, s4, question).
 moveConfig(leesrobot_demo_elm3, s4, [type=yesno, context='answer_yesno', inputModality=[speech=1]]).
-text(leesrobot_demo_elm3, s4, "En wat was jouw favoriete boek toen je een kindje was?").
+text(leesrobot_demo_elm3, s4, "En wat was jouw favoriete boek toen je klein was?").
 next(leesrobot_demo_elm3, s4, "success", s5).
 next(leesrobot_demo_elm3, s4, "fail", s5).
 
@@ -166,7 +166,7 @@ text(leesrobot_demo_elm3, s6, "Dat klinkt als een heel interessant boek! Bedankt
 minidialog(leesrobot_demo_elm4, [type=classwide, function=nao_reader]).
 
 move(leesrobot_demo_elm4, s1, say).
-text(leesrobot_demo_elm4, s1, "En nu, ga ik nog wat aan alle kinderen vragen").
+text(leesrobot_demo_elm4, s1, "Nu, ga ik nog wat aan alle kinderen vragen").
 next(leesrobot_demo_elm4, s1, "true", s2).
 
 move(leesrobot_demo_elm4, s2, say).
@@ -175,7 +175,7 @@ moveConfig(leesrobot_demo_elm4, s2, [eventListener=['resume'='RightBumperPressed
 next(leesrobot_demo_elm4, s2, "resume", s2a).
 
 move(leesrobot_demo_elm4, s2a, say).
-text(leesrobot_demo_elm4, s2a, "En nu, als je lezen, eigelijk, niet zo leuk vind!").
+text(leesrobot_demo_elm4, s2a, "En nu, als je lezen, eigenlijk, niet zo leuk vind!").
 moveConfig(leesrobot_demo_elm4, s2a, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(leesrobot_demo_elm4, s2a, "resume", s3).
 
@@ -186,7 +186,7 @@ next(leesrobot_demo_elm4, s3, "resume", s4).
 %% * point to a few children and ask them which book they are reading and what they like about it.").
 
 move(leesrobot_demo_elm4, s4, say).
-text(leesrobot_demo_elm4, s4, "Steek je hand op als je het wel leuk lijkt als een robot zoals ik met jou het boek bespreekt?").
+text(leesrobot_demo_elm4, s4, "Steek je hand op als je het wel leuk lijkt als een robot zoals ik met jou een boek bespreekt?").
 moveConfig(leesrobot_demo_elm4, s4, [eventListener=['resume'='RightBumperPressed', 'resume'='LeftBumperPressed']]).
 next(leesrobot_demo_elm4, s4, "resume", s5).
 
@@ -226,7 +226,7 @@ text(leesrobot_demo_elm5, s4, "Zie je, ik kon heel goed dansen! Maar ook zingen,
 next(leesrobot_demo_elm5, s4, "true", s5).
 
 move(leesrobot_demo_elm5, s5, say).
-text(leesrobot_demo_elm5, s5, "Ik zei altijd, Waarom lezen als je kunt downloaden? Of computerspelletjes spelen!'").
+text(leesrobot_demo_elm5, s5, "Ik zei altijd, Waarom lezen als je kunt downloaden? Of computerspelletjes kan spelen!'").
 next(leesrobot_demo_elm5, s5, "true", s6).
 
 move(leesrobot_demo_elm5, s6, say).
@@ -257,7 +257,7 @@ anim(leesrobot_demo_elm5, s10a, file, 'resources/gestures/macarena.json').
 next(leesrobot_demo_elm5, s10a, "true",  s11).
 
 move(leesrobot_demo_elm5, s11, say).
-text(leesrobot_demo_elm5, s11, "En toen, het ging een beetje mis. Ik struikelde over mijn eigen voeten en landde boven op een oud, stoffig boek. Een boek met een versleten leren kaft!").
+text(leesrobot_demo_elm5, s11, "En toen ging het een beetje mis. Ik struikelde over mijn eigen voeten en landde boven op een oud, stoffig boek. Een boek met een versleten leren kaft!").
 next(leesrobot_demo_elm5, s11, "true", s12).
 
 move(leesrobot_demo_elm5, s12, say).
@@ -308,7 +308,7 @@ audio(leesrobot_demo_elm5, s18a, file, 'resources/sounds/clock_ticking.wav').
 next(leesrobot_demo_elm5, s18a, "true", s18b).
 
 move(leesrobot_demo_elm5, s18b, say).
-text(leesrobot_demo_elm5, s18b, "En ik las en las totdat Siri me aanraakte en zei, Leo, het is nacht. Je hebt de hele dag gelezen! We moeten nop onze batterijen opladen. Waarom komen we morgen niet terug en lezen dan verder?").
+text(leesrobot_demo_elm5, s18b, "En ik las en las totdat Siri me aanraakte en zei, Leo, het is nacht. Je hebt de hele dag gelezen! We moeten nog onze batterijen opladen. Waarom komen we morgen niet terug en lezen dan verder?").
 next(leesrobot_demo_elm5, s18b, "true", s19).
 
 move(leesrobot_demo_elm5, s19, say).
@@ -339,14 +339,14 @@ text(leesrobot_demo_elm5, s23, "En dat was mijn verhaal over mijn aller eerste l
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 move(leesrobot_demo_elm6, s1, say).
-text(leesrobot_demo_elm6, s1, "Weten jullie misschien over welk boek ik het heb? Wie kun het raden?").
+text(leesrobot_demo_elm6, s1, "Weten jullie misschien over welk boek ik het heb? Wie kan het raden?").
 moveConfig(leesrobot_demo_elm6, s1, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
 leds(leesrobot_demo_elm6, s1, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
 next(leesrobot_demo_elm6, s1, "correct", s3).
 next(leesrobot_demo_elm6, s1, "incorrect", s2hint2).
 
 move(leesrobot_demo_elm6, s2hint2, say).
-text(leesrobot_demo_elm6, s2hint2, "Dit verhaal speelt zich af in een magisch land, waar kinderen nooit, nooit opgroeien. En het hoofdpersonage had een vriend wiens naam Elfje,  Rinkelbel was. Weet ieman het?").
+text(leesrobot_demo_elm6, s2hint2, "Dit verhaal speelt zich af in een magisch land, waar kinderen nooit, nooit opgroeien. En het hoofdpersonage had een vriend wiens naam Elfje,  Rinkelbel was. Weet iemand het?").
 moveConfig(leesrobot_demo_elm6, s2hint2, [eventListener=['correct'='RightBumperPressed', 'incorrect'='LeftBumperPressed']]).
 leds(leesrobot_demo_elm6, s2hint2, direct, ["RightFootLeds", "LeftFootLeds"], ["green", "red"]).
 next(leesrobot_demo_elm6, s2hint2, "correct", s3).
@@ -361,7 +361,7 @@ next(leesrobot_demo_elm6, s2hint3, "correct", s3).
 next(leesrobot_demo_elm6, s2hint3, "incorrect", s3fail).
 
 move(leesrobot_demo_elm6, s3, say).
-text(leesrobot_demo_elm6, s3, "Ja!  Het was, inderdaat, het boek 'Peter Pan', geschreven door James Barri!").
+text(leesrobot_demo_elm6, s3, "Ja!  Het was, inderdaad, het boek 'Peter Pan', geschreven door James Barri!").
 leds(leesrobot_demo_elm6, s3, reset).
 next(leesrobot_demo_elm6, s3, "true",  s4).
 

@@ -11,7 +11,9 @@
 
 multiSessionDesign(leesrobot_demo_mdr, [leesrobot_demo_mdr]).
 %sessionDesign(leesrobot_demo, [general_wakeup, leesrobot_demo_elm1, bookworm_class_5_elm2, general_rest]).
-sessionDesign(leesrobot_demo_mdr, [general_wakeup, leesrobot_demo_elm1, leesrobot_demo_elm2, leesrobot_demo_elm3, leesrobot_demo_elm4, leesrobot_demo_elm5, leesrobot_demo_elm6, leesrobot_demo_elm7, general_rest]).
+%sessionDesign(leesrobot_demo_mdr, [general_wakeup, leesrobot_demo_elm1, leesrobot_demo_elm2, leesrobot_demo_elm3, leesrobot_demo_elm4, leesrobot_demo_elm5, leesrobot_demo_elm6, leesrobot_demo_elm7, general_rest]).
+sessionDesign(leesrobot_demo_mdr, [general_wakeup, leesrobot_demo_elm1, leesrobot_demo_elm4, leesrobot_demo_elm5, leesrobot_demo_elm6, leesrobot_demo_elm7, general_rest]).
+
 
 %multiSessionDesign(kinderboekenweek_groep7, [kinderboekenweek_groep7]).
 %sessionDesign(kinderboekenweek_groep7, [general_wakeup, bookworm_class_7_elm4, bookworm_class_7_elm5, bookworm_class_7_elm7, general_rest]).

@@ -19,7 +19,7 @@ localVariable(operator_name, "Lena").
 %localVariable(teacher_name, "Meester Toine").
 
 localVariable(group_level, "6").
-localVariable(teacher_name, "Meester Sander").
+localVariable(teacher_name, "Meester Tobias").
 
 %%% Session settings		    %%%
 %multiSessionDesignId(kinderboekenweek_individual).
