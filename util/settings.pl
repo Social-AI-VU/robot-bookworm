@@ -6,45 +6,16 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% SESSION SETTINGS		    %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% User setting 		    %%%
+%%% User settings 		    %%%
 userId('999').
 localVariable(first_name, "Adriana").
-localVariable(robot_name,"Leo").
-localVariable(operator_name, "Lena").
-
-%localVariable(group_level, "7").
-%localVariable(teacher_name, "Juf Danique").
-
-%localVariable(group_level, "6").
-%localVariable(teacher_name, "Meester Toine").
-
-localVariable(group_level, "6").
-localVariable(teacher_name, "Meester Tobias").
 
 %%% Session settings		    %%%
-%multiSessionDesignId(kinderboekenweek_individual).
-%multiSessionDesignId(kinderboekenweek_groep7). 
-%multiSessionDesignId(kinderboekenweek_groep7). 
-%multiSessionDesignId(kinderboekenweek_groep5). 
-multiSessionDesignId(leesrobot_demo_mdr). 
- 
-%kinderboekenweek_groep5
-%kinderboekenweek_groep6
-%kinderboekenweek_groep7
-%kinderboekenweek_individual
+multiSessionDesignId(bookworm_intervention). 
 sessionId(1).
 
 %%% Memory settings		    %%%
 continueSession(false).
-useMemory(true).
-
-%%% Math tutor settings		    %%%
-resetMathLevel(true).
-mathCorrectThreshold(1).
-interactionDurationInterval(30000).
-startMathLevel(5).
-enablePersonalization(1).
-enableSupport(1).
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -83,3 +54,11 @@ keyValue(default, default, maxAnswerTime, [	feet=3000,
 keyValue(default, default, modalitySwitchResponse, [feet='Sorry, dat ging even mis. Je kunt nu mijn voeten gebruiken om je antwoord door te geven.',
 						    speech='Sorry, dat ging even mis.  Je mag je antwoord nu hardop tegen mij zeggen.',
 						    tablet='Sorry, dat ging even mis. Je kunt nu de tè blèet gebruiken om je antwoord door te geven.']).
+%%% Other default settings		    %%%
+useMemory(true).
+resetMathLevel(true).
+mathCorrectThreshold(1).
+interactionDurationInterval(30000).
+startMathLevel(5).
+enablePersonalization(1).
+enableSupport(1).

@@ -323,9 +323,36 @@ leds(test_feet, s2, reset).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Dummies						   %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-remove_minidialog(test_remove, s1, []).
+remove_minidialog(dummy_remove, s1, []).
+insert_minidialog(dummy_insert, s4, dummy_next).
+set_umvariable(dummy_set_variable, s1, dummy_key, dummy_value).
+insert_minidialog_when_active(dummy, s2, [type=math]).
+text_generator(dummy, s1, dummy).
+
 save_sound(dummy_sound, s1, sound_dummy, "resources/sounds/dummy.wav").
 prepare_sound_anim(dummy_anim, s1).
 prepare_motion_anim(dummy_motion, s1).
 prepare_led_anim(dummy_led, s1).
 
+minidialog(dummy_minidialog, [type=narrative, thread=dummy, position=1]).
+dependencies(dummy_dependecy, [[[history=dummy_minidialog, filter=green]]]).
+
+math_generate(dummy, s1).
+math_evaluate(dummy, s1, noanswer, 0).
+display_math(dummy, s2).
+math_support(dummy, s7incor).
+math_info_generate(dummy, s1, 6, 300, kleine_som_100).
+math_explain_hints(dummy, s8yes).
+math_start_timer(dummy, s1).
+display_math_with_answer(dummy, s1).
+display_math_hints(dummy,s1).
+display_math_hints(dummy,s1,dummy).
+display_math_hints_with_answers(dummy,s1).
+display_math_hints_with_answers(dummy,s1,dummy).
+
+math_correct_acknowledge("Ja, dat had ik ook").
+math_correct_praise("Goed werk.").
+math_incorrect("Hee, ik zelf kwam tot een ander antwoord.").
+math_no_answer("Soms kom ik er ook niet uit.").
+math_move_on("Dat is niet erg. Ik heb nog zat andere vragen. Laten we gewoon verder gaan.").
+math_incorrect_after_hint("Ik kom nog steeds tot een ander antwoord.").
