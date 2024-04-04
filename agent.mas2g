@@ -1,7 +1,7 @@
 use 'util/sic-eis-connector.jar' as environment with
 		server='localhost',
 		flowkey='util/dialogflow_keyfile.json',
-		flowagent='seed-cxhe',
+		flowagent='robotbookworm-pkba',
 		flowlang='nl-NL'.
 		
 define agent_core as agent {
