@@ -6,7 +6,7 @@ use '../agent_actions' as actionspec.
 
 module handleMemoryData(Key, Value) {
 
-	if bel(Value \= 'None', Key \= 'DialogHistory', Key \= 'NarrativeHistory', Key \= 'MoveHistory', Key \= 'TopicsOfInterest', waitingForMemoryData(Key), userModel(UserModel)) then {
+	if bel(Value \= 'None', Key \= 'DialogHistory', Key \= 'NarrativeHistory', Key \= 'MoveHistory', Key \= 'TopicsOfInterest', Key \= 'Entry', waitingForMemoryData(Key), userModel(UserModel)) then {
 		% import user model data (except led data)
 		if bel(not(waitingForMemoryLed(Key)), updateUserModel(Key, Value, UserModel, NewUserModel))
 			then delete(userModel(UserModel)) + insert(userModel(NewUserModel)). 
@@ -55,6 +55,12 @@ module handleMemoryData(Key, Value) {
 		if bel(not(waitingForMemoryData('DialogHistory')), not(waitingForMemoryData('NarrativeHistory')), 
 				not(waitingForMemoryData('MoveHistory')), waitingForHistory)
 			then delete(waitingForHistory).
+	}
+	
+	% Import entry data
+	if bel(Value \= 'None', Key = 'Entry', waitingForMemoryData('Entry')) then 
+	{
+		if bel(updateUserModelList(Value, UserModel, NewUserModel)) then delete(userModel(UserModel)) + insert(userModel(NewUserModel)). 
 	}
 	
 	% release key if not data could be imported

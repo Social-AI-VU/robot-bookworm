@@ -271,4 +271,7 @@ module agent_events {
 	% If move has been completed,  
 	if bel(currentMinidialog(Minidialog), completed(Move), nextCondition(C)) then nextDialogMove(Minidialog, Move, C).
 	
+	% If next dialog has been selected.
+	if bel(selectedMinidialog(_, _), not(waitingForMemoryData('Entry'))) then prepareNextMinidialog.
+	
 }
