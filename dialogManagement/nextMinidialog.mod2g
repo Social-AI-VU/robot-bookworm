@@ -41,42 +41,10 @@ module nextMinidialog {
 		
 		if bel(SessionElement = [type=math]) then selectMathDialog(RemainingElements).
 		
+		if bel(SessionElement = [placeholder=PlaceHolderID], userId(UserId)) then getMemoryEntry(UserId, 'generated_dialogs', PlaceHolderID) + insert(selectedMinidialog(SessionElement, RemainingElements)).
+		
 		% If no minidialog could be selected, go to the next element of the session.
 		if not(bel(selectedMinidialog(_, _))) then delete(session(Session)) + insert(session(RemainingElements)) + nextMinidialog + log(dialogHistory(noneSelected)).
 		
-		% Process the selected minidialog.
-		if bel(selectedMinidialog(Selected, Remaining), userId(UserId)) then 
-		{
-			% Delete currentMinidialog if there is any (on init there is not currentMinidialog)
-			if bel(currentMinidialog(Minidialog)) then delete(currentMinidialog(Minidialog)).
-			
-			% Delete the current session and insert currentMinidialog, currentMove (start is default s1), and the remaining session elements.
-			% Import relevant user model variables for this minidialog.
-			if bel(not(moveReset(_)); Selected=general_wakeup) then delete(session(Session))
-				+ insert(currentMinidialog(Selected), currentMove(s1), session(Remaining))
-				+ setMoveHistory(UserId, s1).
-			
-			if bel(moveReset(SelectedMove), Selected\=general_wakeup) then delete(session(Session), moveReset(SelectedMove))
-				+ insert(currentMinidialog(Selected), currentMove(SelectedMove), session(Remaining))
-				+ setMoveHistory(UserId, SelectedMove). 
-			
-			% If memory is used, load interact data from memory
-			if bel(useMemory(true)) then loadInteractantData(Selected).
-			
-			% Update dialog history.
-			if bel(dialogHistory(History), updateDialogHistory(Selected, UpdatedHistory))
-				then delete(dialogHistory(History)) + insert(dialogHistory(UpdatedHistory))+ setDialogHistory(UserId, Selected) + setMoveHistory(UserId, s1) + log(dialogHistory(UpdatedHistory)).
-			
-			% If minidialog is part of narrative thread then update narrative history.
-			if bel(minidialog(Selected, [type=narrative, thread=Thread, position=Pos]), narrativeHistory(History), updateNarrativeHistory(Thread, UpdatedHistory))
-				then delete(narrativeHistory(History)) + insert(narrativeHistory(UpdatedHistory)) + setNarrativeHistory(UserId, Thread, Pos) + log(narrativeHistory(UpdatedHistory)).
-			
-			% Clean selectedMinidialog.
-			if true then delete(selectedMinidialog(Selected, Remaining)).
-		}
-		
-		% Log the user model during each minidialog change.
-		if bel(getUserModelWithoutLocal(UserModel)) then log(userModel(UserModel)).
 	}	
-	
 }

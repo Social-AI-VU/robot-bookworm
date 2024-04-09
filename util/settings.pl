@@ -11,7 +11,7 @@ userId('999').
 localVariable(first_name, "Adriana").
 
 %%% Session settings		    %%%
-multiSessionDesignId(bookworm_intervention). 
+multiSessionDesignId(test). 
 sessionId(1).
 
 %%% Memory settings		    %%%
