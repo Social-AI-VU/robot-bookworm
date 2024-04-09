@@ -52,7 +52,7 @@ next(co_reading,  s20nee3, "true",  s21).
 move(co_reading, s21, question).
 moveConfig(co_reading, s21, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(co_reading, s21, "Wat denk je dat er hierna gaat gebeuren in het verhaal? Ik ben heel benieuwd naar jouw ideeën!").
-next(co_reading, s21, "true", s2`).
+next(co_reading, s21, "true", s2).
 
 move(co_reading, s22, say).
 text(co_reading, s22, "Dat klinkt echt spannend! Ik ben zo benieuwd naar wat je gaat ontdekken terwijl je verder leest!").
