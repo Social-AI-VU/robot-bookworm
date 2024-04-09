@@ -4,7 +4,7 @@
 
 % Here we will create an engaging dialogue which apply the implementation intention strategy in a child friendly manner.
 % Robot explains this strategy in playful way, and walks the child through the process of filling out the "boekenlegger"
-
+%
 % START
 % Robot: "I have a special secret to share with you today! It's a magic trick to make reading even more fun and easier. Do you want to know what it is?"
 % Child: "Yes!"
@@ -12,9 +12,10 @@
 % It's like a treasure map that helps you decide when and where you'll read your new book. 
 % And guess what? I have a special bookmark here for you to fill out that will help you make your very own Super Reader Plan/Reading Adventure Passport."
 
-minidialog(implementation_intention, [type=book, function=co-reading]).
-move(connective_chat, s1, say).
-text(connective_chat,  s1, "Start chat").
+minidialog(implementation_intention, [type=guiding, function=reading_strategy]).
+move(implementation_intention, s1, say).
+text(implementation_intention,  s1, "Start").
+next(implementation_intention,  s1, "true",  s2).
 
 % BODY
 % The robot directs the child in filling out the plan on the boekenlegger. The process is framed in playful way 
@@ -40,9 +41,8 @@ text(connective_chat,  s1, "Start chat").
 % Happy Reading, Explorer! 📚✨
 %
 
-next(connective_chat,  s1, "true",  s2).
-move(connective_chat, s2, say).
-text(connective_chat, s2, "End.").
+move(implementation_intention, s2, say).
+text(implementation_intention, s2, "End.").
 
 % END 
 % Robot checks with the child if he finished and wraps up.
