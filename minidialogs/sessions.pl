@@ -29,7 +29,7 @@ multiSessionDesign(test, [testing_short]).
 sessionDesign(testing_short, [general_wakeup, test_color, general_rest]).
 
 multiSessionDesign(test_placeholder, [test_placeholder]).
-sessionDesign(test_placeholder, [general_wakeup, [placeholder=1], general_rest]).
+sessionDesign(test_placeholder, [general_wakeup, [placeholder='1'], general_rest]).
 
 
 

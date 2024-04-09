@@ -41,11 +41,10 @@ module nextMinidialog {
 		
 		if bel(SessionElement = [type=math]) then selectMathDialog(RemainingElements).
 		
-		if bel(SessionElement = [placeholder=PlaceHolderID], userId(UserId)) then getMemoryEntry(UserId, 'gen_dialogs', PlaceHolderID) + insert(selectedMinidialog(SessionElement, RemainingElements)).
+		if bel(SessionElement = [placeholder=PlaceHolderID], userId(UserId)) then getMemoryEntry(UserId, 'generated_dialogs', PlaceHolderID) + insert(selectedMinidialog(SessionElement, RemainingElements)).
 		
 		% If no minidialog could be selected, go to the next element of the session.
 		if not(bel(selectedMinidialog(_, _))) then delete(session(Session)) + insert(session(RemainingElements)) + nextMinidialog + log(dialogHistory(noneSelected)).
 		
 	}	
-	
 }

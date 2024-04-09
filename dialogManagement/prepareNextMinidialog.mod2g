@@ -4,6 +4,7 @@ use '../minidialogs/co_creation/*.pl' as knowledge.
 use '../minidialogs/util/*.pl' as knowledge.
 use '../userModel/loadInteractantData' as module.
 use '../agent_actions' as actionspec.
+use nextMinidialog as module.
 
 
 order=linearall.
@@ -11,8 +12,15 @@ order=linearall.
 module prepareNextMinidialog {
 		
 		% Find correct minidialog id for placeholder template
-		if bel(selectedMinidialog([placeholder=PlaceHolderID], Remaining), getUserModelValue(gen_minidialog_id, Selected))
-			then delete(selectedMinidialog([placeholder=PlaceHolderID], Remaining)) + insert (selectedMinidialog(Selected, Remaining)).
+		if bel(selectedMinidialog([placeholder=PlaceHolderID], Remaining)) then {
+		
+			if bel(getUserModelValue(minidialog_template_id, Selected))
+				then delete(selectedMinidialog([placeholder=PlaceHolderID], Remaining)) + insert (selectedMinidialog(Selected, Remaining)).
+				
+			if bel(not(getUserModelValue(minidialog_template_id, _)), session(Session))
+				then delete(selectedMinidialog([placeholder=PlaceHolderID], Remaining), session(Session)) + insert(session(Remaining)) 
+					+ log(dialogHistory('no correct template found')) + nextMinidialog.
+		}
 		
 		% Process the selected minidialog.
 		if bel(session(Session), selectedMinidialog(Selected, Remaining), userId(UserId)) then 

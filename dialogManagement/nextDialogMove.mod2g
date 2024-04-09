@@ -36,7 +36,11 @@ module nextDialogMove(Minidialog, Move, C) {
 		then insert(currentMove(NextMove)) + setMoveHistory(UserId, NextMove). % Progress: move to next move
 	if bel(move(Minidialog, Move, continuator))
 		then selectNextMove(Minidialog, Move).
-		
+	
+	% initialize move specific parameters for new move (if any).
+	if bel(currentMinidialog(MDnew), currentMove(MVnew), move(MDnew, MVnew, question), getInputModalityOrder(MDnew, MVnew, Order), nth0(0, Order, NewModality)) 
+		then insert(currentInputModality(NewModality), modalityCounter(0), currentAttempt(1), mcCounter(0)).
+	
 	% ... or go to next minidialog if a minidialog has been completed (no next move has been specified for the minidialog).
 	if goal(session([])), not(bel(next(Minidialog, Move, _, _))) then nextMinidialog.
 }
