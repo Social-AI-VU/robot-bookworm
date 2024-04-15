@@ -1,6 +1,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% 	          Session 2:       %%%
+%%% 	          Session 2:  implementation intention                       %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% An implementation intention is a self-regulatory strategy in the form of if-then-plans that can lead to better goal attainment, as well as create useful habits. 
+% It is subordinate to goal intentions as it specifies the when, where and how portions of goal-directed behavior.
 
 % Here we will create an engaging dialogue which apply the implementation intention strategy in a child friendly manner.
 % Robot explains this strategy in playful way, and walks the child through the process of filling out the "boekenlegger"
