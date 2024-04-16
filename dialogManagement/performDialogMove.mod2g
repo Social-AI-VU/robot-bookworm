@@ -15,7 +15,7 @@ module performDialogMove(Minidialog, Move) {
 	%%				DIALOG ATTRIBUTES				%%
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	% Say what needs to be said.
-	if bel((text(Minidialog, Move, Text); text_generator(Minidialog, Move, Source), generate_text_from_source(Source, Text)),
+	if bel((text(Minidialog, Move, Text); text_generator(Minidialog, Move, Source), generate_text_from_source(Source, Text); placeholder_text(Minidialog, Move, ID), getUserModelValue(ID, Text)),
 			getSpeechSpeed(Minidialog, Move, Speed), replaceVar(Text, Text2), addSpeechSpeed(Text2, Speed, TextProcessed)) 
 		then 
 		{

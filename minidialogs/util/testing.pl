@@ -79,18 +79,22 @@ text(test_beroep, s2fail1, "Dat ging mis.").
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Color 2 - Testing open question	                   %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-move(test_open, s1, question).
-moveConfig(test_open, s1, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(test_open, s1, "Waarom is een zeeluiaard je lievelingsdier?").
-display(test_open, s1, "Waarom is een zeeluiaard je lievelingsdier?", always).
-next(test_open, s1, 'success', s2).
-next(test_open, s1, 'fail', s2f).
+move(test_open, s1, say).
+text(test_open, s1, "Test vraag").
+next(test_open, s1, "true", s2).
 
-move(test_open, s2, say).
-text(test_open, s2, "Daar ben ik het helemaal mee eens.").
+move(test_open, s2, question).
+moveConfig(test_open, s2, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(test_open, s2, "Waarom is een zeeluiaard je lievelingsdier?").
+display(test_open, s2, "Waarom is een zeeluiaard je lievelingsdier?", always).
+next(test_open, s2, 'success', s3).
+next(test_open, s2, 'fail', s3f).
 
-move(test_open, s2f, say).
-text(test_open, s2f, "Leuk hoor.").
+move(test_open, s3, say).
+text(test_open, s3, "Daar ben ik het helemaal mee eens.").
+
+move(test_open, s3f, say).
+text(test_open, s3f, "Leuk hoor.").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Test sound - Testing sound recording and playing	   %%%

@@ -6,11 +6,11 @@ use '../agent_actions' as actionspec.
 
 module handleMemoryData(Key, Value) {
 
-	if bel(Value \= 'None', Key \= 'DialogHistory', Key \= 'NarrativeHistory', Key \= 'MoveHistory', Key \= 'TopicsOfInterest', waitingForMemoryData(Key), userModel(UserModel)) then {
+	if bel(Value \= 'None', Key \= 'DialogHistory', Key \= 'NarrativeHistory', Key \= 'MoveHistory', Key \= 'TopicsOfInterest', Key \= 'Entry', waitingForMemoryData(Key), userModel(UserModel)) then {
 		% import user model data (except led data)
 		if bel(not(waitingForMemoryLed(Key)), updateUserModel(Key, Value, UserModel, NewUserModel))
-			then delete(userModel(UserModel)) + insert(userModel(NewUserModel)). 
-		
+			then delete(userModel(UserModel)) + insert(userModel(NewUserModel)).
+				
 		% import user led data
 		if bel(waitingForMemoryLed(Key), string_to_nested_list(Value, LedAnim), 
 				updateUserModel(Key, LedAnim, UserModel, NewUserModel))
@@ -55,6 +55,15 @@ module handleMemoryData(Key, Value) {
 		if bel(not(waitingForMemoryData('DialogHistory')), not(waitingForMemoryData('NarrativeHistory')), 
 				not(waitingForMemoryData('MoveHistory')), waitingForHistory)
 			then delete(waitingForHistory).
+	}
+	
+	% Import entry data
+	if bel(Value \= 'None', Key = 'Entry', waitingForMemoryData('Entry'), userModel(UserModel)) then 
+	{
+		if true then log(value(Value)).
+		if bel(updateUserModelList(Value, UserModel, NewUserModel)) then delete(userModel(UserModel)) + insert(userModel(NewUserModel)).
+		% Log the user model during each minidialog change.
+		if bel(getUserModelWithoutLocal(UpdatedUserModel)) then log(userModel(UpdatedUserModel)).
 	}
 	
 	% release key if not data could be imported
