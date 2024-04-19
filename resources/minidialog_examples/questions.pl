@@ -72,7 +72,7 @@ next(example_input_1, s1, "success", s2).
 next(example_input_1, s1, "fail", s2f). 
 
 move(example_input_2, s1, question).
-moveConfig(example_input_1, s1, [type=input, context="richting", options=['linksaf', 'rechtsaf', 'rechtdoor'], fast=yes, umVariable=richting_in_route]).
+moveConfig(example_input_2, s1, [type=input, context="richting", options=['linksaf', 'rechtsaf', 'rechtdoor'], fast=yes, umVariable=richting_in_route]).
 text(example_input_2, s1, "Wil je liever linksaf, rechtsaf, of rechtdoor?"). %Note: in your dialogflow entity you can specify synonims. For example, 'links' and 'rechts' are synonyms for 'linksaf' en 'rechtsaf' respectively.
 next(example_input_2, s1, "linksaf", s2links).
 next(example_input_2, s1, "rechtsaf", s2rechts).
