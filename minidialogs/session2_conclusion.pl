@@ -12,7 +12,7 @@
 
 % In the next two sessions, we will follow up on this question.
 
-minidialog(intriguing_conclusion, [type=book, function=finilizing]).
+minidialog(intriguing_conclusion, [type=book, function=concluding]).
 move(intriguing_conclusion, s1, say).
 text(intriguing_conclusion,  s1, "Nu we elkaar een beetje beter hebben leren kennen en ik heb mijn best gedaan om een speciaal boek te vinden dat echt bij je past.").
 next(intriguing_conclusion,  s1, "true",  s2).
@@ -24,32 +24,28 @@ next(intriguing_conclusion,  s2, "true",  s3).
 % TODO: LLM generated personalized intriguing_observation
 % LLM: In dit boek zul je iets tegenkomen dat te maken heeft met jouw liefde voor [interest1, bijvoorbeeld: honden/schaatsen/tekenen].
 
+% Intriguing observation
+% TODO: LLM make an "intriguing observation", to create curiosity and anticipation in a child
+% (Kuhu calls this a "hook" :)
+% e.g "I've heard there are many cat in this book, and something very exciting happens to them in the first chapter!"
+
+% observation for active reading
+% To conclude the session, we  make an observation to promote active_reading. 
+% The intention is to achieve "something to look forward to" and "active reading" framing effect". This "intriguing observation" static.
+
 move(intriguing_conclusion, s3, question).
 moveConfig(intriguing_conclusion, s3, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(intriguing_conclusion, s3, "So while you read, I would like you to hunt for those connections between events or characters in the book -  and your own interests.").
+text(intriguing_conclusion, s3, "In dit boek zul je meer dingen tegenkomen dat te maken heeft met wat jij leuk en interessant vindt. ").
 next(intriguing_conclusion, s3, "true", s4).
 
 move(intriguing_conclusion, s4, say).
 text(intriguing_conclusion, s4, "En de volgende keer dat we elkaar zien, zou ik graag horen of je zulke overeenkomsten hebt gevonden.").
-next(intriguing_conclusion, s4, "true", s5).
+%Ik ben benieuwd of je de verbindingen zelf kunt ontdekken!
+next(intriguing_conclusion, s4, "true", s6).
 
-move(intriguing_conclusion, s5, question).
-moveConfig(intriguing_conclusion, s5, [type=yesno, context='answer_yesno']).
-text(intriguing_conclusion, s5, "Lijkt je dat een goed idee? Zullen we dit plan volgen als je het boek leest?").
-next(intriguing_conclusion, s5, "answer_yes", s6).
-next(intriguing_conclusion, s5, "answer_no", s6_no).
-next(intriguing_conclusion, s5, "answer_dontknow", s6_no).  % Assuming 'don't know' should be handled as a 'no'
-next(intriguing_conclusion, s5, "fail", s6_no).
-
-% Yes Response
 move(intriguing_conclusion, s6, say).
-text(intriguing_conclusion, s6, "Super! Ik kan niet wachten om te horen wat je ervan vindt en om onze gesprekken voort te zetten de volgende keer!").
+text(intriguing_conclusion, s6, "Super! Ik kan niet wachten om te horen wat je van het boek vindt!").
 next(intriguing_conclusion, s6, "true", s7).
-
-% No and Don't Know Response
-move(intriguing_conclusion, s6_no, say).
-text(intriguing_conclusion, s6_no, "Dat is oké, we vinden wel een manier die beter bij jou past. Misschien kun je het boek op je eigen manier verkennen en ons verrassen met wat je vindt!").
-next(intriguing_conclusion, s6_no, "true", s7).
 
 move(intriguing_conclusion, s7, say).
 text(intriguing_conclusion, s7, "Onze tijd is bijna op. Je mag dit boek en je speciale boekenlegger mee naar huis nemen en lekker verder lezen!").
