@@ -2,7 +2,7 @@
 %%% 	          Session 2: connective chat      - optional                 %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-minidialog(connective_chat, [type=book, function=coreading]).
+minidialog(connective_chat, [type=book, function=chat]).
 move(connective_chat, s1, say).
 text(connective_chat,  s1, "Start connective chat to bridge between the book handover and reading strategy discussion.").
 next(connective_chat,  s1, "true",  s2).
