@@ -84,5 +84,5 @@ text(tutorial,  s14y, "%operator_name%, kun je even helpen?").
 next(tutorial,  s14y, "true",  s15).
 
 move(tutorial, s15, say).
-text(tutorial,  s15, "Top, laten we dan nog even kletsen.").
+text(tutorial,  s15, "Top, laten we verder gaan").
  

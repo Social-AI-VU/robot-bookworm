@@ -9,6 +9,8 @@
 %%% User settings 		    %%%
 userId('999').
 localVariable(first_name, "Adriana").
+localVariable(robot_name, "Leo").
+localVariable(operator_name, "Lena").
 
 %%% Session settings		    %%%
 multiSessionDesignId(test). 
