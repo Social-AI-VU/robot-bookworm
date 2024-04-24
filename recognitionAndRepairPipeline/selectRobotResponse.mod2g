@@ -63,8 +63,13 @@ module selectRobotResponse(Minidialog, Move, Ans, Data) {
 					
 					
 					%for open questions
-					if bel(Type=openend)
-						then insert(nextCondition('success')).
+					if bel(Type=openend) then {
+						if bel(keyValue(Minidialog, Move, umVariable, _), getTextFromData(Data, Text), userModel(UserModel), updateUserModel(Key, Text, UserModel, UpdatedUserModel))
+							then delete(userModel(UserModel)) + insert(userModel(UpdatedUserModel)) + setInteractantData(UserId, Key, Text).
+					
+						if true then insert(nextCondition('success')).
+					}
+						
 					
 					%Logging
 					if bel(member((text=Text), Data), currentInputModality(CurrentModality), currentAttempt(CurrentAttempt))

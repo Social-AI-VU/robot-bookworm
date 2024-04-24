@@ -318,6 +318,8 @@ pruneSession([CurrentDialog | SessionRemain], [CurrentHistory | HistoryRemain], 
 pruneSession(Session, [], Session).
 pruneSession([], [], []).
 
+getTextFromData([text=Text], Text).
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Math			            		   %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

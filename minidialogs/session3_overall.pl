@@ -143,7 +143,6 @@ next(book_discussions, s16_no_2, "true", s17).
 
 move(book_discussions, s17, say).
 text(book_discussions, s17, "Bedankt voor het delen! Het is leuk als iets in het boek je aanspreekt. Wat betekende dat voor jou?").
-next(book_discussions, s17, "true").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %  LLM Block  Observation-Interest:

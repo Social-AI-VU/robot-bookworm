@@ -13,7 +13,7 @@ localVariable(robot_name, "Leo").
 localVariable(operator_name, "Lena").
 
 %%% Session settings		    %%%
-multiSessionDesignId(test). 
+multiSessionDesignId(bookworm_intervention). 
 sessionId(1).
 
 %%% Memory settings		    %%%

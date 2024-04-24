@@ -1,5 +1,39 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% 	          Functional: tutorial			   %%%
+%%% 		      ROBOT BOOKWORM		           %%%
+%%%  	   Session 1: Shared general minidialogs           %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% 	          	Greeting			   %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+minidialog(first_intro, [type=functional, function=greeting]).
+move(first_intro, s1, say).
+text(first_intro, s1, "Hoi! Wat leuk dat je er bent!").
+anim(first_intro, s1, file, "resources/gestures/wave1.json").
+next(first_intro, s1, "true", s2).
+
+move(first_intro, s2, say).
+text(first_intro, s2, "Volgens mij hebben wij elkaar al eens eerder gezien in de klas.").
+next(first_intro, s2, "true", s3).
+
+move(first_intro, s3, say).
+text(first_intro, s3, "Maar leuk om je nu echt te kunnen spreken.").
+next(first_intro, s3, "true", s4).
+
+move(first_intro, s4, say).
+text(first_intro, s4, "Zoals je weet heet ik %robot_name%.").
+next(first_intro, s4, "true", s5).
+
+move(first_intro, s5, say).
+moveConfig(first_intro, s5, [waitTimer=5000]).
+text(first_intro, s5, "Hoe heet jij?").
+next(first_intro, s5, "true", s6).
+
+move(first_intro, s6, say).
+text(first_intro, s6, "Aangenaam %first_name%!").
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% 	          	Tutorial			   %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 minidialog(tutorial, [type=functional, function=tutorial]).

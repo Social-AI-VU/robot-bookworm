@@ -81,7 +81,7 @@ next(example_input_2, s1, "fail", s2f).
 
 move(example_input_3, s1, question).
 moveConfig(example_input_1, s1, [type=input, context="animals", options=['Hond', 'Kat', 'Tijger', 'Dolfijn', 'Paard'], fast=yes, umVariable=lievelingsdier]).
-text(example_input_3, s1, "Wil je liever linksaf, rechtsaf, of rechtdoor"). %Here you want to use plural synonyms, where you pick a baseform and consistently stick to it. For example, paarden is a synonim (in dialogflow) for paard. All the references in the text are in singular form. For example, "Waarom is een %lievelingsdier% je lievelingsdier?"
+text(example_input_3, s1, "Wat is je lievelingsdier?"). %Here you want to use plural synonyms, where you pick a baseform and consistently stick to it. For example, paarden is a synonim (in dialogflow) for paard. All the references in the text are in singular form. For example, "Waarom is een %lievelingsdier% je lievelingsdier?"
 next(example_input_3, s1, "hond", s2hond).
 next(example_input_3, s1, "kat", s2kat).
 next(example_input_3, s1, "_others", s2rest). % use _others to indicate all the other answers
