@@ -439,3 +439,54 @@ next(book_preferences, s44, "true", s45).
 
 move(book_preferences, s45, say).
 text(book_preferences, s45, "Maar nu even genoeg over boeken!").
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% 	          	Goodbye 1			   %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+minidialog(goodbye_1_intervention, [type=functional, function=goodbye]).
+move(goodbye_1_intervention, s1, say).
+text(goodbye_1_intervention, s1, "Zo dat was het weer voor vandaag.").
+next(goodbye_1_intervention, s1, "true", s2).
+
+move(goodbye_1_intervention, s2, say).
+text(goodbye_1_intervention, s2, "Ik vond het fijn om je een beetje te leren kennen %first_name%.").
+next(goodbye_1_intervention, s2, "true", s3).
+
+move(goodbye_1_intervention, s3, question).
+moveConfig(goodbye_1_intervention, s3, [type=yesno, context='answer_yesno', umVariable=goodbye1_gezellig]).
+text(goodbye_1_intervention, s3, "Vond jij het ook gezellig?").
+next(goodbye_1_intervention, s3, 'answer_yes', s4y).
+next(goodbye_1_intervention, s3, 'answer_no', s4n).
+next(goodbye_1_intervention, s3, 'answer_dontknow', s5).
+next(goodbye_1_intervention, s3, 'fail', s5).
+
+move(goodbye_1_intervention, s4y, say).
+text(goodbye_1_intervention, s4y, "Wat fijn om te horen.").
+next(goodbye_1_intervention, s4y, "true", s5).
+
+move(goodbye_1_intervention, s4n, say).
+text(goodbye_1_intervention, s4n, "Volgende keer probeer ik het nog gezelliger te maken.").
+next(goodbye_1_intervention, s4n, "true", s5).
+
+move(goodbye_1_intervention, s5, say).
+text(goodbye_1_intervention, s5, "Ik ga mijn boekenkast in duiken om een boek speciaal voor jou uit te kiezen").
+next(goodbye_1_intervention, s5, "true", s6).
+
+move(goodbye_1_intervention, s6, say).
+text(goodbye_1_intervention, s6, "Die neem ik de volgende keer voor je mee.").
+next(goodbye_1_intervention, s6, "true", s7).
+
+move(goodbye_1_intervention, s7, say).
+text(goodbye_1_intervention, s7, "Ik ben benieuwd wat je er van gaat vinden!").
+next(goodbye_1_intervention, s7, "true", s8).
+
+move(goodbye_1_intervention, s8, say).
+text(goodbye_1_intervention, s8, "Doei %first_name%").
+next(goodbye_1_intervention, s8, "true", s9).
+
+move(goodbye_1_intervention, s9, say).
+audio(goodbye_1_intervention, s9, id, handshake_sound).
+anim(goodbye_1_intervention, s9, id, handshake_motion).
+
+

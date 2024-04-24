@@ -9,14 +9,14 @@
 
 % Intervention condition
 multiSessionDesign(bookworm_intervention, [bookworm_intervention_1, bookworm_intervention_2, bookworm_intervention_3, bookworm_intervention_4]).
-sessionDesign(bookworm_intervention_1, [general_wakeup, first_intro, tutorial, backstory_bookworm, book_preferences, general_rest]).
+sessionDesign(bookworm_intervention_1, [general_wakeup, first_intro, tutorial, backstory_bookworm, book_preferences, interest_sports, secret_handshake_maken, interest_animals, goodbye_1_intervention, general_rest]).
 sessionDesign(bookworm_intervention_2, [general_wakeup, connective_chat, co_reading, implementation_intention, reading_strategy_tips, intriguing_conclusion, general_rest]).
 sessionDesign(bookworm_intervention_3, [general_wakeup, book_discussions, general_rest]).
 sessionDesign(bookworm_intervention_4, [general_wakeup, session4, general_rest]).
 %
 % Control condition
 multiSessionDesign(bookworm_control, [bookworm_control_1, bookworm_control_2, bookworm_control_3, bookworm_control_4]).
-sessionDesign(bookworm_control_1, [general_wakeup, first_intro, tutorial, general_rest]).
+sessionDesign(bookworm_control_1, [general_wakeup, first_intro, tutorial, robot_kan_dromen, droom_op_bestelling, interest_sports, interest_animals, secret_handshake_maken, goodbye_1_control, general_rest]).
 sessionDesign(bookworm_control_2, [general_wakeup, general_rest]).
 sessionDesign(bookworm_control_3, [general_wakeup, general_rest]).
 sessionDesign(bookworm_control_4, [general_wakeup, general_rest]).
@@ -32,7 +32,7 @@ multiSessionDesign(test_placeholder, [test_placeholder]).
 sessionDesign(test_placeholder, [general_wakeup, [placeholder='1'], general_rest]).
 
 multiSessionDesign(test, [feature_test]).
-sessionDesign(feature_test, [general_wakeup, book_preferences, general_rest]).
+sessionDesign(feature_test, [general_wakeup, interest_sports, general_rest]).
 
 
 

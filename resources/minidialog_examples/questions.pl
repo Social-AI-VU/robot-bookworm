@@ -14,7 +14,7 @@
 % umVariable is an optional parameter to save the answer with a specific key.
 % by default the answer is stored (also for input questions) with the following key: minidialogid_moveid. In this case that is example_yesno_s1.
 move(example_yesno, s1, question).
-moveConfig(example_yesno, s1, [type=yesno, context='answer_yesno', umVariable='likes_chocolate']).
+moveConfig(example_yesno, s1, [type=yesno, context='answer_yesno', umVariable=likes_chocolate]).
 text(example_yesno, s1, "Hou je van chocola?").
 next(example_yesno, s1, 'answer_yes', s2y).
 next(example_yesno, s1, 'answer_no', s2n).

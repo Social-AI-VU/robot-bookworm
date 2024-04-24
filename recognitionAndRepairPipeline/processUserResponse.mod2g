@@ -22,7 +22,8 @@ module processUserResponse(Minidialog, Move, Intent, Text, Params) {
 							if bel(length(Params, 1), member((_=Ans), Params)) then {
 								if bel(number(Ans), Intent='integer', AnsI is integer(Ans)) then insert(answer(Minidialog, Move, AnsI, [text=Text])).
 								if bel(number(Ans), Intent\='integer') then insert(answer(Minidialog, Move, Ans, [text=Text])).
-								if bel(Ans\='', not(number(Ans)), downcase_atom(Ans, AnsD)) then insert(answer(Minidialog, Move, AnsD, [text=Text])).
+								if bel(is_list(Ans)) then insert(answer(Minidialog, Move, Ans, [text=Text])). 
+								if bel(Ans\='', not(number(Ans)), not(is_list(Ans)), downcase_atom(Ans, AnsD)) then insert(answer(Minidialog, Move, AnsD, [text=Text])).
 								if bel(Ans='') then repair(Minidialog,Move). %Log
 							}
 							if bel(length(Params, 0)) then insert(answer(Minidialog, Move, Intent, [text=Text])).
