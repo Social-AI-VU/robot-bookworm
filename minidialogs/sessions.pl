@@ -10,7 +10,7 @@
 % Intervention condition
 multiSessionDesign(bookworm_intervention, [bookworm_intervention_1, bookworm_intervention_2, bookworm_intervention_3, bookworm_intervention_4]).
 sessionDesign(bookworm_intervention_1, [general_wakeup, first_intro, tutorial, backstory_bookworm, book_preferences, interest_sports, secret_handshake_maken, interest_animals, goodbye_1_intervention, general_rest]).
-sessionDesign(bookworm_intervention_2, [general_wakeup, connective_chat, co_reading, implementation_intention, reading_strategy_tips, intriguing_conclusion, general_rest]).
+sessionDesign(bookworm_intervention_2, [general_wakeup, co_reading, initial_connections, implementation_intention, reading_strategy_tips, intriguing_conclusion, general_rest]).
 sessionDesign(bookworm_intervention_3, [general_wakeup, book_discussions, general_rest]).
 sessionDesign(bookworm_intervention_4, [general_wakeup, session4, general_rest]).
 %
