@@ -176,7 +176,7 @@ text(book_preferences, s9, "Of juist iets magisch of avontuurlijks, zoals buiten
 next(book_preferences, s9, "true", s10).
 
 move(book_preferences, s10, question).
-moveConfig(book_preferences, s10, [type=input, context="book_subject", options=['schoolleven', 'vriendschap', 'geheimen','magie', 'dieren', 'buitenaardse wezens'], umVariable=book_subject, inputModality=[speech=2]]).
+moveConfig(book_preferences, s10, [type=input, context="book_subject", options=['schoolleven', 'vriendschap', 'geheimen','magie', 'dieren', 'buitenaardse wezens'], umVariable=book_subject]).
 text(book_preferences, s10, "Waar moet het verhaal over gaan?").
 next(book_preferences, s10, "success", s11).
 next(book_preferences, s10, "fail", s11).
@@ -223,7 +223,7 @@ move(book_preferences, s18, say).
 text(book_preferences, s18, "Goeie!").
 next(book_preferences, s18, "true", s19).
 
-move(book_preferences, s19, continuator).
+move(book_prefere:nces, s19, continuator).
 next(book_preferences, s19, [[umVariable=book_place, filter=green, values=["school"]]], s19school).
 next(book_preferences, s19, [[umVariable=book_place, filter=green, values=["stad"]]], s19stad).
 next(book_preferences, s19, [[umVariable=book_place, filter=green, values=["bos"]]], s19bos).
