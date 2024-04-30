@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%   Session 2: finding initial connections following the co-reading        %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Invite the child to reflect on the book chapter it just read aloud.
+% Invite the child to reflect on the book chapter they just read aloud.
 
 move(initial_connections, s1, say).
 text(initial_connections, s1, "Laten we even terugdenken aan wat je net hebt gelezen.").
