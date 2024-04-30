@@ -34,15 +34,15 @@ next(hooks_connections, s3, "true", s4).
 move(hooks_connections, s4, say).
 text(hooks_connections, s4, "En de volgende keer dat we elkaar zien, zou ik graag horen of je zulke overeenkomsten hebt gevonden.").
 %Ik ben benieuwd of je de verbindingen zelf kunt ontdekken!
-next(hooks_connections, s4, "true", s6).
+next(hooks_connections, s4, "true", s5).
+
+move(hooks_connections, s5, say).
+text(hooks_connections, s5, "Super! Ik kan niet wachten om te horen wat je van het boek vindt!").
+next(hooks_connections, s5, "true", s6).
 
 move(hooks_connections, s6, say).
-text(hooks_connections, s6, "Super! Ik kan niet wachten om te horen wat je van het boek vindt!").
-next(hooks_connections, s6, "true", s7).
-
-move(hooks_connections, s7, say).
-text(hooks_connections, s7, "Onze tijd is bijna op. Je mag dit boek en je speciale boekenlegger mee naar huis nemen en lekker verder lezen!").
-next(hooks_connections, s7, "true", s8).
+text(hooks_connections, s6, "Onze tijd is bijna op. Je mag dit boek en je speciale boekenlegger mee naar huis nemen en lekker verder lezen!").
+next(hooks_connections, s6, "true", s8).
 
 move(hooks_connections, s8, say).
 text(hooks_connections, s8, "Volgende week zien we elkaar weer, en ik ben heel benieuwd wat je van het boek vindt! Ik hoop dat je het met veel plezier zult lezen, zodat we er samen leuk over kunnen praten.").
