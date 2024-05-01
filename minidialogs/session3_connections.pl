@@ -1,6 +1,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          Session 3: connections                                    %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Enhancing Active Reading 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 minidialog(book_connections, [type=book, function=connection]).
 
 move(book_connections, s1, question).
@@ -20,11 +23,10 @@ text(book_connections, s2_no, "Dat is prima. Soms zie je misschien niet meteen i
 next(book_connections, s2_no, "true", s2_no_1).
 
 move(book_connections, s2_no_1, question).
-moveConfig(book_connections, s2_no_1, [type=openend, context='answer_open'], inputModality=[speech=1]).
+moveConfig(book_connections, s2_no_1, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(book_connections, s2_no_1, "Denk eens na over je hobby's of activiteiten die je leuk vindt. Was er iets in het boek, zoals een personage of gebeurtenis, dat je deed denken aan deze dingen?").
 %Bijvoorbeeld, iets grappigs dat een personage deed of iets spannends dat gebeurde. Kan je zo iets bedenken?").
 next(book_connections, s2_no_1, "true", s3).
 
 move(book_connections, s3, say).
 text(book_connections, s3, "Bedankt voor het delen! Het is leuk als iets in het boek je aanspreekt. Wat betekende dat voor jou?").
-\
