@@ -15,7 +15,7 @@ move(hooks_connections, s2, say).
 % TODO: replace LLM generated personalized intriguing_observation
 % e.g In dit boek zul je iets tegenkomen dat te maken heeft met jouw liefde voor [interest1, bijvoorbeeld: honden/schaatsen/tekenen].
 % e.g "I've heard there are many cat in this book, and something very exciting happens to them in the first chapter!"
-text(hooks_connections,  s2, "In dit boek vind je dingen die aansluiten bij wat jij leuk en interessant vindt hope ik.").
+text(hooks_connections,  s2, "I know there hordes of cats in this book, and they literally go wild in the first chapter.").
 next(hooks_connections,  s2, "true",  s3).
 
 
@@ -44,7 +44,7 @@ text(hooks_connections, s6, "Onze tijd is bijna op. Je mag dit boek en je specia
 next(hooks_connections, s6, "true", s8).
 
 move(hooks_connections, s8, say).
-text(hooks_connections, s8, "Volgende week zien we elkaar weer, en ik ben heel benieuwd wat je van het boek vindt! Ik hoop dat je het met veel plezier zult lezen, zodat we er samen leuk over kunnen praten.").
+text(hooks_connections, s8, "Volgende week zien we elkaar weer, en ik ben heel benieuwd wat je van het boek vindt!").
 next(hooks_connections, s8, "true", s9).
 
 move(hooks_connections, s9, say).

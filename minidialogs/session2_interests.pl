@@ -7,7 +7,8 @@ text(interests_2, s1, "Over hobby's gesproken, de vorige keer hebben we het geha
 next(interests_2, s1, "true", s2).
 
 move(interests_2, s2, question).
-moveConfig(interests_2, s2, [type=openend, context='answer_open', inputModality=[speech=1]]).
+%TODO persist in redis
+moveConfig(interests_2, s2, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=free_timespend]).
 text(interests_2, s2, "Zou je me nog meer willen vertellen over wat je graag doet in je vrije tijd?").
 next(interests_2, s2, "true", s4).
 

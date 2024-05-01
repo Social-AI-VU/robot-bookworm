@@ -52,8 +52,4 @@ next(co_reading,  s2nee3, "true",  s3).
 move(co_reading, s3, question).
 moveConfig(co_reading, s3, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(co_reading, s3, "Wat denk je dat er hierna gaat gebeuren in het verhaal? Ik ben heel benieuwd naar jouw ideeën!").
-next(co_reading, s3, "true", s4).
-
-move(co_reading, s4, say).
-text(co_reading, s4, "End chat, transition to other reading strategies.").
  

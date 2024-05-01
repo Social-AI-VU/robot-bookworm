@@ -31,8 +31,8 @@ next(first_connections, s5, "true", s6).
 
 move(first_connections, s2no, say).
 text(first_connections, s2no, "Dat is ook prima. Soms moeten we dieper graven of meer lezen om die connecties te vinden.").
-next(first_connections, s2no, "true", s7).
+next(first_connections, s2no, "true", s6).
 
-move(first_connections, s7, say).
-text(first_connections, s7, "Probeer tijdens het lezen te letten op andere dingen die je misschien interessant vindt of die verband houden met je hobby's.").
+move(first_connections, s6, say).
+text(first_connections, s6, "Probeer tijdens het lezen te letten op andere dingen die je misschien interessant vindt of die verband houden met je hobby's.").
 
