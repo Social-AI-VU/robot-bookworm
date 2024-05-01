@@ -3,8 +3,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % hook(LLM) == an intriguing observation to create curiosity for the book and anticipation in a child
 % quest for book connections(static) = static manipulation to promote active_reading. 
-
-minidialog(hooks_connections, [type=book, function=concluding]).
+minidialog(hooks_connections, [type=book, function=connections]).
 move(hooks_connections, s1, say).
 text(hooks_connections,  s1, "Nu we elkaar een beetje beter hebben leren kennen en ik heb mijn best gedaan om een speciaal boek te vinden dat echt bij je past.").
 next(hooks_connections,  s1, "true",  s2).

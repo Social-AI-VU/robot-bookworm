@@ -33,7 +33,6 @@ next(transition_books, s6, "true", s7).
 
 move(transition_books, s7, say).
 text(transition_books, s7, "Dan komt omdat ze zitten altijd tussen de bladzijden verstopt, maar je kunt ze altijd aan het topje zien!").
-next(transition_books, s7, "true", s8).
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

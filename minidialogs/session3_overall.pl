@@ -1,15 +1,13 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          Session 3: overall structure                               %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Initial Greeting and Check-In
+% Greeting
 
-% Transition to Book Discussion
+% Transition to Book Discussion: Boekenlegger check-in
 
 % Reading progress monitoring
 
-% Boekenlegger check-in
-
-% Book opinion
+% Book Opinion 
 
 % Active Reading
 
@@ -19,32 +17,40 @@
 
 % Conclusion
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                        Initial Greeting and Check-In                         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 minidialog(book_discussions, [type=book, function=chat]).
 % Initial Greeting and Check-In
 move(book_discussions, s1, say).
-text(book_discussions, s1, "Hallo! Fijn om je weer te zien. Ik heb naar ons gesprek uitgekeken. Hoe is je dag tot nu toe?").
+text(book_discussions, s1, "Hallo! Fijn om je weer te zien. Ik heb naar ons gesprek uitgekeken.").
 next(book_discussions, s1, "true", s2).
 
 move(book_discussions, s2, question).
-moveConfig(book_discussions, s2, [type=openend, context='answer_open']).
-text(book_discussions, s2, "Kan je me iets leuks vertellen dat vandaag gebeurd is?").
+moveConfig(book_discussions, s2, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(book_discussions, s2, ". Hoe is je dag tot nu toe, kan je me iets leuks vertellen dat vandaag gebeurd is?").
 next(book_discussions, s2, "true", s3).
 
 move(book_discussions, s3, say).
-text(book_discussions, s3, "Dat klinkt interessant! Het lijkt erop dat je een plezierige dag hebt gehad.").
+text(book_discussions, s3, "Dat klinkt interessant! Bedankt dat je dat met me hebt gedeeld.").
 next(book_discussions, s3, "true", s4).
 
-% Transition to Book Discussion
 move(book_discussions, s4, say).
-text(book_discussions, s4, "Laten we het nu over het boek hebben. Ik ben echt benieuwd naar je leeservaring!").
+text(book_discussions, s4, "Mijn dag begon met een leuk avontuur. Ik heb een ritje naar school gemaakt, wat altijd een spannende manier is om de dag te beginnen!.").
 next(book_discussions, s4, "true", s5).
 
-% Reading progress
-move(book_discussions, s5, question).
-moveConfig(book_discussions, s5, [type=openend, context='answer_open']).
-text(book_discussions, s5, "Hoe gaat het lezen, vind je het boek leuk?").
-% TODO: How to implement DF intent detection. We want to know if the child says he is finished with the book.
+move(book_discussions, s5, say).
+text(book_discussions, s5, "En nu ben ik echt enthousiast over onze sessie vandaag. We gaan veel interessante dingen bespreken!").
+next(book_discussions, s5, "true", s6).
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                       Transition to Book Discussion                          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+move(book_discussions, s4, say).
+text(book_discussions, s4, "Laten we het nu over het boek hebben. Ik ben echt benieuwd naar je leeservaring!").
+next(book_discussions, s4, "true", s6).
+
+    
 move(book_discussions, s6, question).
 moveConfig(book_discussions, s6, [type=yesno, context='answer_yesno']).
 text(book_discussions, s6, "Heb je jouw speciale nieuwe boekenlegger nog steeds in je boek zitten?").
@@ -59,7 +65,7 @@ next(book_discussions, s7y, "true", s8).
 
 move(book_discussions, s7n, say).
 text(book_discussions, s7n, "Geen zorgen, soms is het makkelijker om gewoon door te lezen zonder afleiding.").
-next(book_discussions, s7n, "true", s8).
+next(book_discussions, s7n, "true", s10).
 
 %move(book_discussions, s8, question).
 %moveConfig(book_discussions, s8, [type=yesno, context='answer_yesno']).
@@ -80,7 +86,9 @@ next(book_discussions, s7n, "true", s8).
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Block opinion
+%                                 Block opinion                                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 move(book_discussions, s10, say).
 text(book_discussions, s10, "Laten we nu verder gaan en praten over het boek!").
 next(book_discussions, s10, "true", s11).
@@ -103,16 +111,18 @@ text(book_discussions, s12_no, "Geen probleem, ik hoor graag eerst jouw gedachte
 next(book_discussions, s12_no, "true", s13).
 
 move(book_discussions, s13, question).
-moveConfig(book_discussions, s13, [type=openend, context='answer_open']).
+moveConfig(book_discussions, s13, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(book_discussions, s13, "En jij, wat vond jij ervan? Was er een deel dat je bijzonder interessant vond?").
 next(book_discussions, s13, "true", s14).
 
 move(book_discussions, s14, say).
 text(book_discussions, s14, "Interessant! Waarom vond je dat deel van het boek aansprekend?").
-next(book_discussions, s14, "true", s15).
+next(book_discussions, s14, "true", s16).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Block Active Reading Enhancement
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 move(book_discussions, s16, question).
 moveConfig(book_discussions, s16, [type=yesno, context='answer_yesno']).
 text(book_discussions, s16, "Heb je tijdens het lezen iets opgemerkt dat verband hield met dingen die je leuk vindt of interessant vindt?").
@@ -125,24 +135,18 @@ move(book_discussions, s17, say).
 text(book_discussions, s17, "Dat is echt boeiend! Het is altijd speciaal als een boek iets persoonlijks raakt. Kun je meer vertellen over wat dat voor jou betekende?").
 next(book_discussions, s17, "true", s18).
 
-move(book_discussions, s16_no, say).
-text(book_discussions, s16_no, "Dat is prima. Soms zie je misschien niet meteen iets dat je aanspreekt of dat meteen klikt.").
+move(book_discussions, s17_no, say).
+text(book_discussions, s17_no, "Dat is prima. Soms zie je misschien niet meteen iets dat je aanspreekt of dat meteen klikt.").
+next(book_discussions, s17_no, "true", s17_no_1).
 
-next(book_discussions, s16_no, "true", s16_no_1).
-
-
-move(book_discussions, s16_no_1, question).
-moveConfig(book_discussions, s16_no_1, [type=openend, context='answer_open']).
-text(book_discussions, s16_no_1, "Kan je me iets leuks vertellen dat vandaag gebeurd is?").
-next(book_discussions, s16_no_1, "true", s16).
-
-move(book_discussions, s16_no_2, question).
-text(book_discussions, s16_no_2, "Denk eens na over je hobby's of activiteiten die je leuk vindt. Was er iets in het boek, zoals een personage of gebeurtenis, dat je deed denken aan deze dingen").
+move(book_discussions, s17_no_1, question).
+moveConfig(book_discussions, s17_no_1, [type=openend, context='answer_open'], inputModality=[speech=1]).
+text(book_discussions, s17_no_1, "Denk eens na over je hobby's of activiteiten die je leuk vindt. Was er iets in het boek, zoals een personage of gebeurtenis, dat je deed denken aan deze dingen?").
 %Bijvoorbeeld, iets grappigs dat een personage deed of iets spannends dat gebeurde. Kan je zo iets bedenken?").
-next(book_discussions, s16_no_2, "true", s17).
+next(book_discussions, s17_no_1, "true", s18).
 
-move(book_discussions, s17, say).
-text(book_discussions, s17, "Bedankt voor het delen! Het is leuk als iets in het boek je aanspreekt. Wat betekende dat voor jou?").
+move(book_discussions, s18, say).
+text(book_discussions, s18, "Bedankt voor het delen! Het is leuk als iets in het boek je aanspreekt. Wat betekende dat voor jou?").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %  LLM Block  Observation-Interest:

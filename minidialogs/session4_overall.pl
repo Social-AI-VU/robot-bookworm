@@ -18,38 +18,37 @@ next(session4,  s1, "true",  s2).
 % Most likely only applicable to fiction book
 % Favorite character
 move(session4, s2, question).
-moveConfig(session4, s2, [type=openend, context='answer_open']).
+moveConfig(session4, s2, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(session4, s2, "Who was your favorite character is the book?").
 next(session4, s2, "true", s3).
 
 move(session4, s3, question).
-moveConfig(session4, s3, [type=openend, context='answer_open']).
+moveConfig(session4, s3, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(session4, s3, "Why was he favorite, what made it special for you?").
 next(session4, s3, "true", s4).
 
 % Most likely only applicable to fiction book
 % Favorite event
 move(session4, s4, question).
-moveConfig(session4, s4, [type=openend, context='answer_open']).
+moveConfig(session4, s4, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(session4, s4, "Was was the most interesting moment in the book?").
 next(session4, s4, "true", s5).
 % TODO: change into yes/no?
 
 % Most likely only applicable to fiction book? Or can re-rephrased to suit both?
 % Humor 
-move(session4, s10, say).
-text(session4, s10, "Ik moest lachen om enkele grappen in het boek.").
-next(session4, s10, "true", s11).
+move(session4, s5, say).
+text(session4, s5, "Ik moest lachen om enkele grappen in het boek.").
+next(session4, s5, "true", s11).
 
 move(session4, s11, question).
-moveConfig(session4, s11, [type=openend, context='answer_open']).
+moveConfig(session4, s11, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(session4, s11, "Had jij een favoriet grappig moment in het boek, iets dat je echt aan het lachen maakte?").
 next(session4, s11, "true", s12).
 % TODO: change into yes/no?
 
 move(session4, s12, say).
 text(session4, s12, "Grappig he? Humor maakt een verhaal zoveel leuker. Het is geweldig dat je dat moment zo grappig vond.").
-next(session4, s12, "true", s13).
 
 % Applicable to both fiction and non-fiction book
 
