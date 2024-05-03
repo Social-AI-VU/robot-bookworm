@@ -7,16 +7,17 @@ move(discussion_favorites, s1, say).
 text(discussion_favorites,  s1, "Last session for conclusion.").
 next(discussion_favorites,  s1, "true",  s2).
 
-move(discussion_favorites, s2, say).
-%TODO: Check it is a fiction book. assuming boolean is_fiction variable. isnot sure how to define correctly
-moveConfig(discussion_favorites, s2, [type=input, context="XXX", options=['0', '1'], umVariable=is_fiction]).
-next(discussion_favorites, s2, "1", s2fiction).
-next(discussion_favorites, s2, "0", s2nonfiction).
-next(discussion_favorites, s2, "fail", s2fiction).
+%TODO: lead the dialog in different ways based on fiction vs non-fiction
+move(discussion_favorites, s2, continuator).
+next(discussion_favorites, s2, [[umVariable=book_type, filter=green, values=["fiction"]]], s2fiction). % filter=green means match. filter=red means anything but
+next(discussion_favorites, s2, [[umVariable=book_type, filter=green, values=["non_fiction"]]], s2nonfiction).
+next(discussion_favorites, s2, "true", s2fiction). % default fallback
 
-%%%%%%%%%%%               Fiction          %%%%%%%%%%%%%%%%%%%%%%%%%%
-% Most likely only applicable to fiction book
-% Favorite character
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%        Fiction          %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%        Favorite character     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 move(discussion_favorites, s2fiction, question).
 moveConfig(discussion_favorites, s2fiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s2fiction, "Wie was jouw favoriete personage in het boek?").
@@ -24,46 +25,97 @@ next(discussion_favorites, s2fiction, "true", s3).
 
 move(discussion_favorites, s3fiction, question).
 moveConfig(discussion_favorites, s3fiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s3fiction, "Waarom was dit personage jouw favoriet, at maakte het speciaal voor jou?").
+text(discussion_favorites, s3fiction, "Waarom was dit personage jouw favoriet, wat maakte het speciaal voor jou?").
 next(discussion_favorites, s3fiction, "true", s3fiction_response).
 
+%%%%%%%%%%%%%%%%%%%       Favorite personage      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 move(discussion_favorites, s3fiction_followup, question).
 moveConfig(discussion_favorites, s3fiction_followup, [type=yesno, context='answer_yesno']).
 text(discussion_favorites, s3fiction_followup, "Doet dit personage je misschien denken aan een vriend of soms aan jezelf?").
-next(discussion_favorites, s3fiction_followup, "answer_yes", s3fiction_response).
-next(discussion_favorites, s3fiction_followup, "answer_no", s3fiction_response).
-next(discussion_favorites, s3fiction_followup, "answer_dontknow", s3fiction_response).
-next(discussion_favorites, s3fiction_followup, 'fail', s3fiction_response).
+next(discussion_favorites, s3fiction_followup, "answer_yes", s3fiction_personage_yes).
+next(discussion_favorites, s3fiction_followup, "answer_no", s3fiction_personage_no).
+next(discussion_favorites, s3fiction_followup, "answer_dontknow", s3fiction_personage_no).
+next(discussion_favorites, s3fiction_followup, 'fail', s3fiction_personage_no).
 
-move(discussion_favorites, s3fiction_response, say).
-text(discussion_favorites, s3fiction_response, "Bedankt voor het delen! Favoriete personages kunnen echt bijzonder zijn.").
-next(discussion_favorites, s3fiction_response, "true", s4fiction).
+move(discussion_favorites, s3fiction_personage_yes, say).
+text(discussion_favorites, s3fiction_personage_yes, "Leuk! Het is interessant om te horen hoe personages in boeken soms herinneringen aan ons eigen leven oproepen.").
+next(discussion_favorites, s3fiction_personage_yes, "true", s3fiction_personage_yes_1).
 
+move(discussion_favorites, s3fiction_personage_yes_1, say).
+text(discussion_favorites, s3fiction_personage_yes_1, "Bedankt voor het delen! Favoriete personages kunnen echt bijzonder zijn.").
+next(discussion_favorites, s3fiction_personage_yes_1, "true", s4fiction).
 
-% Most likely only applicable to fiction book
-% Favorite event
+move(discussion_favorites, s3fiction_personage_no, say).
+text(discussion_favorites, s3fiction_personage_no, "Dat is ook interessant! Elk personage kan ons iets unieks laten zien, zelfs als ze ons niet direct aan iemand herinneren.").
+next(discussion_favorites, s3fiction_personage_no, "true", s4fiction).
+
+    
+%%%%%%%%%%%%%%%%%%%       Favorite event         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 move(discussion_favorites, s4fiction, question).
 moveConfig(discussion_favorites, s4fiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s4fiction, "Wat vond je het meest interessante moment in het book?").
-next(discussion_favorites, s4fiction, "true", s5fiction).
-% TODO: change into yes/no?
+next(discussion_favorites, s4fiction, "true", s4fiction_1).
 
-% Most likely only applicable to fiction book? Or can re-rephrased to suit both?
-% Humor 
-move(discussion_favorites, s5fiction, say).
-text(discussion_favorites, s5fiction, "Ik moest lachen om enkele grappen in het boek.").
-next(discussion_favorites, s5fiction, "true", s6fiction).
+move(discussion_favorites, s4fiction_1, say).
+text(discussion_favorites, s4fiction_1, "Dat klinkt als een echt krachtig moment in het boek.").
+next(discussion_favorites, s4fiction_1, "true", s4fiction_2).
+
+moveConfig(discussion_favorites, s4fiction_2, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(discussion_favorites, s4fiction_2, "Kun je vertellen wat dat moment voor jou zo opvallend maakte?").
+next(discussion_favorites, s4fiction_2, "true", s4fiction_3).
+
+move(discussion_favorites, s4fiction_3, say).
+text(discussion_favorites, s4fiction_3, "Leuk! Het klinkt alsof dat moment echt indruk op je heeft gemaakt.").
+next(discussion_favorites, s4fiction_3, "true", s5fiction).
+
+% TODO: add LLM generated robot's favorite event
+
+%%%%%%%%%%%%%%%%%%%       Humor               %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
 move(discussion_favorites, s6fiction, question).
-moveConfig(discussion_favorites, s6fiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s6fiction, "Had jij een favoriet grappig moment in het boek, iets dat je echt aan het lachen maakte?").
-next(discussion_favorites, s6fiction, "true", s7fiction).
-% TODO: change into yes/no -> then question Vertel ...
- 
-move(discussion_favorites, s7fiction, say).
-text(discussion_favorites, s7fiction, "Grappig he? Humor maakt een verhaal zoveel leuker. Het is geweldig dat je dat moment zo grappig vond.").
+moveConfig(discussion_favorites, s6fiction, [type=yesno, context='answer_yesno']).
+text(discussion_favorites, s6fiction, "Had jij ook een grappig moment in het boek dat je echt aan het lachen maakte?").
+next(discussion_favorites, s6fiction, "answer_yes", s7fiction_yes).
+next(discussion_favorites, s6fiction, "answer_no", s7fiction_no).
+next(discussion_favorites, s6fiction, "fail", s7fiction_no).
 
-%%%%%%%%%%%              Non Fiction          %%%%%%%%%%%%%%%%%%%%%%%%%%
+move(discussion_favorites, s7fiction_yes, question).
+moveConfig(discussion_favorites, s7fiction_yes, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(discussion_favorites, s7fiction_yes, "Dat is leuk! Vertel, welk moment was dat?").
+next(discussion_favorites, s7fiction_yes, "true", s8fiction_yes);
+
+move(discussion_favorites, s8fiction_yes, say).
+text(discussion_favorites, s8fiction_yes, "Grappig hè? Het is geweldig dat je dat moment zo grappig vond. Humor maakt een verhaal zoveel leuker.").
+next(discussion_favorites, s8fiction_yes, "true", s8fiction);
+
+move(discussion_favorites, s7fiction_no, say).
+text(discussion_favorites, s7fiction_no, "Dat geeft niet. Mag ik je vertellen wat ik grappig vond?").
+next(discussion_favorites, s7fiction_no, "true", s8fiction_tell_joke);
+
+move(discussion_favorites, s8fiction_tell_joke, say).
+text(discussion_favorites, s8fiction_tell_joke, "Ik wil ook delen wat ik grappig vond.").
+next(discussion_favorites, s8fiction_tell_joke, "true", s8fiction_joke);
+
+move(discussion_favorites, s8fiction_joke, say).
+ % This placeholder will be replaced with a specific humorous instance or joke generated by the LLM.
+text(discussion_favorites, s8fiction_joke, "Joke.").
+next(discussion_favorites, s8fiction_joke, "true", s8fiction_joke_react);
+
+move(discussion_favorites, s8fiction_joke_react, question).
+moveConfig(discussion_favorites, s8fiction_joke_react, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(discussion_favorites, s8fiction_joke_react, "Grappig toch? Wat vond je ervan?").
+next(discussion_favorites, s8fiction_joke_react, "true", s8fiction_joke_end);
+
+move(discussion_favorites, s8fiction_joke_end, say).
+text(discussion_favorites, s8fiction_joke_end, "Humor brengt zoveel vreugde, nietwaar? Het maakt verhalen levendiger en onvergetelijker.").
+next(discussion_favorites, s8fiction_joke_end, "true", s8).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%    Non Fiction          %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% TODO: add follow-ups etc
+
 move(discussion_favorites, s2nonfiction, question).
 moveConfig(discussion_favorites, s2nonfiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s2nonfiction, "Wat is het meest interessante dat je hebt geleerd uit dit boek?").
@@ -79,11 +131,16 @@ moveConfig(discussion_favorites, s4nonfiction, [type=openend, context='answer_op
 text(discussion_favorites, s4nonfiction, "Hoe kun je deze informatie toepassen in je eigen leven?").
 next(discussion_favorites, s4nonfiction, "true", s8).
 
+% TODO: add non-fiction LLM humor
+
 
 %%%%%%%%%%%              Both          %%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% TODO add follow-ups etc
+
 move(discussion_favorites, s8, question).
 moveConfig(discussion_favorites, s8, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s8, "Wat denk je dat je over een jaar of zo van dit boek zult herinneren?").
+text(discussion_favorites, s8, "Eigelijk, wat denk je dat je over een jaar of zo van dit boek zult herinneren?").
 next(discussion_favorites, s8, "true", s9).
 
 move(discussion_favorites, s9, question).
