@@ -134,6 +134,10 @@ define getMemoryEntry(ID, Type, EntryID) with
 	pre { true }
 	post { waitingForMemoryData('Entry') }
 
+define getMemoryEntryByField(ID, Type, Field, Value) with
+	pre { true }
+	post { waitingForMemoryData('Entry') }
+
 define setInteractantData(ID, Key, Value) with
 	pre { true }
 	post { waitingForEvent('InteractantDataSet') }
