@@ -11,6 +11,7 @@ userId('999').
 localVariable(first_name, "Adriana").
 localVariable(robot_name, "Leo").
 localVariable(operator_name, "Lena").
+localVariable(book_finished, "No"). % "book_finished = Yes, book_finished = No
 
 %%% Session settings		    %%%
 multiSessionDesignId(bookworm_intervention). 
