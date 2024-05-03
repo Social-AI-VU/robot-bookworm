@@ -223,7 +223,7 @@ move(book_preferences, s18, say).
 text(book_preferences, s18, "Goeie!").
 next(book_preferences, s18, "true", s19).
 
-move(book_prefere:nces, s19, continuator).
+move(book_preferences, s19, continuator).
 next(book_preferences, s19, [[umVariable=book_place, filter=green, values=["school"]]], s19school).
 next(book_preferences, s19, [[umVariable=book_place, filter=green, values=["stad"]]], s19stad).
 next(book_preferences, s19, [[umVariable=book_place, filter=green, values=["bos"]]], s19bos).
