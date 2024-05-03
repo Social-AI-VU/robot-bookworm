@@ -1,16 +1,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          Session 4  discussion_favorites                            %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 %% Work IN PROGRESS
+
 minidialog(discussion_favorites, [type=book, function=chat]).
 move(discussion_favorites, s1, say).
 text(discussion_favorites,  s1, "Last session for conclusion.").
 next(discussion_favorites,  s1, "true",  s2).
 
-%TODO: lead the dialog in different ways based on fiction vs non-fiction
+%TODO: lead the dialog in different ways based on fiction vs non_fiction
 move(discussion_favorites, s2, continuator).
-next(discussion_favorites, s2, [[umVariable=book_type, filter=green, values=["fiction"]]], s2fiction). % filter=green means match. filter=red means anything but
-next(discussion_favorites, s2, [[umVariable=book_type, filter=green, values=["non_fiction"]]], s2nonfiction).
+next(discussion_favorites, s2, [[umVariable=assigned_book_type , filter=green, values=["fiction"]]], s2fiction). % filter=green means match. filter=red means anything but
+next(discussion_favorites, s2, [[umVariable=assigned_book_type, filter=green, values=["non_fiction"]]], s2nonfiction).
 next(discussion_favorites, s2, "true", s2fiction). % default fallback
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -53,20 +55,21 @@ next(discussion_favorites, s3fiction_personage_no, "true", s4fiction).
 %%%%%%%%%%%%%%%%%%%       Favorite event         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 move(discussion_favorites, s4fiction, question).
 moveConfig(discussion_favorites, s4fiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s4fiction, "Wat vond je het meest interessante moment in het book?").
+text(discussion_favorites, s4fiction, "Welk moment in het boek vond je bijzonder boeiend?").
 next(discussion_favorites, s4fiction, "true", s4fiction_1).
 
 move(discussion_favorites, s4fiction_1, say).
-text(discussion_favorites, s4fiction_1, "Dat klinkt als een echt krachtig moment in het boek.").
+text(discussion_favorites, s4fiction_1, "Aha, dat klinkt als een moment dat echt indruk heeft gemaakt!").
 next(discussion_favorites, s4fiction_1, "true", s4fiction_2).
 
 moveConfig(discussion_favorites, s4fiction_2, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s4fiction_2, "Kun je vertellen wat dat moment voor jou zo opvallend maakte?").
+text(discussion_favorites, s4fiction_2, "Kun je uitleggen wat er zo speciaal was aan die gebeurtenis?").
 next(discussion_favorites, s4fiction_2, "true", s4fiction_3).
 
 move(discussion_favorites, s4fiction_3, say).
-text(discussion_favorites, s4fiction_3, "Leuk! Het klinkt alsof dat moment echt indruk op je heeft gemaakt.").
+text(discussion_favorites, s4fiction_3, "Inderdaad, dat is echt een bijzonder moment! Ik begrijp goed waarom het je zo heeft geraakt.").
 next(discussion_favorites, s4fiction_3, "true", s5fiction).
+
 
 % TODO: add LLM generated robot's favorite event
 
@@ -116,20 +119,73 @@ next(discussion_favorites, s8fiction_joke_end, "true", s8).
 
 % TODO: add follow-ups etc
 
+% Asking about the most interesting learning
 move(discussion_favorites, s2nonfiction, question).
 moveConfig(discussion_favorites, s2nonfiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s2nonfiction, "Wat is het meest interessante dat je hebt geleerd uit dit boek?").
-next(discussion_favorites, s2nonfiction, "true", s3nonfiction).
+text(discussion_favorites, s2nonfiction, "Wat is het meest fascinerende dat je hebt geleerd uit dit boek? Vertel eens!").
+next(discussion_favorites, s2nonfiction, "true", s3nonfiction_intro).
 
+move(discussion_favorites, s3nonfiction_intro, say).
+text(discussion_favorites, s3nonfiction_intro, "Dat klinkt echt leuk!").
+next(discussion_favorites, s3nonfiction_intro, "true", s3nonfiction).
+
+% Following up on why it was interesting
 move(discussion_favorites, s3nonfiction, question).
 moveConfig(discussion_favorites, s3nonfiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s3nonfiction, "Waarom was het zo bijzonder?").
-next(discussion_favorites, s3nonfiction, "true", s4nonfiction).
+text(discussion_favorites, s3nonfiction, "Kun je uitleggen waarom je dat zo interessant vond?").
+next(discussion_favorites, s3nonfiction, "true", s4nonfiction_intro).
 
+move(discussion_favorites, s4nonfiction_intro, say).
+text(discussion_favorites, s4nonfiction_intro, "Fascinerend!").
+next(discussion_favorites, s4nonfiction_intro, "true", s4nonfiction).
+
+% Applying the information
 move(discussion_favorites, s4nonfiction, question).
 moveConfig(discussion_favorites, s4nonfiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s4nonfiction, "Hoe kun je deze informatie toepassen in je eigen leven?").
-next(discussion_favorites, s4nonfiction, "true", s8).
+text(discussion_favorites, s4nonfiction, "Hoe denk je dat je deze kennis kunt gebruiken in je dagelijks leven, heb je al ideeën?").
+next(discussion_favorites, s4nonfiction, "true", s5nonfiction_intro).
+
+move(discussion_favorites, s5nonfiction_intro, say).
+text(discussion_favorites, s5nonfiction_intro, "Dat zijn echt nuttige toepassingen!").
+next(discussion_favorites, s5nonfiction_intro, "true", s5nonfiction).
+
+% Additional engagement on the applicability
+move(discussion_favorites, s5nonfiction, question).
+text(discussion_favorites, s5nonfiction, "Denk je dat je deze informatie ook met je vrienden of familie gaat delen?").
+next(discussion_favorites, s5nonfiction, "true", s6nonfiction_intro).
+
+move(discussion_favorites, s6nonfiction_intro, say).
+text(discussion_favorites, s6nonfiction_intro, "Geweldig dat je je kennis wilt delen!").
+next(discussion_favorites, s6nonfiction_intro, "true", s6nonfiction).
+
+% Question about something surprising or new questions raised by the book
+move(discussion_favorites, s6nonfiction, question).
+moveConfig(discussion_favorites, s6nonfiction, [type=yesno, context='answer_yesno']).
+text(discussion_favorites, s6nonfiction, "Is er iets in het boek dat je verraste of nieuwe vragen bij je opriep?").
+next(discussion_favorites, s6nonfiction, "answer_yes", s6nonfiction_yes).
+next(discussion_favorites, s6nonfiction, "answer_no", s6nonfiction_no).
+next(discussion_favorites, s6nonfiction, "fail", s6nonfiction_no).
+
+% Affirmative response for something surprising or new questions
+move(discussion_favorites, s6nonfiction_yes, say).
+text(discussion_favorites, s6nonfiction_yes, "Dat is echt intrigerend! Het is geweldig dat het boek je aan het denken zet en je nieuwsgierigheid prikkelt.").
+next(discussion_favorites, s6nonfiction_yes, "true", s7nonfiction_discuss).
+
+% Discuss the surprising element or question further
+move(discussion_favorites, s7nonfiction_discuss, question).
+moveConfig(discussion_favorites, s7nonfiction_discuss, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(discussion_favorites, s7nonfiction_discuss, "Kun je delen wat dat precies was?").
+next(discussion_favorites, s7nonfiction_discuss, "true", s7nonfiction_discuss_conclude).
+
+% Response to the child's sharing about a surprising element or question
+move(discussion_favorites, s7nonfiction_discuss_conclude, say).
+text(discussion_favorites, s7nonfiction_discuss_conclude, "Wow, dat is echt een scherpe opmerking! Het is altijd spannend om zulke verrassingen in een boek te ontdekken!").
+next(discussion_favorites, s7nonfiction_discuss_conclude, "true", s8).
+
+% Response for no significant surprise or new questions
+move(discussion_favorites, s6nonfiction_no, say).
+text(discussion_favorites, s6nonfiction_no, "Dat is ook prima! Soms biedt een boek gewoon interessante informatie zonder ons te verrassen. Het belangrijkste is dat je er iets van hebt kunnen leren.").
+next(discussion_favorites, s6nonfiction_no, "true", s8).
 
 % TODO: add non-fiction LLM humor
 
