@@ -9,14 +9,14 @@
 
 % Intervention condition
 multiSessionDesign(bookworm_intervention, [bookworm_intervention_1, bookworm_intervention_2, bookworm_intervention_3, bookworm_intervention_4]).
-sessionDesign(bookworm_intervention_1, [general_wakeup, first_intro, tutorial, backstory_bookworm, book_preferences, interest_sports, interest_animals, secret_handshake_maken, goodbye_1_intervention, general_rest]).
+sessionDesign(bookworm_intervention_1, [general_wakeup, first_intro, tutorial, interest_hobbies, backstory_bookworm, book_preferences, interest_sports, interest_animals, interest_movies, secret_handshake_maken, goodbye_1_intervention, general_rest]).
 sessionDesign(bookworm_intervention_2, [general_wakeup, co_reading, initial_connections, interests_2, implementation_intention, hooks_connections, goodbye_2, general_rest]).
 sessionDesign(bookworm_intervention_3, [general_wakeup, greeting_3, transition_books, reading_progress, book_connections, book_discussions, [placeholder='generated_book_opinion'], [placeholder='generated_book_interest'], [placeholder='generated_book_humor'], reading_strategy_tips, general_rest]).
 sessionDesign(bookworm_intervention_4, [general_wakeup, session4, general_rest]).
 %
 % Control condition
 multiSessionDesign(bookworm_control, [bookworm_control_1, bookworm_control_2, bookworm_control_3, bookworm_control_4]).
-sessionDesign(bookworm_control_1, [general_wakeup, greeting_1, tutorial, robot_kan_dromen, droom_op_bestelling, interest_sports, interest_animals, secret_handshake_maken, goodbye_1_control, general_rest]).
+sessionDesign(bookworm_control_1, [general_wakeup, greeting_1, tutorial, interest_hobbies, robot_kan_dromen, droom_op_bestelling, interest_sports, interest_animals, interest_movies, secret_handshake_maken, goodbye_1_control, general_rest]).
 sessionDesign(bookworm_control_2, [general_wakeup, general_rest]).
 sessionDesign(bookworm_control_3, [general_wakeup, general_rest]).
 sessionDesign(bookworm_control_4, [general_wakeup, general_rest]).
@@ -32,7 +32,7 @@ multiSessionDesign(test_placeholder, [test_placeholder]).
 sessionDesign(test_placeholder, [general_wakeup, [placeholder='generated_book_humor'], general_rest]).
 
 multiSessionDesign(test, [feature_test]).
-sessionDesign(feature_test, [general_wakeup, interest_sports, general_rest]).
+sessionDesign(feature_test, [general_wakeup, interest_movies, general_rest]).
 
 
 

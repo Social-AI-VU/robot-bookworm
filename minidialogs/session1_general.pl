@@ -121,6 +121,57 @@ move(tutorial, s15, say).
 text(tutorial,  s15, "Top, laten we verder gaan").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% 	         Interest: Hobbies general   		   %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+minidialog(interest_hobbies, [type=chitchat, theme=interest, topic=hobbies]).
+
+move(interest_hobbies, s1, say).
+text(interest_hobbies, s1, "Ik kijk er naar uit om je een beetje te leren kennen.").
+next(interest_hobbies, s1, "true", s2).
+
+move(interest_hobbies, s2, say).
+text(interest_hobbies, s2, "En jij mij natuurlijk.").
+next(interest_hobbies, s2, "true", s3).
+
+move(interest_hobbies, s3, say).
+text(interest_hobbies, s3, "Ik hou van kletsen, dat zul je snel genoeg merken, en dansen.").
+next(interest_hobbies, s3, "true", s4).
+
+move(interest_hobbies, s4, say).
+text(interest_hobbies, s4, "Al ben ik de laatste tijd wat meer aan het lezen.").
+next(interest_hobbies, s4, "true", s5).
+
+move(interest_hobbies, s5, say).
+text(interest_hobbies, s5, "Zelf verhalen verzinnen is trouwens echt een hobby van mij.").
+next(interest_hobbies, s5, "true", s6).
+
+move(interest_hobbies, s6, say).
+text(interest_hobbies, s6, "Al schrijf ik ze eigenlijk nooit op. Is ook lastig als je maar moeilijk een pen kan vasthouden. Ik heb tenslotte maar 3 vingers hè.").
+next(interest_hobbies, s6, "true", s7).
+
+move(interest_hobbies, s7, question).
+moveConfig(interest_hobbies, s7, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=interest_hobbies]).
+text(interest_hobbies, s7, "Wat zijn jouw hobby's?").
+next(interest_hobbies, s7, "success", s8).
+next(interest_hobbies, s7, "fail", s10f).
+
+move(interest_hobbies, s8, say).
+text(interest_hobbies, s8, "Bizar leuk!").
+next(interest_hobbies, s8, "true", s9).
+
+move(interest_hobbies, s9, question).
+moveConfig(interest_hobbies, s9, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=interest_hobbies_motivation]).
+text(interest_hobbies, s9, "Wat vind je daar leuk aan?").
+next(interest_hobbies, s9, "success", s10).
+next(interest_hobbies, s9, "fail", s10f).
+
+move(interest_hobbies, s10, say).
+text(interest_hobbies, s10, "Gaaf zeg. Ik schrijf het gelijk op, nou ja, digitaal in mijn hoofd dan.").
+
+move(interest_hobbies, s10f, say).
+text(interest_hobbies, s10f, "Cool").
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	            Interest: Sports	   		   %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 minidialog(interest_sports, [type=chitchat, theme=interest, topic=sports]).
@@ -366,18 +417,22 @@ text(interest_movies, s4, "Er is iets magisch aan hoe ze avonturen beleven en pr
 next(interest_movies, s4, "true", s5).
 
 move(interest_movies, s5, question).
-moveConfig(interest_movies, s5, [type=yesno, context='answer_yesno', topics=[answer_yes=['sport']], umVariable=interest_watches_movies]).
+moveConfig(interest_movies, s5, [type=yesno, context='answer_yesno', umVariable=interest_watches_movies]).
 text(interest_movies, s5, "Kijk jij ook soms films?").
 next(interest_movies, s5, "answer_yes", s6ja1).
 next(interest_movies, s5, "answer_no", s6nee1).
 next(interest_movies, s5, "answer_dontknow", s6nee1).
 next(interest_movies, s5, "fail", s6nee1).
 
-move(interest_movies, s6ja1, question).
-moveConfig(interest_movies, s6ja1, [type=input, context="film_genres", options=['Actiefilms', 'Sprookjesfilms', 'Avonturenfilms', 'Detectivefilms', 'Komediefilms'], fast=yes, umVariable=interest_movies_value]).
-text(interest_movies, s6ja1, "Wat voor soort films vind je leuk? Mijn favoriete films zijn actiefilms.").
-next(interest_movies, s6ja1, "success", s7wel_film1).
-next(interest_movies, s6ja1, "fail", s7wel_film_21).
+move(interest_movies, s6ja1, say).
+text(interest_movies, s6ja1, "Ik hou wel van actiefilms of comediefilms.").
+next(interest_movies, s6ja1, "true", s6ja2).
+
+move(interest_movies, s6ja2, question).
+moveConfig(interest_movies, s6ja2, [type=input, context="film_genres", options=['Actiefilms', 'Sprookjes', 'Avonturenfilms', 'Komedies'], fast=yes, umVariable=interest_movies_genre]).
+text(interest_movies, s6ja2, "Wat voor soort films vind je leuk?").
+next(interest_movies, s6ja2, "success", s7wel_film1).
+next(interest_movies, s6ja2, "fail", s7wel_film_21).
 
 move(interest_movies, s6nee1, question).
 moveConfig(interest_movies, s6nee1, [type=yesno, context='answer_yesno', umVariable=interest_has_watched_movies]).
@@ -395,36 +450,30 @@ move(interest_movies, s7geen_film2, say).
 text(interest_movies, s7geen_film2, "Voor ons zijn er een hoop andere leuke dingen om te doen!").
 next(interest_movies, s7geen_film1, "true", s11).
 
-move(interest_movies, s7interesse1, question).
-moveConfig(interest_movies, s7interesse1, [type=input, context="film_genres", options=['Actiefilms', 'Sprookjesfilms', 'Avonturenfilms', 'Detectivefilms', 'Komediefilms'], fast=yes, umVariable=interest_movies_value]).
-text(interest_movies, s7interesse1, "Wat voor film was het?").
-next(interest_movies, s7interesse1, "success", s7wel_film1).
-next(interest_movies, s7interesse1, "fail", s7wel_film_21).
+move(interest_movies, s7interesse1, say).
+text(interest_movies, s7interesse1, "Was het een actiefilm, komedie, of iets anders.").
+next(interest_movies, s7interesse1, "true", s7interesse1b).
+
+move(interest_movies, s7interesse1b, question).
+moveConfig(interest_movies, s7interesse1b, [type=input, context="film_genres", options=['Actiefilms', 'Sprookjes', 'Avonturenfilms', 'Komedies'], fast=yes, umVariable=interest_movies_genre]).
+text(interest_movies, s7interesse1b, "Wat voor soort film was het?").
+next(interest_movies, s7interesse1b, "success", s7wel_film1).
+next(interest_movies, s7interesse1b, "fail", s7wel_film_21).
 
 move(interest_movies, s7wel_film1, say).
-text(interest_movies, s7wel_film1, "Wauw, %interest_movies_value%!").
+text(interest_movies, s7wel_film1, "Wauw, %interest_movies_genre%!").
 next(interest_movies, s7wel_film1, "true", s7wel_film_21).
 
 move(interest_movies, s7wel_film_21, say).
 text(interest_movies, s7wel_film_21, "Leuk, misschien is het ook wel iets voor mij.").
-next(interest_movies, s7wel_film_21, "true", s7wel_film_22).
-
-move(interest_movies, s7wel_film_22, question).
-moveConfig(interest_movies, s7wel_film_22, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=interest_movie_motivation]).
-text(interest_movies, s7wel_film_22, "Wat vind jij er zo leuk aan?").
-next(interest_movies, s7wel_film_22, "success", s7wel_film_23).
-next(interest_movies, s7wel_film_22, "fail", s7wel_film_23).
-
-move(interest_movies, s7wel_film_23, say).
-text(interest_movies, s7wel_film_23, "Klinkt erg gaaf, als ik dat zo hoor!").
-next(interest_movies, s7wel_film_23, "true", s8).
+next(interest_movies, s7wel_film_21, "true", s8).
 
 move(interest_movies, s8, say).
-text(interest_movies, s8, "Mijn favoriete film ten alle tijden is wel: x.").
+text(interest_movies, s8, "Mijn favoriete film ten alle tijden is Bik Hero Six.").
 next(interest_movies, s8, "true", s9).
 
 move(interest_movies, s9, question).
-moveConfig(interest_movies, s9, [type=yesno, context='answer_yesno', topics=[answer_yes=['film']], umVariable=interest_watches_movies]).
+moveConfig(interest_movies, s9, [type=yesno, context='answer_yesno', umVariable=interest_movies_has_favorite]).
 text(interest_movies, s9, "Heb jij ook een favoriete film?").
 next(interest_movies, s9, "answer_yes", s10ja1).
 next(interest_movies, s9, "answer_no", s10nee1).
@@ -436,7 +485,7 @@ text(interest_movies, s10nee1, "Dat snap ik helemaal. Het is moeilijk om er maar
 next(interest_movies, s10nee1, "true", s11).
 
 move(interest_movies, s10ja1, question).
-moveConfig(interest_movies, s10ja1, [type=input, context="films", options=['shrek', 'verschrikkelijke ikke', 'dolfje weerwolfje', 'lion king'], fas=yes, umVariable=interest_favorite_movie_value]).
+moveConfig(interest_movies, s10ja1, [type=input, context="films", options=['shrek', 'verschrikkelijke ikke', 'dolfje weerwolfje', 'lion king'], fas=yes, inputModality=[speech=2], umVariable=interest_favorite_movie]).
 text(interest_movies, s10ja1, "Wat is jouw favoriete film?").
 next(interest_movies, s10ja1, "success", s10ja_2).
 next(interest_movies, s10ja1, "fail", s10fail).
@@ -446,19 +495,29 @@ text(interest_movies, s10fail, "Wow, die heb ik nog niet gezien! Ik zal het op m
 next(interest_movies, s10fail, "true", s11).
 
 move(interest_movies, s10ja_2, say).
-text(interest_movies, s10ja_2, "Wow, %interest_favorite_movie_value%! Die vind ik ook een leuke!").
-next(interest_movies, s10ja_2, "true", s11).
+text(interest_movies, s10ja_2, "Wow, %interest_favorite_movie%! Die vind ik ook een leuke!").
+next(interest_movies, s10ja_2, "true", s10ja_3).
+
+move(interest_movies, s10ja_3, question).
+moveConfig(interest_movies, s10ja_3, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=interest_movie_motivation]).
+text(interest_movies, s10ja_3, "Wat vind jij er zo leuk aan?").
+next(interest_movies, s10ja_3, "success", s10ja_4).
+next(interest_movies, s10ja_3, "fail", s10ja_4).
+
+move(interest_movies, s10ja_4, say).
+text(interest_movies, s10ja_4, "Klinkt erg gaaf, als ik dat zo hoor!").
+next(interest_movies, s10ja_4, "true", s11).
 
 move(interest_movies, s11, say).
 text(interest_movies, s11, "Mij lijkt het ook wel leuk om uiteindelijk acteur te worden.").
 next(interest_movies, s11, "true", s12).
 
 move(interest_movies, s12, say).
-text(interest_movies, s12, "Misschien zou ik ooit de hoofdrol kunnen krijgen in een film als Big Hero.").
+text(interest_movies, s12, "Misschien zou ik ooit de hoofdrol kunnen krijgen in een film als Bik Hero Six.").
 next(interest_movies, s12, "true", s13).
 
 move(interest_movies, s13, say).
-text(interest_movies, s13, "Nou, misschien wordt mijn naam wel beroemd in Bot-wood, het Hollywood voor robots zoals ik!").
+text(interest_movies, s13, "Nou, misschien wordt mijn naam wel beroemd in Bot-woed, het Hollywood voor robots zoals ik!").
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
