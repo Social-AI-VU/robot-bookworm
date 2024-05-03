@@ -483,7 +483,7 @@ text(interest_games, s4, "Zoals Super Mario Odessey of Zelda!").
 next(interest_games, s4, "true", s5).
 
 move(interest_games, s5, question).
-moveConfig(interest_games, s4, [type=yesno, context='answer_yesno', topics=[answer_yes=['games']], umVariable=interest_plays_games]).
+moveConfig(interest_games, s5, [type=yesno, context='answer_yesno', topics=[answer_yes=['games']], umVariable=interest_plays_games]).
 text(interest_games, s5, "Game jij ook wel eens?").
 next(interest_games, s5, "answer_yes", s6ja1).
 next(interest_games, s5, "answer_no", s6nee1).
