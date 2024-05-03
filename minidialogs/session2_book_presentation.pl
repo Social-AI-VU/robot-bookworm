@@ -21,7 +21,7 @@ text(book_presentation,  s4, "Ik dacht dan aan wat je vorige keer tijdens ons ge
 next(book_presentation,  s4, "true",  s5).
 
 move(book_presentation, s5, say).
-text(book_presentation,  s5, "Ik weet nog goed dat je zei dat je houdt van %interest_hobby_list% , dat je liever een %book_type% boek leest en het verhaal dat je bedacht over %book_subject% en %book_place% heb ik ook meegenomen. Daarnaast weet ik nog wat je lievelingsboek was. Ik dacht bij het boek dat ik vond: dit is top! dit kan zo maar eens echt goed bij %first_name% passen").
+text(book_presentation,  s5, "Ik weet nog goed dat je zei dat je houdt van %interest_hobbies% , dat je liever een %book_type% boek leest en het coole verhaal dat je bedacht over %book_subject% en %book_place% heb ik ook meegenomen. Daarnaast weet ik nog wat je lievelingsboek was. Ik dacht bij het boek dat ik vond: dit is top! dit kan zo maar eens echt goed bij %first_name% passen").
 next(book_presentation,  s5, "true",  s6).
 move(book_presentation, s6, say).
 text(book_presentation,  s6, "Het boek is: %assigned_book%").
@@ -29,16 +29,16 @@ next(book_presentation,  s6, "true",  s7).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% templated variabelen. %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-move(book_presentation, s7, say).
+move(book_presentation, s7, text).
 placeholder_text(book_presentation, s7, why_assigned).
 next(book_presentation,  s7, "true",  s8).
 
 move(book_presentation, s8, say).
-text(book_presentation,  s8, "Natuurlijk kan niet alles kan in 1 boek zitten. Toch denk ik dat het echt wat voor je is.").
+text(book_presentation,  s8, "Natuurlijk kan niet alles in 1 boek zitten. Toch denk ik dat het echt wat voor je is.").
 next(book_presentation,  s8, "true",  s9).
 
-move(book_presentation, s9, say).
-moveConfig(co_reading, s9, [type=yesno, context='answer_yesno', umVariable = already_known]).
+move(book_presentation, s9, question).
+moveConfig(book_presentation, s9, [type=yesno, context='answer_yesno', umVariable = already_known]).
 text(book_presentation,  s9, "Ken jij dit boek al?").
 next(book_presentation, s9, "answer_yes", s10yes).
 next(book_presentation, s9, "answer_no", s10no).
@@ -47,7 +47,7 @@ next(book_presentation, s9, "fail", s10dontknow).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% s10 Already read %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-move(book_presentation, s10yes, say).
+move(book_presentation, s10yes, question).
 moveConfig(book_presentation, s10yes, [type=yesno, context='answer_yesno', umVariable=already_read]).
 text(book_presentation,  s10yes, "Oh kijk eens aan! Leuk! Heb jij het boek toevallig al een keer gelezen?").
 next(book_presentation, s10yes, "answer_yes", s11readyes).
@@ -56,11 +56,11 @@ next(book_presentation, s10yes, "answer_dontknow", s11readdontknow).
 next(book_presentation, s10yes, "fail", s11readdontknow).
 
 move(book_presentation, s11readyes, say).
-text(book_presentation,  s11readyes, "Oh wat goed zeg! Weet je, het kan dus hartstikke leuk zijn om een boek nog een keer te lezen: je ontdenkt dan vaak allemaal nieuwe dingen in het boek.").
+text(book_presentation,  s11readyes, "Oh wat goed zeg! Weet je, het kan dus hartstikke leuk zijn om een boek nog een keer te leezen: je ontdenkt dan vaak allemaal nieuwe dingen in het boek.").
 next(book_presentation, s11readyes, "true", s12readyes).
 
 move(book_presentation, s12readyes, say).
-text(book_presentation,  s12readyes, "Of bijvoorbeeld omdat het al een tijdje geleden is kan het een beetje voelen als thuiskomen bij een oude vriend. Ik ben erg benieuwd naar hoe jij het vindt om het nog een keer te lezen!").
+text(book_presentation,  s12readyes, "Of bijvoorbeeld omdat het al een tijdje geleden is kan het een beetje voelen als thuiskomen bij een oude vriend. Ik ben erg benieuwd naar hoe jij het vindt om het nog een keer te leezun!").
 next(book_presentation, s12readyes, "true", s11).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
