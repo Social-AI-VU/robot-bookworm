@@ -24,8 +24,6 @@ move(book_presentation, s5, say).
 text(book_presentation,  s5, "Ik dacht dan aan wat je vorige keer tijdens ons gesprekje hebt verteld.").
 next(book_presentation,  s5, "true",  s6).
 
-% dat je zei dat je houdt van %interest_hobbies% , 
-
 move(book_presentation, s6, continuator).
 next(book_presentation, s6, [[umVariable=interest_plays_sport, filter=green, values=["answer_yes"]], [umVariable=interest_sports_value, filter=green, values=["_any"]]], s6playssports).
 next(book_presentation, s6, [[umVariable=interest_intersted_in_sports, filter=green, values=["answer_yes"]], [umVariable=interest_sports_value, filter=green, values=["_any"]]], s6likessports).
