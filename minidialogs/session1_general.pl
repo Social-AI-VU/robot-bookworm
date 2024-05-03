@@ -450,25 +450,99 @@ text(interest_movies, s10ja_2, "Wow, %interest_favorite_movie_value%! Die vind i
 next(interest_movies, s10ja_2, "true", s11).
 
 move(interest_movies, s11, say).
-text(interest_movies, s11, "Mij lijkt het ook wel leuk echt om uiteindelijk acteur te worden.").
+text(interest_movies, s11, "Mij lijkt het ook wel leuk om uiteindelijk acteur te worden.").
 next(interest_movies, s11, "true", s12).
 
 move(interest_movies, s12, say).
-text(interest_movies, s12, "Misschien zou ik ooit de hoofdrol kunnen krijgen in Big Hero.").
+text(interest_movies, s12, "Misschien zou ik ooit de hoofdrol kunnen krijgen in een film als Big Hero.").
 next(interest_movies, s12, "true", s13).
 
 move(interest_movies, s13, say).
 text(interest_movies, s13, "Nou, misschien wordt mijn naam wel beroemd in Bot-wood, het Hollywood voor robots zoals ik!").
-next(interest_movies, s13, "true", s14).
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% 	            Interest: Ganes	   		   %%%
+%%% 	            Interest: Games	   		   %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+minidialog(interest_games, [type=chitchat, theme=interest, topic=games]).
 
-minidialog(interest_movies, [type=chitchat, theme=interest, topic=games]).
+move(interest_games, s1, say).
+text(interest_games, s1, "Weet je wat ik toevallig net aan het doen was?").
+next(interest_games, s1, "true", s2).
 
+move(interest_games, s2, say).
+text(interest_games, s2, "Ik was net een beetje aan het rondneuzen in mijn favoriete computerspellen.").
+next(interest_games, s2, "true", s3).
 
+move(interest_games, s3, say).
+text(interest_games, s3, "Ik ben echt gek op computerspellen, vooral die met een meeslepend verhaal.").
+next(interest_games, s3, "true", s4).
 
+move(interest_games, s4, say).
+text(interest_games, s4, "Zoals Super Mario Odessey of Zelda!").
+next(interest_games, s4, "true", s5).
+
+move(interest_games, s5, question).
+moveConfig(interest_games, s4, [type=yesno, context='answer_yesno', topics=[answer_yes=['games']], umVariable=interest_plays_games]).
+text(interest_games, s5, "Game jij ook wel eens?").
+next(interest_games, s5, "answer_yes", s6ja1).
+next(interest_games, s5, "answer_no", s6nee1).
+next(interest_games, s5, "answer_dontknow", s6nee1).
+next(interest_games, s5, "fail", s6nee1).
+
+move(interest_games, s6ja1, question).
+moveConfig(interest_games, s6ja1, [type=input, context="games", options=['among us', 'sims', 'minecraft', 'fornite', 'roblox', 'mario kart'], fast=yes, umVariable=interest_games_favorite]).
+text(interest_games, s6ja1, "Wat is jouw favoriete computerspel?").
+next(interest_games, s6ja1, "success", s7wel_game1).
+next(interest_games, s6ja1, "fail", s7wel_game_21).
+
+move(interest_games, s7wel_game1, say).
+text(interest_games, s7wel_game1, "Tof!").
+next(interest_games, s7wel_game1, "true", s8likes).
+
+move(interest_games, s8likes, question).
+moveConfig(interest_games, s8likes, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=interest_animal_favorite_motivation]).
+text(interest_games, s8likes, "Wat vind je leuk aan %interest_games_favorite%?").
+next(interest_games, s8likes, "success", s9likes).
+next(interest_games, s8likes, "fail", s11).
+
+move(interest_games, s9likes, say).
+text(interest_games, s9likes, "Dat snap ik helemaal.").
+next(interest_games, s9likes, "true", s11).
+
+move(interest_games, s7wel_game_21, say).
+text(interest_games, s7wel_game_21, "Misschien kan ik het ook een keertje gaan spelen.").
+next(interest_games, s7wel_game_21, "true", s11).
+
+move(interest_games, s11, say).
+text(interest_games, s11, "Misschien kunnen we samen een avontuur beleven dat net zo spannend is.").
+next(interest_games, s11, "true", s12).
+
+move(interest_games, s12, say).
+text(interest_games, s12, "Maar dan in onze eigen wereld!").
+next(interest_games, s12, "true", s13).
+
+move(interest_games, s13, say).
+text(interest_games, s13, "Wie weet wat voor verrassingen we zullen tegenkomen!").
+
+move(interest_games, s6nee1, say).
+text(interest_games, s6nee1, "Dat is geen probleem!").
+next(interest_games, s6nee1, "true", s7).
+
+move(interest_games, s7, say).
+text(interest_games, s7, "Misschien ben jij meer het type voor avonturen in de echte wereld.").
+next(interest_games, s7, "true", s8).
+
+move(interest_games, s8, say).
+text(interest_games, s8, "Zoals schatzoeken in de achtertuin.").
+next(interest_games, s8, "true", s9).
+
+move(interest_games, s9, say).
+text(interest_games, s9, "Of het bouwen van een fort van kussens en dekens!").
+next(interest_games, s9, "true", s10).
+
+move(interest_games, s10, say).
+text(interest_games, s10, "De mogelijkheden zijn eindeloos!").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	         Create secret handshake   		   %%%
