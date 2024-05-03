@@ -1,16 +1,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          Session 4  discussion_favorites                            %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 %% Work IN PROGRESS
+
 minidialog(discussion_favorites, [type=book, function=chat]).
 move(discussion_favorites, s1, say).
 text(discussion_favorites,  s1, "Last session for conclusion.").
 next(discussion_favorites,  s1, "true",  s2).
 
-%TODO: lead the dialog in different ways based on fiction vs non-fiction
+%TODO: lead the dialog in different ways based on fiction vs non_fiction
 move(discussion_favorites, s2, continuator).
-next(discussion_favorites, s2, [[umVariable=book_type, filter=green, values=["fiction"]]], s2fiction). % filter=green means match. filter=red means anything but
-next(discussion_favorites, s2, [[umVariable=book_type, filter=green, values=["non_fiction"]]], s2nonfiction).
+next(discussion_favorites, s2, [[umVariable=assigned_book_type , filter=green, values=["fiction"]]], s2fiction). % filter=green means match. filter=red means anything but
+next(discussion_favorites, s2, [[umVariable=assigned_book_type, filter=green, values=["non_fiction"]]], s2nonfiction).
 next(discussion_favorites, s2, "true", s2fiction). % default fallback
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -53,20 +55,21 @@ next(discussion_favorites, s3fiction_personage_no, "true", s4fiction).
 %%%%%%%%%%%%%%%%%%%       Favorite event         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 move(discussion_favorites, s4fiction, question).
 moveConfig(discussion_favorites, s4fiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s4fiction, "Wat vond je het meest interessante moment in het book?").
+text(discussion_favorites, s4fiction, "Welk moment in het boek vond je bijzonder boeiend?").
 next(discussion_favorites, s4fiction, "true", s4fiction_1).
 
 move(discussion_favorites, s4fiction_1, say).
-text(discussion_favorites, s4fiction_1, "Dat klinkt als een echt krachtig moment in het boek.").
+text(discussion_favorites, s4fiction_1, "Aha, dat klinkt als een moment dat echt indruk heeft gemaakt!").
 next(discussion_favorites, s4fiction_1, "true", s4fiction_2).
 
 moveConfig(discussion_favorites, s4fiction_2, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s4fiction_2, "Kun je vertellen wat dat moment voor jou zo opvallend maakte?").
+text(discussion_favorites, s4fiction_2, "Kun je uitleggen wat er zo speciaal was aan die gebeurtenis?").
 next(discussion_favorites, s4fiction_2, "true", s4fiction_3).
 
 move(discussion_favorites, s4fiction_3, say).
-text(discussion_favorites, s4fiction_3, "Leuk! Het klinkt alsof dat moment echt indruk op je heeft gemaakt.").
+text(discussion_favorites, s4fiction_3, "Inderdaad, dat is echt een bijzonder moment! Ik begrijp goed waarom het je zo heeft geraakt.").
 next(discussion_favorites, s4fiction_3, "true", s5fiction).
+
 
 % TODO: add LLM generated robot's favorite event
 
