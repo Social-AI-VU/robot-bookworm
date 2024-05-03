@@ -366,7 +366,7 @@ text(interest_movies, s4, "Er is iets magisch aan hoe ze avonturen beleven en pr
 next(interest_movies, s4, "true", s5).
 
 move(interest_movies, s5, question).
-moveConfig(interest_movies, s4, [type=yesno, context='answer_yesno', topics=[answer_yes=['sport']], umVariable=interest_watches_movies]).
+moveConfig(interest_movies, s5, [type=yesno, context='answer_yesno', topics=[answer_yes=['sport']], umVariable=interest_watches_movies]).
 text(interest_movies, s5, "Kijk jij ook soms films?").
 next(interest_movies, s5, "answer_yes", s6ja1).
 next(interest_movies, s5, "answer_no", s6nee1).
