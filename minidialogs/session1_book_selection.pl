@@ -176,7 +176,7 @@ text(book_preferences, s9, "Of juist iets magisch of avontuurlijks, zoals buiten
 next(book_preferences, s9, "true", s10).
 
 move(book_preferences, s10, question).
-moveConfig(book_preferences, s10, [type=input, context="book_subject", options=['schoolleven', 'vriendschap', 'geheimen','magie', 'dieren', 'buitenaardse wezens'], umVariable=book_subject]).
+moveConfig(book_preferences, s10, [type=input, context="book_subject", options=['schoolleven', 'vriendschap', 'geheimen','magie', 'dieren', 'buitenaardse wezens'], umVariable=preferred_book_subject]).
 text(book_preferences, s10, "Waar moet het verhaal over gaan?").
 next(book_preferences, s10, "success", s11).
 next(book_preferences, s10, "fail", s11).
@@ -214,7 +214,7 @@ text(book_preferences, s16, "Je kan kiezen uit: op school, een stad in Nederland
 next(book_preferences, s16, "true", s17).
 
 move(book_preferences, s17, question).
-moveConfig(book_preferences, s17, [type=input, context="book_place", options=['school', 'stad', 'bos','sprookjesland', 'ruimteschip'], fast=yes, umVariable=book_place]).
+moveConfig(book_preferences, s17, [type=input, context="book_place", options=['school', 'stad', 'bos','sprookjesland', 'ruimteschip'], fast=yes, umVariable=preferred_book_place]).
 text(book_preferences, s17, "Waar speelt het verhaal zich af?").
 next(book_preferences, s17, "success", s18).
 next(book_preferences, s17, "fail", s21).
@@ -224,39 +224,39 @@ text(book_preferences, s18, "Goeie!").
 next(book_preferences, s18, "true", s19).
 
 move(book_preferences, s19, continuator).
-next(book_preferences, s19, [[umVariable=book_place, filter=green, values=["school"]]], s19school).
-next(book_preferences, s19, [[umVariable=book_place, filter=green, values=["stad"]]], s19stad).
-next(book_preferences, s19, [[umVariable=book_place, filter=green, values=["bos"]]], s19bos).
-next(book_preferences, s19, [[umVariable=book_place, filter=green, values=["sprookjesland"]]], s19sprookjesland).
-next(book_preferences, s19, [[umVariable=book_place, filter=green, values=["ruimteschip"]]], s19ruimteschip).
+next(book_preferences, s19, [[umVariable=preferred_book_place, filter=green, values=["school"]]], s19school).
+next(book_preferences, s19, [[umVariable=preferred_book_place, filter=green, values=["stad"]]], s19stad).
+next(book_preferences, s19, [[umVariable=preferred_book_place, filter=green, values=["bos"]]], s19bos).
+next(book_preferences, s19, [[umVariable=preferred_book_place, filter=green, values=["sprookjesland"]]], s19sprookjesland).
+next(book_preferences, s19, [[umVariable=preferred_book_place, filter=green, values=["ruimteschip"]]], s19ruimteschip).
 next(book_preferences, s19, "true", s21).
 
 move(book_preferences, s19school, question).
-moveConfig(book_preferences, s19school, [type=input, context="book_place_school", options=['hier', 'andere'], fast=yes, umVariable=book_place_supplement]).
+moveConfig(book_preferences, s19school, [type=input, context="book_place_school", options=['hier', 'andere'], fast=yes, umVariable=preferred_book_place_supplement]).
 text(book_preferences, s19school, "Hier op school of een andere?").
 next(book_preferences, s19school, "success", s20).
 next(book_preferences, s19school, "fail", s21).
 
 move(book_preferences, s19stad, question).
-moveConfig(book_preferences, s19stad, [type=input, context="city", options=['Amstelveen', 'Bergen', 'Amsterdam', 'Utrecht', 'Den Haag', 'Rotterdam'], fast=yes, umVariable=book_place_supplement]).
+moveConfig(book_preferences, s19stad, [type=input, context="city", options=['Amstelveen', 'Bergen', 'Amsterdam', 'Utrecht', 'Den Haag', 'Rotterdam'], fast=yes, umVariable=preferred_book_place_supplement]).
 text(book_preferences, s19stad, "Welke stad lijkt je leuk?").
 next(book_preferences, s19stad, "success", s20).
 next(book_preferences, s19stad, "fail", s21).
 
 move(book_preferences, s19bos, question).
-moveConfig(book_preferences, s19bos, [type=input, context="book_place_bos", options=['donker', 'open'], fast=yes, umVariable=book_place_supplement]).
+moveConfig(book_preferences, s19bos, [type=input, context="book_place_bos", options=['donker', 'open'], fast=yes, umVariable=preferred_book_place_supplement]).
 text(book_preferences, s19bos, "In een donker bos of een open bos?").
 next(book_preferences, s19bos, "success", s20).
 next(book_preferences, s19bos, "fail", s21).
 
 move(book_preferences, s19sprookjesland, question).
-moveConfig(book_preferences, s19sprookjesland, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=book_place_supplement]).
+moveConfig(book_preferences, s19sprookjesland, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=preferred_book_place_supplement]).
 text(book_preferences, s19sprookjesland, "Hoe heet het sprookjesland?").
 next(book_preferences, s19sprookjesland, "success", s20).
 next(book_preferences, s19sprookjesland, "fail", s21).
 
 move(book_preferences, s19ruimteschip, question).
-moveConfig(book_preferences, s19ruimteschip, [type=input, context="book_place_ruimteschip", options=['dichtbij', 'ver'], fast=yes, umVariable=book_place_supplement]).
+moveConfig(book_preferences, s19ruimteschip, [type=input, context="book_place_ruimteschip", options=['dichtbij', 'ver'], fast=yes, umVariable=preferred_book_place_supplement]).
 text(book_preferences, s19ruimteschip, "En vliegt het ruimteschip dichtbij de aarde of juist ver weg in het heelal?").
 next(book_preferences, s19ruimteschip, "success", s20).
 next(book_preferences, s19ruimteschip, "fail", s21).
@@ -274,20 +274,20 @@ next(book_preferences, s22, [[umVariable=book_subject, filter=green, values=["_a
 next(book_preferences, s22, "true", s23).
 
 move(book_preferences, s22book_subject, say).
-text(book_preferences, s22book_subject, "Het verhaal gaat over %book_subject%").
+text(book_preferences, s22book_subject, "Het verhaal gaat over %preferred_book_subject%").
 next(book_preferences, s22book_subject, "true", s23).
 
 move(book_preferences, s23, continuator).
-next(book_preferences, s23, [[umVariable=book_place, filter=green, values=["school"]], [umVariable=book_place_supplement, filter=green, values=["hier"]]], s23schoolhier).
-next(book_preferences, s23, [[umVariable=book_place, filter=green, values=["school"]], [umVariable=book_place_supplement, filter=green, values=["andere"]]], s23schoolandere).
-next(book_preferences, s23, [[umVariable=book_place, filter=green, values=["school"]]], s23school).
-next(book_preferences, s23, [[umVariable=book_place, filter=green, values=["stad"]], [umVariable=book_place_supplement, filter=green, values=["_any"]]], s23stad_bekend).
-next(book_preferences, s23, [[umVariable=book_place, filter=green, values=["stad"]]], s23stad_onbekend).
-next(book_preferences, s23, [[umVariable=book_place, filter=green, values=["bos"]], [umVariable=book_place_supplement, filter=green, values=["_any"]]], s23bos_bekend).
-next(book_preferences, s23, [[umVariable=book_place, filter=green, values=["bos"]]], s23bos_onbekend).
-next(book_preferences, s23, [[umVariable=book_place, filter=green, values=["sprookjesland"]]], s23sprookjesland).
-next(book_preferences, s23, [[umVariable=book_place, filter=green, values=["ruimteschip"]], [umVariable=book_place_supplement, filter=green, values=["_any"]]], s23ruimteschip_bekend).
-next(book_preferences, s23, [[umVariable=book_place, filter=green, values=["ruimteschip"]]], s23ruimteschip_onbekend).
+next(book_preferences, s23, [[umVariable=preferred_book_place, filter=green, values=["school"]], [umVariable=preferred_book_place_supplement, filter=green, values=["hier"]]], s23schoolhier).
+next(book_preferences, s23, [[umVariable=preferred_book_place, filter=green, values=["school"]], [umVariable=preferred_book_place_supplement, filter=green, values=["andere"]]], s23schoolandere).
+next(book_preferences, s23, [[umVariable=preferred_book_place, filter=green, values=["school"]]], s23school).
+next(book_preferences, s23, [[umVariable=preferred_book_place, filter=green, values=["stad"]], [umVariable=preferred_book_place_supplement, filter=green, values=["_any"]]], s23stad_bekend).
+next(book_preferences, s23, [[umVariable=preferred_book_place, filter=green, values=["stad"]]], s23stad_onbekend).
+next(book_preferences, s23, [[umVariable=preferred_book_place, filter=green, values=["bos"]], [umVariable=preferred_book_place_supplement, filter=green, values=["_any"]]], s23bos_bekend).
+next(book_preferences, s23, [[umVariable=preferred_book_place, filter=green, values=["bos"]]], s23bos_onbekend).
+next(book_preferences, s23, [[umVariable=preferred_book_place, filter=green, values=["sprookjesland"]]], s23sprookjesland).
+next(book_preferences, s23, [[umVariable=preferred_book_place, filter=green, values=["ruimteschip"]], [umVariable=preferred_book_place_supplement, filter=green, values=["_any"]]], s23ruimteschip_bekend).
+next(book_preferences, s23, [[umVariable=preferred_book_place, filter=green, values=["ruimteschip"]]], s23ruimteschip_onbekend).
 next(book_preferences, s23, "true", s24).
 
 move(book_preferences, s23schoolhier, say).
@@ -303,7 +303,7 @@ text(book_preferences, s23school, "en het speelt zich af op school.").
 next(book_preferences, s23school, "true", s24).
 
 move(book_preferences, s23stad_bekend, say).
-text(book_preferences, s23stad_bekend, "en het speelt zich af in %book_place_supplement%.").
+text(book_preferences, s23stad_bekend, "en het speelt zich af in %preferred_book_place_supplement%.").
 next(book_preferences, s23stad_bekend, "true", s24).
 
 move(book_preferences, s23stad_onbekend, say).
@@ -311,7 +311,7 @@ text(book_preferences, s23stad_onbekend, "en het speelt zich in een stad.").
 next(book_preferences, s23stad_onbekend, "true", s24).
 
 move(book_preferences, s23bos_bekend, say).
-text(book_preferences, s23bos_bekend, "en het speelt zich af in een %book_place_supplement% bos.").
+text(book_preferences, s23bos_bekend, "en het speelt zich af in een %preferred_book_place_supplement% bos.").
 next(book_preferences, s23bos_bekend, "true", s24).
 
 move(book_preferences, s23bos_onbekend, say).
@@ -323,7 +323,7 @@ text(book_preferences, s23sprookjesland, "en het speelt zich af in een sprookjes
 next(book_preferences, s23sprookjesland, "true", s24).
 
 move(book_preferences, s23ruimteschip_bekend, say).
-text(book_preferences, s23ruimteschip_bekend, "en het speelt zich af op een ruimteschip, heel %book_place_supplement% van hier.").
+text(book_preferences, s23ruimteschip_bekend, "en het speelt zich af op een ruimteschip, heel %preferred_book_place_supplement% van hier.").
 next(book_preferences, s23ruimteschip_bekend, "true", s24).
 
 move(book_preferences, s23ruimteschip_onbekend, say).
@@ -382,7 +382,7 @@ text(book_preferences, s33, "Stel dat het echt een boek is, dat je zou lezen.").
 next(book_preferences, s33, "true", s34).
 
 move(book_preferences, s34, question).
-moveConfig(book_preferences, s34, [type=input, context="book_length", options=['lang', 'kort', 'maakt niet uit'], fast=yes, umVariable=book_length]).
+moveConfig(book_preferences, s34, [type=input, context="book_length", options=['lang', 'kort', 'maakt niet uit'], fast=yes, umVariable=preferred_book_length]).
 text(book_preferences, s34, "Zou het boek dan lang of juist kort moeten zijn?").
 next(book_preferences, s34, "success", s35).
 next(book_preferences, s34, "fail", s35f).
@@ -395,7 +395,7 @@ move(book_preferences, s35f, say).
 next(book_preferences, s35f, "true", s36).
 
 move(book_preferences, s36, question).
-moveConfig(book_preferences, s36, [type=input, context="book_difficulty", options=['makkelijk', 'normaal', 'uitdagend', 'maakt niet uit'], fast=yes, umVariable=book_difficulty]).
+moveConfig(book_preferences, s36, [type=input, context="book_difficulty", options=['makkelijk', 'normaal', 'uitdagend', 'maakt niet uit'], fast=yes, umVariable=preferred_book_difficulty]).
 text(book_preferences, s36, "Zou het boek makkelijk, normaal, of uitdagend moeten zijn?").
 next(book_preferences, s36, "success", s37).
 next(book_preferences, s36, "fail", s38).
@@ -413,7 +413,7 @@ text(book_preferences, s39, "Ook fantastisch leuk natuurlijk.").
 next(book_preferences, s39, "true", s40).
 
 move(book_preferences, s40, question).
-moveConfig(book_preferences, s40, [type=input, context="book_fiction_or_non_fiction", options=['verhaal', 'feitjes', 'maakt niet uit'], fast=yes, umVariable=book_type]).
+moveConfig(book_preferences, s40, [type=input, context="book_fiction_or_non_fiction", options=['verhaal', 'feitjes', 'maakt niet uit'], fast=yes, umVariable=preferred_book_type]).
 text(book_preferences, s40, "Lees jij liever een verhaal, een boek met feitjes, of maakt het niet uit?").
 next(book_preferences, s40, "feitjes", s41feitjes).
 next(book_preferences, s40, "_others", s44).
@@ -428,7 +428,7 @@ text(book_preferences, s42feitjes, "Wist je dat otters elkaas hand vast houden a
 next(book_preferences, s42feitjes, "true", s43feitjes).
 
 move(book_preferences, s43feitjes, question).
-moveConfig(book_preferences, s43feitjes, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=book_non_fiction_topics]).
+moveConfig(book_preferences, s43feitjes, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=preferred_book_non_fiction_topics]).
 text(book_preferences, s43feitjes, "Wat voor feitjes vind je boeiend?").
 next(book_preferences, s43feitjes, "success", s44).
 next(book_preferences, s43feitjes, "fail", s45).

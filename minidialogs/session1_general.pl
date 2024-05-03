@@ -185,7 +185,7 @@ text(interest_sports, s2, "Of ik een sportrobot zou kunnen zijn.").
 next(interest_sports, s2, "true", s3).
 
 move(interest_sports, s3, question).
-moveConfig(interest_sports, s3, [type=yesno, context='answer_yesno', topics=[answer_yes=['sport']], umVariable=interest_plays_sport]).
+moveConfig(interest_sports, s3, [type=yesno, context='answer_yesno', umVariable=interest_plays_sport]).
 text(interest_sports, s3, "Speel jij een sport?").
 next(interest_sports, s3, "answer_yes", s4ja1).
 next(interest_sports, s3, "answer_no", s4nee1).
