@@ -100,81 +100,92 @@ text(implementation_intention,  s12, "Het heet zo omdat je er je leesplannen mee
 next(implementation_intention, s12, 'true', s13).
 
 move(implementation_intention, s13, say).
-text(implementation_intention,  s13, "Het Leeskompas begint met een als-gedeelte.").
+text(implementation_intention,  s13, "Wij gaan onze Leeskompas maken met een boekenlegger.").
 next(implementation_intention, s13, 'true', s14).
 
-move(implementation_intention, s14, say).
-text(implementation_intention,  s14, "Dit geeft antwoord op de vraag: Wanneer wil ik mijn boek lezen?").
-next(implementation_intention, s14, 'true', s15).
+move(implementation_intention, s14, question).
+moveConfig(implementation_intention, s14, [type=input, context="boekenlegger_keuze", options=['linker', 'middelste', 'rechter'], fast=yes, umVariable=boekenlegger]).
+text(implementation_intention, s14, "Welke vind je het mooist? De linker, middelste of de rechter?").
+next(implementation_intention, s14, "success", s15).
+next(implementation_intention, s14, "fail", s16).
 
 move(implementation_intention, s15, say).
-text(implementation_intention,  s15, "De truc werkt het beste als de situatie die je kiest vaak voorkomt en bij jou past.").
+text(implementation_intention,  s15, "Goede keus!").
 next(implementation_intention, s15, 'true', s16).
 
 move(implementation_intention, s16, say).
-text(implementation_intention,  s16, "Ook is het beter als het van buitenaf komt.").
+text(implementation_intention,  s16, "Pak de boekenlegger die je gekozen hebt en de pen.").
 next(implementation_intention, s16, 'true', s17).
 
 move(implementation_intention, s17, say).
-text(implementation_intention,  s17, "Stel bijvoorbeeld dat ik een Leeskompas wil maken voor mezelf.").
+text(implementation_intention,  s17, "Om het Leeskompas compleet te maken moeten we twee dingen invullen.").
 next(implementation_intention, s17, 'true', s18).
 
 move(implementation_intention, s18, say).
-text(implementation_intention,  s18, "Dan zou ik beter niet als ik me verveel kunnen kiezen, omdat dat een gevoel is van binnenuit.").
+text(implementation_intention,  s18, "Het Leeskompas begint met een als-gedeelte.").
 next(implementation_intention, s18, 'true', s19).
 
 move(implementation_intention, s19, say).
-text(implementation_intention,  s19, "Maar bijvoorbeeld als ik aan mijn oplader lig, want dat is wat concreter.").
+text(implementation_intention,  s19, "Dit geeft antwoord op de vraag: Wanneer wil ik mijn boek lezen?").
 next(implementation_intention, s19, 'true', s20).
 
-move(implementation_intention, s20, question).
-moveConfig(implementation_intention, s20, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(implementation_intention, s20, "Heb je al een idee welk als-gedeelte bij jou zou passen?").
-next(implementation_intention, s20, "success", s21).
-next(implementation_intention, s20, "fail", s21).
+move(implementation_intention, s20, say).
+text(implementation_intention,  s20, "De truc werkt het beste als de situatie die je kiest vaak voorkomt en bij jou past.").
+next(implementation_intention, s20, 'true', s21).
 
 move(implementation_intention, s21, say).
-text(implementation_intention,  s21, "oké!").
+text(implementation_intention,  s21, "Ook is het beter als het van buitenaf komt.").
 next(implementation_intention, s21, 'true', s22).
 
 move(implementation_intention, s22, say).
-text(implementation_intention,  s22, "Het tweede gedeelte van het Leeskompas is het dan-gedeelte.").
+text(implementation_intention,  s22, "Stel bijvoorbeeld dat ik een Leeskompas wil maken voor mezelf.").
 next(implementation_intention, s22, 'true', s23).
 
 move(implementation_intention, s23, say).
-text(implementation_intention,  s23, "Hierin beschrijf je precies hoe je je boek gaat lezen op het dan-moment.").
+text(implementation_intention,  s23, "Dan zou ik beter niet als ik me verveel kunnen kiezen, omdat dat een gevoel is van binnenuit.").
 next(implementation_intention, s23, 'true', s24).
 
 move(implementation_intention, s24, say).
-text(implementation_intention,  s24, "Je zou bijvoorbeeld een hoofdstuk of een paar pagina's uit je boek kunnen lezen.").
+text(implementation_intention,  s24, "Maar bijvoorbeeld als ik aan mijn oplader lig, want dat is wat concreter.").
 next(implementation_intention, s24, 'true', s25).
 
-move(implementation_intention, s25, say).
-text(implementation_intention,  s25, "Nu kun je er zelf 1 gaan maken.").
-next(implementation_intention, s25, 'true', s26).
+move(implementation_intention, s25, question).
+moveConfig(implementation_intention, s25, [type=yesno, context='answer_yesno']).
+text(implementation_intention,  s25, "Heb je al een idee welk als-gedeelte bij jou zou passen?").
+next(implementation_intention, s25, 'answer_yes', s26y).
+next(implementation_intention, s25, 'answer_no', s26n).
+next(implementation_intention, s25, 'answer_dontknow', s26n).
+next(implementation_intention, s25, 'fail', s26n).
 
-move(implementation_intention, s26, say).
-text(implementation_intention,  s26, "Ik heb hier drie boekenleggers waarop je jouw Leeskompas kan schrijven.").
-next(implementation_intention, s26, 'true', s27).
+move(implementation_intention, s26y, say).
+text(implementation_intention,  s26y, "Super!").
+next(implementation_intention, s26y, 'true', s27).
 
-move(implementation_intention, s27, question).
-moveConfig(example_combined, s6, [type=input, context="boekenlegger_keuze", options=['linker', 'middelste', 'rechter'], fast=yes, umVariable=boekenlegger]).
-text(implementation_intention, s27, "Welke zou jij graag als boekenlegger willen gebruiken?").
-next(implementation_intention, s27, "linker", s28).
-next(implementation_intention, s27, "middelste", s28).
-next(implementation_intention, s27, "rechter", s28).
-next(implementation_intention, s27, "fail", s29).
+move(implementation_intention, s26n, say).
+text(implementation_intention,  s26n, "Je zou bijvoorbeeld kunnen kiezen om te lezen na het avondeten of na het tandenpoetsen. Wat goed voor jou kan werken.").
+next(implementation_intention, s26n, 'true', s27).
+
+move(implementation_intention, s27, say).
+text(implementation_intention,  s27, "Schrijf dat nu op de boekenlegger. En als je klaar bent kun je op mijn teen drukken onder het groene lampje.").
+moveConfig(implementation_intention, s27, [eventListener=['true'='RightBumperPressed']]).
+leds(implementation_intention, s27, direct, ["RightFootLeds"], ["green"]).
+next(implementation_intention, s27, 'true', s28).
+
+move(implementation_intention, s28, say).
+text(implementation_intention,  s28, "Het tweede gedeelte van het Leeskompas is het dan-gedeelte.").
+leds(implementation_intention, s28, reset).
+next(implementation_intention, s28, 'true', s29).
 
 move(implementation_intention, s29, say).
-text(implementation_intention,  s29, "Goede keus!").
+text(implementation_intention,  s29, "Hierin beschrijf je precies hoe je je boek gaat lezen op het dan-moment.").
 next(implementation_intention, s29, 'true', s30).
 
 move(implementation_intention, s30, say).
-text(implementation_intention,  s30, "Dan kun je nu jouw plan op je boekenlegger schrijven.").
+text(implementation_intention,  s30, "Je zou bijvoorbeeld een hoofdstuk of een paar pagina's uit je boek kunnen lezen.").
 next(implementation_intention, s30, 'true', s31).
 
 move(implementation_intention, s31, say).
-text(implementation_intention,  s31, "En als je klaar bent kun je op mijn teen drukken onder het groene lampje.").
+text(implementation_intention,  s31, "Schrijf nu het dan-gedeelte op de boekenlegger. Als je klaar bent, weet je waar je kunt drukken.").
 moveConfig(implementation_intention, s31, [eventListener=['true'='RightBumperPressed']]).
 leds(implementation_intention, s31, direct, ["RightFootLeds"], ["green"]).
 next(implementation_intention,  s31, "true",  s32).

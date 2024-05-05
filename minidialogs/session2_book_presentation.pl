@@ -1,6 +1,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 		      ROBOT BOOKWORM		           %%%
-%%%  	   Session 2: Presenting the Book	           %%%
+%%%  	        Session 2: Presenting the Book	           %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -301,4 +301,38 @@ move(first_connections, s11, say).
 text(first_connections, s11, "Probeer tijdens het lezen thuis of op school te letten op dingen die je interessant vindt, of die te maken hebben met je hobby's.").
 
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% 	          	Book Hook			   %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+minidialog(book_hook, [type=placeholder]).
 
+move(book_hook, s1, say).
+text(book_hook,  s1, "Zo we zijn bijna bij het einde gekomen.").
+next(book_hook,  s1, "true",  s2).
+
+move(book_hook, s2, say).
+text(book_hook,  s2, "Ik had me nog iets bedacht over jou en het boek.").
+next(book_hook,  s2, "true",  s3).
+
+move(book_hook, s3, say).
+placeholder_text(book_hook, s3, book_hook).
+next(placeholder_1, s3, "true", s4).
+
+move(book_hook, s4, say).
+text(book_hook,  s4, "bizar!").
+next(book_hook,  s4, "true",  s5).
+
+move(book_hook, s5, say).
+text(book_hook,  s5, "In dit boek zul je hopelijk nog meer dingen tegenkomen die bij je passen.").
+next(book_hook,  s5, "true",  s6).
+
+move(book_hook, s6, say).
+text(book_hook,  s6, "Volgende keer hoor ik graag wat jij allemaal vind passen bij jou").
+next(book_hook,  s6, "true",  s7).
+
+move(book_hook, s7, say).
+text(book_hook,  s7, "Ik kan niet wachten om te horen wat je van het boek vindt!").
+next(book_hook,  s7, "true",  s8).
+
+move(book_hook, s8, say).
+text(book_hook,  s8, " De volgende keer gaan we samen kletsen over het boek.").
