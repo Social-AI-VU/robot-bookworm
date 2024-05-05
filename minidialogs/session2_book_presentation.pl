@@ -1,8 +1,12 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% 	          Session 2: co-reading	from the beginning of the book       %%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% 		      ROBOT BOOKWORM		           %%%
+%%%  	   Session 2: Presenting the Book	           %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Once the selected book is presented and handed, the robot invites the child to read a section aloud.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% 	          Reveal and motivation			   %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 minidialog(book_presentation, [type=placeholder, function=presentation]).
 move(book_presentation, s1, say).
 text(book_presentation,  s1, "Ik heb dus hard gezocht afgelopen week om speciaal voor jou een boek te kieze.").
@@ -157,3 +161,144 @@ next(book_presentation, s21readno, "true", s22readno).
 
 move(book_presentation, s22readno, say).
 text(book_presentation,  s22readno, "Ik ben erg benieuwd of je het leuk vindt!").
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% 	          	Co-reading			   %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Once the selected book is presented and handed, the robot invites the child to read a section aloud.
+minidialog(co_reading, [type=book, function=coreading]).
+move(co_reading, s1, say).
+text(co_reading, s1, "Zeg %first_name%, laten we een beginnetje maken aan het boek.").
+next(co_reading, s1, "true",  s2).
+
+move(co_reading, s2, say).
+text(co_reading, s2, "Ik heb het doorgebladerd, maar zelf nog niet helemaal gelezen.").
+next(co_reading, s2, "true",  s2).
+
+move(co_reading, s3, say).
+text(co_reading, s3, "Ik ben zo benieuwd!").
+next(co_reading, s3, "true",  s4).
+
+move(co_reading, s4, question).
+moveConfig(co_reading, s4, [type=yesno, context='answer_yesno']).
+text(co_reading, s4, "Zou je een stukje aan mij willen voorlezen?").
+next(co_reading, s4, "answer_yes", s5ja).
+next(co_reading, s4, "answer_no", s5nee).
+next(co_reading, s4, "answer_dontknow", s5nee).
+next(co_reading, s4, "fail", s5ja).
+
+move(co_reading, s5ja, say).
+text(co_reading,  s5ja, "Super!").
+next(co_reading,  s5ja, "true",  s6ja).
+
+move(co_reading, s6ja, say).
+text(co_reading,  s6ja, "Zoek het begin van het eerste hoofdstuk, en lees de eerste alinea of twee.").
+next(co_reading,  s6ja, "true",  s7ja).
+
+move(co_reading, s7ja, say).
+text(co_reading,  s7ja, "Dan luister ik aandachtig.").
+next(co_reading,  s7ja, "true",  s8ja).
+
+move(co_reading, s8ja, say).
+text(co_reading,  s8ja, "En als je klaar bent kun je op mijn teen drukken onder het groene lampje.").
+moveConfig(co_reading, s8ja, [eventListener=['true'='RightBumperPressed']]).
+leds(co_reading, s8ja, direct, ["RightFootLeds"], ["green"]).
+next(co_reading,  s8ja, "true",  s9ja).
+
+move(co_reading, s9ja, say).
+text(co_reading,  s9ja, "Heel erg bedankt. Wat heb je dat goed voorgelezen! Bizar.").
+leds(co_reading, s9ja, reset).
+
+move(co_reading, s5nee, say).
+text(co_reading,  s5nee, "Helmaal oke. Het zou jou wel helpen met lezen, als je nu een begin maakt.").
+next(co_reading,  s5nee, "true",  s6nee).
+
+move(co_reading, s6nee, say).
+text(co_reading,  s6nee, "Weet je wat. Lees maar een stukje in je hoofd.").
+next(co_reading,  s6nee, "true",  s7nee).
+
+move(co_reading, s7nee, say).
+text(co_reading,  s7nee, "Gewoon, 1 of 2 alinea van het eerste hoofdstuk.").
+next(co_reading,  s7nee, "true",  s8nee).
+
+move(co_reading, s8nee, say).
+text(co_reading,  s8nee, "En als je klaar bent kun je op mijn teen drukken onder het groene lampje.").
+moveConfig(co_reading, s8nee, [eventListener=['true'='RightBumperPressed']]).
+leds(co_reading, s8nee, direct, ["RightFootLeds"], ["green"]).
+next(co_reading,  s8nee, "true",  s9nee).
+
+move(co_reading, s9nee, say).
+text(co_reading,  s9nee, "Zo even tot hier.").
+leds(co_reading, s9nee, reset).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% 	          	First connections		   %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+minidialog(first_connections, [type=book, function=connections]).
+
+move(first_connections, s1, say).
+text(first_connections, s1, "Laten we even terugdenken aan wat je net hebt gelezen.").
+next(first_connections, s1, "true", s2).
+
+move(first_connections, s2, say).
+text(first_connections, s2, "Ik ben heel benieuwd naar jouw ideeën!").
+next(first_connections, s2, "true", s3).
+
+move(first_connections, s3, question).
+moveConfig(first_connections, s3, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=reading_expectations]).
+text(first_connections, s3, "Wat denk je dat er hierna gaat gebeuren in het verhaal? ").
+next(first_connections, s3, "success", s4).
+next(first_connections, s3, "fail", s4f).
+
+move(first_connections, s4, say).
+text(first_connections, s4, "Bizar! Dan mag je me volgende keer vertellen of je gelijk hebt.").
+next(first_connections, s4, "true", s5).
+
+move(first_connections, s4f, say).
+text(first_connections, s4f, "Bizar!").
+next(first_connections, s4f, "true", s5).
+
+move(first_connections, s5, question).
+moveConfig(first_connections, s5, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=reading_found_first_connection]).
+text(first_connections, s5, "In dit stuk, was er iets dat te maken heeft met jou, jouw hobbies, of iets dat je leuk vind?").
+next(first_connections, s5, 'answer_yes', s6yes).
+next(first_connections, s5, 'answer_no', s6no).
+next(first_connections, s5, 'answer_dontknow', s6no).
+next(first_connections, s5, 'fail', s6no).
+
+move(first_connections, s6yes, say).
+text(first_connections, s6yes, "Dat is leuk om te horen! Het is gaaf als je iets in een boek vindt dat echt bij jou past.").
+next(first_connections, s6yes, "true", s7yes).
+
+move(first_connections, s7yes, question).
+moveConfig(first_connections, s7yes, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=reading_first_connections]).
+text(first_connections, s7yes, "Wat uit het boek past goed bij je?").
+next(first_connections, s7yes, "true", s8yes).
+
+move(first_connections, s8yes, say).
+text(first_connections, s8yes, "Dat is interessant! Fijn dat je dingen hebt ontdekt uit het boek die bij je passen.").
+next(first_connections, s8yes, "true", s9).
+
+move(first_connections, s6no, say).
+text(first_connections, s6no, "Dat is ook prima.").
+next(first_connections, s6no, "true", s7no).
+
+move(first_connections, s7no, say).
+text(first_connections, s7no, "Soms moeten we dieper graven of meer lezen om dingen in het boek te vinden je bij je passen.").
+next(first_connections, s7no, "true", s9).
+
+move(first_connections, s9, say).
+text(first_connections, s9, "Ik zal komende week ook opzoek gaan in het boek naar dingen die ik vind passen bij jou.").
+next(first_connections, s9, "true", s10).
+
+move(first_connections, s10, say).
+text(first_connections, s10, "Weetje wat, laten we dat samen doen.").
+next(first_connections, s10, "true", s11).
+
+move(first_connections, s11, say).
+text(first_connections, s11, "Probeer tijdens het lezen thuis of op school te letten op dingen die je interessant vindt, of die te maken hebben met je hobby's.").
+
+
+
