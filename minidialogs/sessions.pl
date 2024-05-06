@@ -17,7 +17,7 @@ sessionDesign(bookworm_intervention_4, [general_wakeup, session4, general_rest])
 % Control condition 
 multiSessionDesign(bookworm_control, [bookworm_control_1, bookworm_control_2, bookworm_control_3, bookworm_control_4]).
 sessionDesign(bookworm_control_1, [general_wakeup, greeting_1, tutorial, interest_hobbies, robot_kan_dromen, droom_op_bestelling, interest_sports, interest_animals, interest_movies, secret_handshake_maken, goodbye_1_control, general_rest]).
-sessionDesign(bookworm_control_2, [general_wakeup, greeting_2, book_presentation_control, interest_family, goodbye_2, general_rest]).
+sessionDesign(bookworm_control_2, [general_wakeup, greeting_2, book_presentation_control, autonome_droom, interest_family, implementation_intention_control, goodbye_2, general_rest]).
 sessionDesign(bookworm_control_3, [general_wakeup, general_rest]).
 sessionDesign(bookworm_control_4, [general_wakeup, general_rest]).
 
