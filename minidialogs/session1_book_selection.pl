@@ -33,7 +33,7 @@ text(backstory_bookworm, s6, "Dat boek heeft me echt geleerd hoe leuk het is om 
 next(backstory_bookworm, s6, "true", s7).
 
 move(backstory_bookworm, s7, question).
-moveConfig(backstory_bookworm, s7, [type=openend, context='answer_open', inputModality=[speech=1]]).
+moveConfig(backstory_bookworm, s7, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=favorite_book]).
 text(backstory_bookworm, s7, "Hee %first_name% Wat is eigenlijk jouw lievelingsboek?").
 next(backstory_bookworm, s7, "success", s8).
 next(backstory_bookworm, s7, "fail", s8f).
