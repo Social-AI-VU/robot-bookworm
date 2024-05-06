@@ -211,7 +211,7 @@ text(co_reading,  s9ja, "Heel erg bedankt. Wat heb je dat goed voorgelezen! Biza
 leds(co_reading, s9ja, reset).
 
 move(co_reading, s5nee, say).
-text(co_reading,  s5nee, "Helmaal oke. Het zou jou wel helpen met lezen, als je nu een begin maakt.").
+text(co_reading,  s5nee, "Helemaal oke. Het zou jou wel helpen met lezen, als je nu een begin maakt.").
 next(co_reading,  s5nee, "true",  s6nee).
 
 move(co_reading, s6nee, say).

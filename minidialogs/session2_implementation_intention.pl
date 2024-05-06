@@ -110,7 +110,7 @@ next(implementation_intention, s14, "success", s15).
 next(implementation_intention, s14, "fail", s16).
 
 move(implementation_intention, s15, say).
-text(implementation_intention,  s15, "Goede keus!").
+text(implementation_intention,  s15, "Goede keuze!").
 next(implementation_intention, s15, 'true', s16).
 
 move(implementation_intention, s16, say).
