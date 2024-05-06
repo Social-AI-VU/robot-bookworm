@@ -134,7 +134,7 @@ text(interest_hobbies, s2, "En jij mij natuurlijk.").
 next(interest_hobbies, s2, "true", s3).
 
 move(interest_hobbies, s3, say).
-text(interest_hobbies, s3, "Ik hou van kletsen, dat zul je snel genoeg merken, en dansen.").
+text(interest_hobbies, s3, "Ik hou van kletsen, dat zul je snel genoeg merken, en ik hou ook van dansen.").
 next(interest_hobbies, s3, "true", s4).
 
 move(interest_hobbies, s4, say).
@@ -151,7 +151,7 @@ next(interest_hobbies, s6, "true", s7).
 
 move(interest_hobbies, s7, question).
 moveConfig(interest_hobbies, s7, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=interest_hobbies]).
-text(interest_hobbies, s7, "Wat zijn jouw hobby's?").
+text(interest_hobbies, s7, "Wat zijn jouw interesses en hobby's?").
 next(interest_hobbies, s7, "success", s8).
 next(interest_hobbies, s7, "fail", s10f).
 
@@ -236,6 +236,7 @@ next(interest_sports, s4geen_sport1, "true", s4geen_sport2).
 
 move(interest_sports, s4geen_sport2, say).
 text(interest_sports, s4geen_sport2, "Voor ons zijn er een hoop andere leuke dingen om te doen.").
+next(interest_sports, s4geen_sport2, "true", s5).
 
 move(interest_sports, s5, say).
 text(interest_sports, s5, "Soms kijk ik uit het raam en denk ik aan later.").
@@ -265,12 +266,12 @@ text(interest_sports, s8ja1, "Wat lief van je!").
 minidialog(interest_animals, [type=chitchat, theme=interest, topic=animals]).
 
 move(interest_animals, s1, say).
-text(interest_animals, s1, "Trouwens").
+text(interest_animals, s1, "Ik zou graag fit genoeg willen zijn om een hond te kunnen spelen.").
 next(interest_animals, s1, "true", s2).
 
 move(interest_animals, s2, question).
 moveConfig(interest_animals, s2, [type=yesno, context='answer_yesno', umVariable=interest_animal_has_pet]).
-text(interest_animals, s2, "Heb jij een huisdier?").
+text(interest_animals, s2, "Heb jij trouwens een huisdier?").
 next(interest_animals, s2, "answer_yes", s3ja).
 next(interest_animals, s2, "answer_no", s3nee).
 next(interest_animals, s2, "answer_dontknow", s3dontknow).
@@ -425,7 +426,7 @@ next(interest_movies, s5, "answer_dontknow", s6nee1).
 next(interest_movies, s5, "fail", s6nee1).
 
 move(interest_movies, s6ja1, say).
-text(interest_movies, s6ja1, "Ik hou wel van actiefilms of comediefilms.").
+text(interest_movies, s6ja1, "Ik hou wel van actiefilms of sprookjes.").
 next(interest_movies, s6ja1, "true", s6ja2).
 
 move(interest_movies, s6ja2, question).
@@ -560,7 +561,7 @@ text(interest_games, s7wel_game1, "Tof!").
 next(interest_games, s7wel_game1, "true", s8likes).
 
 move(interest_games, s8likes, question).
-moveConfig(interest_games, s8likes, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=interest_animal_favorite_motivation]).
+moveConfig(interest_games, s8likes, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=interest_games_favorite_motivation]).
 text(interest_games, s8likes, "Wat vind je leuk aan %interest_games_favorite%?").
 next(interest_games, s8likes, "success", s9likes).
 next(interest_games, s8likes, "fail", s11).

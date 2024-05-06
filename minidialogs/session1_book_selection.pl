@@ -47,7 +47,7 @@ text(backstory_bookworm, s8f, "Oke. Cool.").
 next(backstory_bookworm, s8f, "true", s9).
 
 move(backstory_bookworm, s9, question).
-moveConfig(backstory_bookworm, s9, [type=openend, context='answer_open', inputModality=[speech=1]]).
+moveConfig(backstory_bookworm, s9, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=favorite_book_motivation]).
 text(backstory_bookworm, s9, "Wat vind je daar zo leuk aan?").
 next(backstory_bookworm, s9, "success", s10).
 next(backstory_bookworm, s9, "fail", s11).
@@ -80,29 +80,15 @@ move(backstory_bookworm, s16, say).
 text(backstory_bookworm, s16, "Het zijn iets van 160!").
 next(backstory_bookworm, s16, "true", s17).
 
-move(backstory_bookworm, s17, say).
-text(backstory_bookworm, s17, "Hoeveel boeken heb jij ongeveer in je kamer denk je? ").
-next(backstory_bookworm, s17, "true", s18).
+move(backstory_bookworm, s17, question).
+moveConfig(backstory_bookworm, s17, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=amount_books]).
+text(backstory_bookworm, s17, "Hoeveel leesboeken heb jij ongeveer in je kamer denk je? ").
+next(backstory_bookworm, s17, "success", s18).
+next(backstory_bookworm, s17, "fail", s20).
 
-move(backstory_bookworm, s18, question).
-moveConfig(backstory_bookworm, s18, [type=yesno, context="bookamount", options=['geen', 'minder', 'meer'], fast=yes, umVariable=amount_books]).
-text(backstory_bookworm, s18, "Geen, minder dan 5, of meer dan 5?").
-next(backstory_bookworm, s18, "geen", s19geen).
-next(backstory_bookworm, s18, "minder", s19minder).
-next(backstory_bookworm, s18, "meer", s19meer).
-next(backstory_bookworm, s18, "fail", s20).
-
-move(backstory_bookworm, s19geen, say).
-text(backstory_bookworm, s19geen, "Dan komt het goed uit dat ik volgende week een boek voor je te leen heb.").
-next(backstory_bookworm, s19geen, "true", s20).
-
-move(backstory_bookworm,s19minder, say).
-text(backstory_bookworm,s19minder, "Dat is al een goed begin van een verzameling dat alleen maar kan groeien.").
-next(backstory_bookworm,s19minder, "true", s20).
-
-move(backstory_bookworm,s19meer, say).
-text(backstory_bookworm,s19meer, "Dat is al een goeie verzameling zeg").
-next(backstory_bookworm,s19meer, "true", s20).
+move(backstory_bookworm, s18, say).
+text(backstory_bookworm, s18, "Cool! Ik vind het fijn om boeken in mijn kamer te hebben.").
+next(backstory_bookworm, s18, "true", s20).
 
 move(backstory_bookworm, s20, say).
 text(backstory_bookworm, s20, "Doordat ik nu zo veel boeken heb, leen ik ze uit aan nieuwe vrienden.").
@@ -342,31 +328,19 @@ next(book_preferences, s25, "true", s26).
 
 move(book_preferences, s26, question).
 moveConfig(book_preferences, s26, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=verhaal_1]).
-text(book_preferences, s26, "Vertel het begin van je verhaal maar.").
+text(book_preferences, s26, "Vertel het begin van je verhaal maar. Druk op mijn teen als je klaar bent.").
 leds(book_preferences, s26, reset).
 next(book_preferences, s26, "success", s27).
 next(book_preferences, s26, "fail", s27).
 
 move(book_preferences, s27, say).
-text(book_preferences, s27, "Bizar!").
-next(book_preferences, s27, "true", s28).
-
-move(book_preferences, s28, question).
-moveConfig(book_preferences, s28, [type=yesno, context='answer_yesno', umVariable=verhaal_meer]).
-text(book_preferences, s28, "Wil je er nog wat aan toevoegen?").
-next(book_preferences, s28, "answer_yes", s29y).
-next(book_preferences, s28, "answer_no", s30).
-next(book_preferences, s28, "answer_dontknow", s30).
-next(book_preferences, s28, "fail", s30).
-
-move(book_preferences, s29y, question).
-moveConfig(book_preferences, s29y, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=verhaal_2]).
-text(book_preferences, s29y, "Vertel.").
-next(book_preferences, s29y, "success", s30).
-next(book_preferences, s29y, "fail", s30).
+leds(book_preferences, s27, direct, ["RightFootLeds"], ["green"]).
+moveConfig(book_preferences, s27, [eventListener=['true'='RightBumperPressed']]).
+next(book_preferences, s27, "true", s30).
 
 move(book_preferences, s30, say).
 text(book_preferences, s30, "Wauw, dit is echt het begin van een goed verhaal.").
+leds(book_preferences, s30, reset).
 next(book_preferences, s30, "true", s31).
 
 move(book_preferences, s31, say).
@@ -388,7 +362,7 @@ next(book_preferences, s34, "success", s35).
 next(book_preferences, s34, "fail", s35f).
 
 move(book_preferences, s35, say).
-text(book_preferences, s35, "%book_length%, oke!").
+text(book_preferences, s35, "%preferred_book_length%, oke!").
 next(book_preferences, s35, "true", s36).
 
 move(book_preferences, s35f, say).
@@ -401,7 +375,7 @@ next(book_preferences, s36, "success", s37).
 next(book_preferences, s36, "fail", s38).
 
 move(book_preferences, s37, say).
-text(book_preferences, s37, "%book_difficulty%, prima!").
+text(book_preferences, s37, "%preferred_book_difficulty%, prima!").
 next(book_preferences, s37, "true", s38).
 
 move(book_preferences, s38, say).

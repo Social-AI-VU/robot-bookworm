@@ -7,7 +7,7 @@
 %%% 	          Reveal and motivation			   %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-minidialog(book_presentation, [type=placeholder, function=presentation]).
+minidialog(book_presentation, [type=placeholder]).
 move(book_presentation, s1, say).
 text(book_presentation,  s1, "Ik heb dus hard gezocht afgelopen week om speciaal voor jou een boek te kieze.").
 next(book_presentation,  s1, "true",  s2).
@@ -174,7 +174,7 @@ next(co_reading, s1, "true",  s2).
 
 move(co_reading, s2, say).
 text(co_reading, s2, "Ik heb het doorgebladerd, maar zelf nog niet helemaal gelezen.").
-next(co_reading, s2, "true",  s2).
+next(co_reading, s2, "true",  s3).
 
 move(co_reading, s3, say).
 text(co_reading, s3, "Ik ben zo benieuwd!").
