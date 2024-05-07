@@ -30,6 +30,7 @@ move(transition_books, s6, question).
 moveConfig(transition_books, s6, [type=openend, context='answer_open'], inputModality=[speech=1]).
 text(transition_books, s6, "Wist je boekenleggers heel slecht zijn in verstoppertje spelen?").
 next(transition_books, s6, "true", s7).
+next(transition_books, s6, "false", s7).
 
 move(transition_books, s7, say).
 text(transition_books, s7, "Dan komt omdat ze zitten altijd tussen de bladzijden verstopt, maar je kunt ze altijd aan het topje zien!").

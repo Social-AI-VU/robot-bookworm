@@ -276,7 +276,8 @@ next(first_connections, s6yes, "fail", s7yes).
 move(first_connections, s7yes, question).
 moveConfig(first_connections, s7yes, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=reading_first_connections]).
 text(first_connections, s7yes, "Wat uit het boek past goed bij je?").
-next(first_connections, s7yes, "true", s8yes).
+next(first_connections, s7yes, "success", s8yes).
+next(first_connections, s7yes, "fail", s8yes).
 
 move(first_connections, s8yes, say).
 text(first_connections, s8yes, "Dat is interessant! Fijn dat je dingen hebt ontdekt uit het boek die bij je passen.").

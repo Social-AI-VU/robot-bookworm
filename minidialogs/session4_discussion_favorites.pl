@@ -24,11 +24,13 @@ move(discussion_favorites, s2fiction, question).
 moveConfig(discussion_favorites, s2fiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s2fiction, "Wie was jouw favoriete personage in het boek?").
 next(discussion_favorites, s2fiction, "true", s3).
+next(discussion_favorites, s2fiction, "false", s3).
 
 move(discussion_favorites, s3fiction, question).
 moveConfig(discussion_favorites, s3fiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s3fiction, "Waarom was dit personage jouw favoriet, wat maakte het speciaal voor jou?").
 next(discussion_favorites, s3fiction, "true", s3fiction_response).
+next(discussion_favorites, s3fiction, "false", s3fiction_response).
 
 %%%%%%%%%%%%%%%%%%%       Favorite personage      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 move(discussion_favorites, s3fiction_followup, question).
@@ -57,6 +59,7 @@ move(discussion_favorites, s4fiction, question).
 moveConfig(discussion_favorites, s4fiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s4fiction, "Welk moment in het boek vond je bijzonder boeiend?").
 next(discussion_favorites, s4fiction, "true", s4fiction_1).
+next(discussion_favorites, s4fiction, "false", s4fiction_1).
 
 move(discussion_favorites, s4fiction_1, say).
 text(discussion_favorites, s4fiction_1, "Aha, dat klinkt als een moment dat echt indruk heeft gemaakt!").
@@ -65,6 +68,7 @@ next(discussion_favorites, s4fiction_1, "true", s4fiction_2).
 moveConfig(discussion_favorites, s4fiction_2, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s4fiction_2, "Kun je uitleggen wat er zo speciaal was aan die gebeurtenis?").
 next(discussion_favorites, s4fiction_2, "true", s4fiction_3).
+next(discussion_favorites, s4fiction_2, "false", s4fiction_3).
 
 move(discussion_favorites, s4fiction_3, say).
 text(discussion_favorites, s4fiction_3, "Inderdaad, dat is echt een bijzonder moment! Ik begrijp goed waarom het je zo heeft geraakt.").
@@ -86,6 +90,8 @@ move(discussion_favorites, s7fiction_yes, question).
 moveConfig(discussion_favorites, s7fiction_yes, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s7fiction_yes, "Dat is leuk! Vertel, welk moment was dat?").
 next(discussion_favorites, s7fiction_yes, "true", s8fiction_yes).
+next(discussion_favorites, s7fiction_yes, "false", s8fiction_yes).
+
 
 move(discussion_favorites, s8fiction_yes, say).
 text(discussion_favorites, s8fiction_yes, "Grappig hè? Het is geweldig dat je dat moment zo grappig vond. Humor maakt een verhaal zoveel leuker.").
@@ -108,6 +114,8 @@ move(discussion_favorites, s8fiction_joke_react, question).
 moveConfig(discussion_favorites, s8fiction_joke_react, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s8fiction_joke_react, "Grappig toch? Wat vond je ervan?").
 next(discussion_favorites, s8fiction_joke_react, "true", s8fiction_joke_end).
+next(discussion_favorites, s8fiction_joke_react, "false", s8fiction_joke_end).
+
 
 move(discussion_favorites, s8fiction_joke_end, say).
 text(discussion_favorites, s8fiction_joke_end, "Humor brengt zoveel vreugde, nietwaar? Het maakt verhalen levendiger en onvergetelijker.").
@@ -124,6 +132,8 @@ move(discussion_favorites, s2nonfiction, question).
 moveConfig(discussion_favorites, s2nonfiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s2nonfiction, "Wat is het meest fascinerende dat je hebt geleerd uit dit boek? Vertel eens!").
 next(discussion_favorites, s2nonfiction, "true", s3nonfiction_intro).
+next(discussion_favorites, s2nonfiction, "false", s3nonfiction_intro).
+
 
 move(discussion_favorites, s3nonfiction_intro, say).
 text(discussion_favorites, s3nonfiction_intro, "Dat klinkt echt leuk!").
@@ -134,6 +144,8 @@ move(discussion_favorites, s3nonfiction, question).
 moveConfig(discussion_favorites, s3nonfiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s3nonfiction, "Kun je uitleggen waarom je dat zo interessant vond?").
 next(discussion_favorites, s3nonfiction, "true", s4nonfiction_intro).
+next(discussion_favorites, s3nonfiction, "false", s4nonfiction_intro).
+
 
 move(discussion_favorites, s4nonfiction_intro, say).
 text(discussion_favorites, s4nonfiction_intro, "Fascinerend!").
@@ -144,6 +156,8 @@ move(discussion_favorites, s4nonfiction, question).
 moveConfig(discussion_favorites, s4nonfiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s4nonfiction, "Hoe denk je dat je deze kennis kunt gebruiken in je dagelijks leven, heb je al ideeën?").
 next(discussion_favorites, s4nonfiction, "true", s5nonfiction_intro).
+next(discussion_favorites, s4nonfiction, "false", s5nonfiction_intro).
+
 
 move(discussion_favorites, s5nonfiction_intro, say).
 text(discussion_favorites, s5nonfiction_intro, "Dat zijn echt nuttige toepassingen!").
@@ -176,6 +190,8 @@ move(discussion_favorites, s7nonfiction_discuss, question).
 moveConfig(discussion_favorites, s7nonfiction_discuss, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s7nonfiction_discuss, "Kun je delen wat dat precies was?").
 next(discussion_favorites, s7nonfiction_discuss, "true", s7nonfiction_discuss_conclude).
+next(discussion_favorites, s7nonfiction_discuss, "false", s7nonfiction_discuss_conclude).
+
 
 % Response to the child's sharing about a surprising element or question
 move(discussion_favorites, s7nonfiction_discuss_conclude, say).

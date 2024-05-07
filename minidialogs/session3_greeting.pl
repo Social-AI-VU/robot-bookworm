@@ -10,6 +10,7 @@ move(greeting_3, s2, question).
 moveConfig(greeting_3, s2, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(greeting_3, s2, "Hoe is je dag tot nu toe, kan je me iets leuks vertellen dat vandaag gebeurd is?").
 next(greeting_3, s2, "true", s3).
+next(greeting_3, s2, "false", s3).
 
 move(greeting_3, s3, say).
 text(greeting_3, s3, "Dat klinkt interessant! Bedankt dat je dat met me hebt gedeeld.").

@@ -27,6 +27,7 @@ moveConfig(book_connections, s2_no_1, [type=openend, context='answer_open', inpu
 text(book_connections, s2_no_1, "Denk eens na over je hobby's of activiteiten die je leuk vindt. Was er iets in het boek, zoals een personage of gebeurtenis, dat je deed denken aan deze dingen?").
 %Bijvoorbeeld, iets grappigs dat een personage deed of iets spannends dat gebeurde. Kan je zo iets bedenken?").
 next(book_connections, s2_no_1, "true", s3).
+next(book_connections, s2_no_1, "false", s3).
 
 move(book_connections, s3, say).
 text(book_connections, s3, "Bedankt voor het delen! Het is leuk als iets in het boek je aanspreekt. Wat betekende dat voor jou?").
