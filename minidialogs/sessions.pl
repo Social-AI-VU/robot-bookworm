@@ -29,10 +29,10 @@ multiSessionDesign(general_test, [testing_short]).
 sessionDesign(testing_short, [general_wakeup, test_color, general_rest]).
 
 multiSessionDesign(test_placeholder, [test_placeholder]).
-sessionDesign(test_placeholder, [general_wakeup, [placeholder='generated_book_motivation'], general_rest]).
+sessionDesign(test_placeholder, [general_wakeup,  [placeholder='generated_book_motivation'], [placeholder='generated_book_hook'], general_rest]).
 
 multiSessionDesign(test, [feature_test]).
-sessionDesign(feature_test, [general_wakeup, interest_movies, general_rest]).
+sessionDesign(feature_test, [general_wakeup, implementation_intention, general_rest]).
 
 
 

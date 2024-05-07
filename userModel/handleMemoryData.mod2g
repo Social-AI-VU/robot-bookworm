@@ -59,6 +59,7 @@ module handleMemoryData(Key, Value) {
 	
 	% Import entry data
 	if bel(Value \= 'None', Key = 'Entry', waitingForMemoryData('Entry'), userModel(UserModel)) then 
+	
 	{
 		if true then log(value(Value)).
 		if bel(updateUserModelList(Value, UserModel, NewUserModel)) then delete(userModel(UserModel)) + insert(userModel(NewUserModel)).

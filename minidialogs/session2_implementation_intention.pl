@@ -8,7 +8,7 @@ text(implementation_intention,  s1, "Ik zal je een geheimpje vertellen.").
 next(implementation_intention,  s1, "true",  s2).
 
 move(implementation_intention, s2, say).
-text(implementation_intention,  s2, "Ik heb een speciale truc waarmee jij makkelijker kan lezen!").
+text(implementation_intention,  s2, "Ik heb een speciale truuk waarmee jij makkelijker kan lezen!").
 next(implementation_intention,  s2, "true",  s3).
 
 move(implementation_intention, s3, question).
@@ -28,7 +28,7 @@ text(implementation_intention,  s5y, "Soms vergeet je het, kom je er niet aan to
 next(implementation_intention, s5y, 'true', s6y).
 
 move(implementation_intention, s6y, say).
-text(implementation_intention,  s6y, "Gelukkig helpt mijn speciale truc hier goed bij!").
+text(implementation_intention,  s6y, "Gelukkig helpt mijn speciale truuk hier goed bij!").
 next(implementation_intention, s6y, 'true', s8).
 
 move(implementation_intention, s4n, say).
@@ -36,7 +36,7 @@ text(implementation_intention,  s4n, "Wat fijn om te horen!").
 next(implementation_intention, s4n, 'true', s5n).
 
 move(implementation_intention, s5n, say).
-text(implementation_intention,  s5n, "Ook bij mensen die zich goed aan hun eigen plannen kunnen houden helpt mijn truc.").
+text(implementation_intention,  s5n, "Ook bij mensen die zich goed aan hun eigen plannen kunnen houden helpt mijn truuk.").
 next(implementation_intention, s5n, 'true', s6n).
 
 move(implementation_intention, s6n, say).
@@ -52,7 +52,7 @@ text(implementation_intention,  s4d, "Nee, snap ik!").
 next(implementation_intention, s4d, 'true', s5d).
 
 move(implementation_intention, s5df, say).
-text(implementation_intention,  s5df, "Mijn truc werkt bij mensen die hier moeite mee hebben.").
+text(implementation_intention,  s5df, "Mijn truuk werkt bij mensen die hier moeite mee hebben.").
 next(implementation_intention, s5df, 'true', s6d).
 
 move(implementation_intention, s6df, say).
@@ -72,7 +72,7 @@ next(implementation_intention, s8, 'answer_dontknow', s9d).
 next(implementation_intention, s8, 'fail', s9f).
 
 move(implementation_intention, s9y, say).
-text(implementation_intention,  s9y, "Leuk! Dan zal ik mijn geheime truc uitleggen.").
+text(implementation_intention,  s9y, "Leuk! Dan zal ik mijn geheime truuk uitleggen.").
 next(implementation_intention, s9y, 'true', s11).
 
 move(implementation_intention, s9n, say).
@@ -92,7 +92,7 @@ text(implementation_intention,  s9f, "Ik begreep dat niet helemaal, maar laten w
 next(implementation_intention, s9f, 'true', s11).
 
 move(implementation_intention, s11, say).
-text(implementation_intention,  s11, "De truc heet: Het Leeskompas.").
+text(implementation_intention,  s11, "De truuk heet: Het Leeskompas.").
 next(implementation_intention, s11, 'true', s12).
 
 move(implementation_intention, s12, say).
@@ -103,93 +103,85 @@ move(implementation_intention, s13, say).
 text(implementation_intention,  s13, "Wij gaan onze Leeskompas maken met een boekenlegger.").
 next(implementation_intention, s13, 'true', s14).
 
-move(implementation_intention, s14, question).
-moveConfig(implementation_intention, s14, [type=input, context="boekenlegger_keuze", options=['linker', 'middelste', 'rechter'], fast=yes, umVariable=boekenlegger]).
-text(implementation_intention, s14, "Welke vind je het mooist? De linker, middelste of de rechter?").
-next(implementation_intention, s14, "success", s15).
-next(implementation_intention, s14, "fail", s16).
+move(implementation_intention, s14, say).
+text(implementation_intention,  s14, "Voor je liggen 3 verschillende boekenleggers.").
+next(implementation_intention, s14, 'true', s15).
 
 move(implementation_intention, s15, say).
-text(implementation_intention,  s15, "Goede keuze!").
+text(implementation_intention,  s15, "Kijk maar even, kies diegene die je de mooiste vind, en druk op mijn teen als je gekozen hebt.").
+moveConfig(implementation_intention, s15, [eventListener=['true'='RightBumperPressed']]).
+leds(implementation_intention, s15, direct, ["RightFootLeds"], ["green"]).
 next(implementation_intention, s15, 'true', s16).
 
 move(implementation_intention, s16, say).
-text(implementation_intention,  s16, "Pak de boekenlegger die je gekozen hebt en de pen.").
+text(implementation_intention,  s16, "Goede keuze!").
+leds(implementation_intention, s16, reset).
 next(implementation_intention, s16, 'true', s17).
 
 move(implementation_intention, s17, say).
-text(implementation_intention,  s17, "Om het Leeskompas compleet te maken moeten we twee dingen invullen.").
+text(implementation_intention,  s17, "Pak ook een pen.").
 next(implementation_intention, s17, 'true', s18).
 
 move(implementation_intention, s18, say).
-text(implementation_intention,  s18, "Het Leeskompas begint met een als-gedeelte.").
+text(implementation_intention,  s18, "Om het Leeskompas compleet te maken gaan we 3 regels invullen.").
 next(implementation_intention, s18, 'true', s19).
 
 move(implementation_intention, s19, say).
-text(implementation_intention,  s19, "Dit geeft antwoord op de vraag: Wanneer wil ik mijn boek lezen?").
+text(implementation_intention,  s19, "Ik heb de mijne ook meegenomen als voorbeeld.").
 next(implementation_intention, s19, 'true', s20).
 
 move(implementation_intention, s20, say).
-text(implementation_intention,  s20, "De truc werkt het beste als de situatie die je kiest vaak voorkomt en bij jou past.").
+text(implementation_intention,  s20, "Kun je even spieken, wanneer je de jouwe gaat invullen.").
 next(implementation_intention, s20, 'true', s21).
 
 move(implementation_intention, s21, say).
-text(implementation_intention,  s21, "Ook is het beter als het van buitenaf komt.").
+text(implementation_intention,  s21, "Het Leeskompas begint met wanneer je gaat lezen.").
 next(implementation_intention, s21, 'true', s22).
 
 move(implementation_intention, s22, say).
-text(implementation_intention,  s22, "Stel bijvoorbeeld dat ik een Leeskompas wil maken voor mezelf.").
+text(implementation_intention,  s22, "Ik heb het volgende ingevuld.").
 next(implementation_intention, s22, 'true', s23).
 
 move(implementation_intention, s23, say).
-text(implementation_intention,  s23, "Dan zou ik beter niet als ik me verveel kunnen kiezen, omdat dat een gevoel is van binnenuit.").
+text(implementation_intention,  s23, "Wanneer ik ga lezen ga lezen").
 next(implementation_intention, s23, 'true', s24).
 
 move(implementation_intention, s24, say).
-text(implementation_intention,  s24, "Maar bijvoorbeeld als ik aan mijn oplader lig, want dat is wat concreter.").
+text(implementation_intention,  s24, "lees ik elke dag om 5 uur voor het avondeten.").
 next(implementation_intention, s24, 'true', s25).
 
-move(implementation_intention, s25, question).
-moveConfig(implementation_intention, s25, [type=yesno, context='answer_yesno']).
-text(implementation_intention,  s25, "Heb je al een idee welk als-gedeelte bij jou zou passen?").
-next(implementation_intention, s25, 'answer_yes', s26y).
-next(implementation_intention, s25, 'answer_no', s26n).
-next(implementation_intention, s25, 'answer_dontknow', s26n).
-next(implementation_intention, s25, 'fail', s26n).
+move(implementation_intention, s25, say).
+text(implementation_intention,  s25, "op mijn speciale leesplekje: mijn lekkere oplaadstoel.").
+next(implementation_intention, s25, 'true', s26).
 
-move(implementation_intention, s26y, say).
-text(implementation_intention,  s26y, "Super!").
-next(implementation_intention, s26y, 'true', s27).
-
-move(implementation_intention, s26n, say).
-text(implementation_intention,  s26n, "Je zou bijvoorbeeld kunnen kiezen om te lezen na het avondeten of na het tandenpoetsen. Wat goed voor jou kan werken.").
-next(implementation_intention, s26n, 'true', s27).
+move(implementation_intention, s26, say).
+text(implementation_intention,  s26, "als ik zin heb om te lezen dan lees ik 7 bladzijden.").
+next(implementation_intention, s26, 'true', s27).
 
 move(implementation_intention, s27, say).
-text(implementation_intention,  s27, "Schrijf dat nu op de boekenlegger. En als je klaar bent kun je op mijn teen drukken onder het groene lampje.").
-moveConfig(implementation_intention, s27, [eventListener=['true'='RightBumperPressed']]).
-leds(implementation_intention, s27, direct, ["RightFootLeds"], ["green"]).
+text(implementation_intention,  s27, "als ik niet zo zin heb om te lezen dan lees ik 2 bladzijden.").
 next(implementation_intention, s27, 'true', s28).
 
 move(implementation_intention, s28, say).
-text(implementation_intention,  s28, "Het tweede gedeelte van het Leeskompas is het dan-gedeelte.").
-leds(implementation_intention, s28, reset).
+text(implementation_intention,  s28, "Maak nu jouw leescompas compleet. Als je klaar bent kun je weer op mijn teen onder het groene lampje drukken.").
+moveConfig(implementation_intention, s28, [eventListener=['true'='RightBumperPressed']]).
+leds(implementation_intention, s28, direct, ["RightFootLeds"], ["green"]).
 next(implementation_intention, s28, 'true', s29).
 
-move(implementation_intention, s29, say).
-text(implementation_intention,  s29, "Hierin beschrijf je precies hoe je je boek gaat lezen op het dan-moment.").
-next(implementation_intention, s29, 'true', s30).
+move(implementation_intention, s29, question).
+moveConfig(implementation_intention, s29, [type=yesno, context='answer_yesno']).
+text(implementation_intention,  s29, "Is het gelukt?").
+leds(implementation_intention, s29, reset).
+next(implementation_intention, s29, 'answer_yes', s30y).
+next(implementation_intention, s29, 'answer_no', s30n).
+next(implementation_intention, s29, 'answer_dontknow', s30n).
+next(implementation_intention, s29, 'fail', s30n).
 
-move(implementation_intention, s30, say).
-text(implementation_intention,  s30, "Je zou bijvoorbeeld een hoofdstuk of een paar pagina's uit je boek kunnen lezen.").
-next(implementation_intention, s30, 'true', s31).
+move(implementation_intention, s30y, say).
+text(implementation_intention,  s30y, "Fantastisch, goed gedaan %first_name%.").
 
-move(implementation_intention, s31, say).
-text(implementation_intention,  s31, "Schrijf nu het dan-gedeelte op de boekenlegger. Als je klaar bent, weet je waar je kunt drukken.").
-moveConfig(implementation_intention, s31, [eventListener=['true'='RightBumperPressed']]).
-leds(implementation_intention, s31, direct, ["RightFootLeds"], ["green"]).
-next(implementation_intention,  s31, "true",  s32).
+move(implementation_intention, s30n, say).
+text(implementation_intention,  s30n, "Geen probleem. Het hoeft niet perfect te zijn. Je kunt het thuis nog verder invullen.").
 
-move(implementation_intention, s32, say).
-text(implementation_intention,  s32, "Bizar mooi!").
-leds(implementation_intention, s32, reset).
+
+

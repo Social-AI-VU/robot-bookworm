@@ -10,7 +10,7 @@
 minidialog(book_presentation, [type=placeholder]).
 move(book_presentation, s1, say).
 text(book_presentation,  s1, "Ik heb dus hard gezocht afgelopen week om speciaal voor jou een boek te kieze.").
-next(book_presentation,  s1, "true",  s2).
+%next(book_presentation,  s1, "true",  s2).
 
 move(book_presentation, s2, say).
 text(book_presentation,  s2, "Ik heb mijn boekenkast flink doorgespit, en gekeken wat er allemaal stond, en welk boek daarvan goed bij jou zou kunnen passen.").
@@ -317,7 +317,7 @@ next(book_hook,  s2, "true",  s3).
 
 move(book_hook, s3, say).
 placeholder_text(book_hook, s3, book_hook).
-next(placeholder_1, s3, "true", s4).
+next(book_hook, s3, "true", s4).
 
 move(book_hook, s4, say).
 text(book_hook,  s4, "bizar!").

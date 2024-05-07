@@ -196,6 +196,11 @@ getUserModelWithoutLocal(UserModel) :- userModel(UserModel), not(member((first_n
 listMatchInUserModel(Key, green, RValues) :- valueListFromKeyList(RValues, Values), getUserModelValue(Key, Value), (member(Value, Values) ; atom_string(Value, ValueS), member(ValueS, Values)), !.
 listMatchInUserModel(Key, red, RValues) :- valueListFromKeyList(RValues, Values), getUserModelValue(Key, Value), not(member(Value, Values)), atom_string(Value, ValueS), not(member(ValueS, Values)), !.
 
+deleteFromUserModel(Key, OldUserModel, NewUserModel) :- member((Key=Value), OldUserModel), delete(OldUserModel, (Key=Value), NewUserModel).
+deleteFromUserModel(Key, OldUserModel, OldUserModel) :- not(member((Key=_), OldUserModel)).
+
+deleteMultipleKeys([Key | Keys], OldUserModel, NewUserModel) :- deleteFromUserModel(Key, OldUserModel, TransUserModel), deleteMultipleKeys(Keys, TransUserModel, NewUserModel), !.
+deleteMultipleKeys([], UserModel, UserModel).
 
 % Text string processing (replacing all mentioned keys with their (presumably) stored values.
 % If you're using variables in text strings, make sure there always is a value for these variables in answers!
