@@ -64,13 +64,20 @@ move(book_discussion_interest, s5, question).
 moveConfig(book_discussion_interest, s5, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_discussion_content_1]).
 placeholder_text(book_discussion_interest, s5, llm_content_question_1).
 next(book_discussion_interest, s5, "success", s6).
-next(book_discussion_interest, s5, "fail", s6f).
+next(book_discussion_interest, s5, "fail", s6).
 
 move(book_discussion_interest, s6, say).
-placeholder_text(book_discussion_interest, s6, llm_content_question_1_follow_up).
+text(book_discussion_interest, s6, "Bizar!").
+next(book_discussion_interest, s6, "true", s7).
 
-move(book_discussion_interest, s6f, say).
-text(book_discussion_interest, s6f, "Bizar!").
+move(book_discussion_interest, s7, question).
+moveConfig(book_discussion_interest, s7, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_discussion_content_1]).
+placeholder_text(book_discussion_interest, s7, llm_content_question_1_follow_up).
+next(book_discussion_interest, s7, "success", s8).
+next(book_discussion_interest, s7, "fail", s8).
+
+move(book_discussion_interest, s8, say).
+text(book_discussion_interest, s8, "Bizar!").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          Interest Humor		   	   %%%
@@ -87,7 +94,7 @@ placeholder_text(book_discussion_humor, s2, llm_humor_observation).
 next(book_discussion_humor, s2, "true", s3).
 
 move(book_discussion_humor, s3, say).
-text(book_discussion_humor, s3, "Dat doet me denken aan een slechte grap die ik vorige week hoorde.").
+text(book_discussion_humor, s3, "Dat doet me denken aan een flauwe grap die ik vorige week hoorde.").
 next(book_discussion_humor, s3, "true", s4).
 
 move(book_discussion_humor, s4, say).
@@ -106,11 +113,18 @@ move(book_discussion_humor, s7, question).
 moveConfig(book_discussion_humor, s7, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_discussion_content_2]).
 placeholder_text(book_discussion_humor, s7, llm_content_question_2).
 next(book_discussion_humor, s7, "success", s8).
-next(book_discussion_humor, s7, "fail", s8f).
+next(book_discussion_humor, s7, "fail", s8).
 
 move(book_discussion_humor, s8, say).
-placeholder_text(book_discussion_humor, s8, llm_content_question_2_follow_up).
+text(book_discussion_humor, s8, "Facinerend").
+next(book_discussion_humor, s8, "true", s9).
 
-move(book_discussion_humor, s8f, say).
-text(book_discussion_humor, s8f, "Bizar!").
+move(book_discussion_humor, s9, question).
+moveConfig(book_discussion_humor, s9, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_discussion_content_2]).
+placeholder_text(book_discussion_humor, s9, llm_content_question_2_follow_up).
+next(book_discussion_humor, s9, "success", s10).
+next(book_discussion_humor, s9, "fail", s10).
+
+move(book_discussion_humor, s10, say).
+text(book_discussion_humor, s10, "Bizar!").
 
