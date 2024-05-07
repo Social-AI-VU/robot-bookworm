@@ -15,6 +15,8 @@ move(greeting_4, s3, question).
 moveConfig(greeting_4, s3, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(greeting_4, s3, "Hoe gaat het, heb je iets speciaals beleefd sinds onze laatste ontmoeting?").
 next(greeting_4, s3, "true", s4).
+next(greeting_4, s3, "false", s4).
+
 
 move(greeting_4, s4, say).
 text(greeting_4, s4, "Dat klinkt interessant! Dank je wel voor het delen.").
@@ -33,6 +35,8 @@ moveConfig(greeting_4, s6inprogress, [type=openend, context='answer_open', input
 text(greeting_4, s6inprogress, "En hoe ging het eigenlijk met het lezen van het boek?").
 % Or text(transition_books, s2, "Kun je me vertellen hoe het lezen van dit boek voor jou is geweest?").
 next(greeting_4, s6inprogress, "true", s6inprogress_1).
+next(greeting_4, s6inprogress, "false", s6inprogress_1).
+
 
 move(greeting_4, s6inprogress_1, say).
 text(greeting_4, s6inprogress_1, "Bedankt voor het delen!").
@@ -56,6 +60,8 @@ move(greeting_4, s6finished_no_2, question).
 moveConfig(greeting_4, s6finished_no_2, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=reading_progress_text]).
 text(greeting_4, s6finished_no_2, "Hoe ging het met het lezen sinds onze laatste gesprekje?").
 next(greeting_4, s6finished_no_2, "true", s6finished_no_3).
+next(greeting_4, s6finished_no_2, "false", s6finished_no_3).
+
 
 move(greeting_4, s6finished_no_3, say).
 text(greeting_4, s6finished_no_3, "Bedankt voor het delen! .").
@@ -65,6 +71,8 @@ move(greeting_4, s7, question).
 moveConfig(greeting_4, s7, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(greeting_4, s7, "Heb je het boek nog vers in je geheugen?").
 next(greeting_4, s7, "true", s8).
+next(greeting_4, s7, "false", s8).
+
 
 move(greeting_4, s8, say).
 text(greeting_4, s8, "Prima.").
