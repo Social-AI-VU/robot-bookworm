@@ -37,10 +37,12 @@ sessionDesign(feature_test, [general_wakeup, implementation_intention, general_r
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Pilot			                           %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-multiSessionDesign(bookworm_pilot, [bookworm_pilot_1, bookworm_pilot_2, bookworm_pilot_3]).
-sessionDesign(bookworm_pilot_1, [general_wakeup, greeting_1, tutorial, interest_hobbies, backstory_bookworm, book_preferences, secret_handshake_maken, goodbye_1_intervention, general_rest]).
-sessionDesign(bookworm_pilot_2, [general_wakeup, greeting_2, [placeholder='generated_book_motivation'], first_connections, implementation_intention, [placeholder='generated_book_hook'], goodbye_2, general_rest]).
-sessionDesign(bookworm_pilot_3, [general_wakeup, [placeholder='generated_book_opinion'], [placeholder='generated_book_interest'], [placeholder='generated_book_humor'], general_rest]).
+multiSessionDesign(bookworm_pilot, [bookworm_pilot_1, bookworm_pilot_2, bookworm_pilot_3, bookworm_pilot_4, bookworm_pilot_5]).
+sessionDesign(bookworm_pilot_1, [general_wakeup, greeting_1, tutorial, interest_hobbies, secret_handshake_maken, general_rest]).
+sessionDesign(bookworm_pilot_2, [general_wakeup, backstory_bookworm, book_preferences, goodbye_1_intervention, general_rest]).
+sessionDesign(bookworm_pilot_3, [general_wakeup, [placeholder='generated_book_motivation'], first_connections, [placeholder='generated_book_hook'], general_rest]).
+sessionDesign(bookworm_pilot_4, [general_wakeup, implementation_intention, general_rest]).
+sessionDesign(bookworm_pilot_5, [general_wakeup, [placeholder='generated_book_opinion'], [placeholder='generated_book_interest'], [placeholder='generated_book_humor'], general_rest]).
 
 
 
