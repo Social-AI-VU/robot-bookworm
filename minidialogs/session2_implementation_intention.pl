@@ -143,7 +143,7 @@ text(implementation_intention,  s22, "Ik heb het volgende ingevuld.").
 next(implementation_intention, s22, 'true', s23).
 
 move(implementation_intention, s23, say).
-text(implementation_intention,  s23, "Wanneer ik ga lezen ga lezen").
+text(implementation_intention,  s23, "Wanneer ik ga lezen").
 next(implementation_intention, s23, 'true', s24).
 
 move(implementation_intention, s24, say).
