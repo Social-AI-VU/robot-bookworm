@@ -7,14 +7,14 @@
 %%% SESSION SETTINGS		    %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% User settings 		    %%%
-userId('999').
+userId('1234').
 localVariable(first_name, "Adriana").
 localVariable(robot_name, "Leo").
-localVariable(operator_name, "Lena").
+localVariable(operator_name, "Mike").
 localVariable(book_finished, "No"). % "book_finished = Yes, book_finished = No
 
 %%% Session settings		    %%%
-multiSessionDesignId(bookworm_intervention). 
+multiSessionDesignId(bookworm_pilot). 
 sessionId(1).
 
 %%% Memory settings		    %%%
