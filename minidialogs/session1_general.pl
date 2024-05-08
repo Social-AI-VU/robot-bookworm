@@ -101,24 +101,32 @@ text(tutorial,  s11, "Goed gedaan.").
 next(tutorial,  s11, "true",  s12).
 
 move(tutorial, s12, say).
-text(tutorial,  s12, "Ik denk dat we alles onder de knie hebben.").
+text(tutorial,  s12, "Ook al praat je duidelijk, soms heb ik moeite om mensen te verstaan. Ik ben dat nog aan het leren.").
 next(tutorial,  s12, "true",  s13).
 
-move(tutorial, s13, question).
-moveConfig(tutorial, s13, [type=yesno, context='answer_yesno']).
-text(tutorial, s13, "Heb je nog vragen?").
-next(tutorial, s13, 'answer_yes', s14y).
-next(tutorial, s13, 'answer_no', s15).
-next(tutorial, s13, 'answer_dontknow', s14y).
-next(tutorial, s13, 'fail', s14y).
+move(tutorial, s13, say).
+text(tutorial,  s13, "Als dat gebeurt, kun je via de knopjes antwoord geven.").
+next(tutorial,  s13, "true",  s14).
 
-move(tutorial, s14y, say).
-moveConfig(tutorial, s14y, [eventListener=['true'='FrontTactilTouched']]).
-text(tutorial,  s14y, "%operator_name%, kun je even helpen?").
-next(tutorial,  s14y, "true",  s15).
+move(tutorial, s14, say).
+text(tutorial,  s14, "Ik denk dat we alles onder de knie hebben.").
+next(tutorial,  s14, "true",  s15).
 
-move(tutorial, s15, say).
-text(tutorial,  s15, "Top, laten we verder gaan").
+move(tutorial, s15, question).
+moveConfig(tutorial, s15, [type=yesno, context='answer_yesno']).
+text(tutorial, s15, "Heb je nog vragen?").
+next(tutorial, s15, 'answer_yes', s16y).
+next(tutorial, s15, 'answer_no', s17).
+next(tutorial, s15, 'answer_dontknow', s16y).
+next(tutorial, s15, 'fail', s16y).
+
+move(tutorial, s16y, say).
+moveConfig(tutorial, s16y, [eventListener=['true'='FrontTactilTouched']]).
+text(tutorial,  s16y, "%operator_name%, kun je even helpen?").
+next(tutorial,  s16y, "true",  s17).
+
+move(tutorial, s17, say).
+text(tutorial,  s17, "Top, laten we verder gaan").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	         Interest: Hobbies general   		   %%%
