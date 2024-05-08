@@ -139,27 +139,31 @@ text(implementation_intention,  s21, "Het Leeskompas begint met wanneer je gaat 
 next(implementation_intention, s21, 'true', s22).
 
 move(implementation_intention, s22, say).
-text(implementation_intention, s22, "Kijk, dit heb ik ingevuld voor mezelf:").
+text(implementation_intention, s22, "Kijk, dit is het plan dat ik voor mezelf heb gemaakt:").
 next(implementation_intention, s22, 'true', s23).
 
 move(implementation_intention, s23, say).
 text(implementation_intention, s23, "Ik lees elke dag om vijf uur, na mijn middagsnack!").
 next(implementation_intention, s23, 'true', s24).
 
+move(implementation_intention, s24, say).
+text(implementation_intention, s24, "En dat doe ik in mijn oplaadstoel, in mijn eigen comfortabele leeshoekje, waar ik heerlijk kan ontspannen!").
+next(implementation_intention, s24, 'true', s25).
+
 move(implementation_intention, s25, say).
-text(implementation_intention, s25, "En dat doe ik in mijn oplaadstoel, in mijn eigen comfortabele leeshoekje, waar ik heerlijk kan ontspannen!").
+text(implementation_intention, s25, "En dan lees ik 7 bladzijden.").
 next(implementation_intention, s25, 'true', s26).
 
 move(implementation_intention, s26, say).
-text(implementation_intention,  s26, "Als ik veel zin heb, lees ik wel 7 bladzijden.").
+text(implementation_intention, s26, "Maar weet je, zelfs de beste ontdekkingsreizigers moeten soms hun plannen aanpassen.").
 next(implementation_intention, s26, 'true', s27).
 
 move(implementation_intention, s27, say).
-text(implementation_intention, s27, "Maar weet je, zelfs de beste ontdekkingsreizigers moeten soms hun plannen aanpassen.").
+text(implementation_intention, s27, "Daarom heb ik een andere plan voor die dagen dat ik eigenlijk echt geen zin heb:").
 next(implementation_intention, s27, 'true', s27a).
 
 move(implementation_intention, s27a, say).
-text(implementation_intention, s27a, "Daarom heb ik een klein plan voor die dagen dat ik eigenlijk niet zoveel zin heb: dan probeer ik tenminste 2 bladzijden te lezen.").
+text(implementation_intention, s27a, "Dan ga ik toch lezen, al is het maar één bladzijde.").
 next(implementation_intention, s27a, 'true', s28).
 
 move(implementation_intention, s28, say).
