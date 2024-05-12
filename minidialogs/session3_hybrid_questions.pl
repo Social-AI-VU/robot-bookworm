@@ -6,32 +6,62 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          	Opinion			   	   %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 minidialog(book_discussion_opinion, [type=placeholder]).
-
 move(book_discussion_opinion, s1, say).
-text(book_discussion_opinion, s1, "Ik heb het boek ook gelezen. Fantastisch.").
+text(book_discussion_opinion, s1, "Laten we nu verder gaan en praten over het boek! Ik heb het boek ook gelezen. Fantastisch.").
 next(book_discussion_opinion, s1, "true", s2).
 
-move(book_discussion_opinion, s2, say).
-text(book_discussion_opinion, s2, "Laat ik even vertellen wat ik er van vond.").
-next(book_discussion_opinion, s2, "true", s3).
+move(book_discussion_opinion, s2, question).
+moveConfig(book_discussion_opinion, s2, [type=yesno, context='answer_yesno']).
+text(book_discussion_opinion, s2, "Mag ik beginnen door te vertellen wat ik van jou boek vond?").
+next(book_discussion_opinion, s2, 'answer_yes', s3).
+next(book_discussion_opinion, s2, 'answer_no', s2_no).
+next(book_discussion_opinion, s2, 'answer_dontknow', s2_no).
+next(book_discussion_opinion, s2, 'fail', s2_no).
 
 move(book_discussion_opinion, s3, say).
-placeholder_text(book_discussion_opinion, s3, llm_book_opinion).
+text(book_discussion_opinion, s3, "Laat ik even vertellen wat ik er van vond.").
 next(book_discussion_opinion, s3, "true", s4).
 
-move(book_discussion_opinion, s4, question).
-moveConfig(book_discussion_opinion, s4, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_opinion]).
-text(book_discussion_opinion, s4, "Wat vind jij eigenlijk van het boek %first_name%?").
-next(book_discussion_opinion, s4, "success", s5).
-next(book_discussion_opinion, s4, "fail", s5f).
+move(book_discussion_opinion, s4, say).
+placeholder_text(book_discussion_opinion, s4, llm_book_opinion).
+next(book_discussion_opinion, s4, "true", s5).
 
-move(book_discussion_opinion, s5, say).
-text(book_discussion_opinion, s5, "Bizar! Ik snap helemaal wat je bedoeld.").
+move(book_discussion_opinion, s2_no, say).
+text(book_discussion_opinion, s2_no, "Geen probleem, ik hoor graag eerst jouw gedachten!").
+next(book_discussion_opinion, s2_no, "true", s2_no_1).
 
-move(book_discussion_opinion, s5f, say).
-text(book_discussion_opinion, s5f, "Bizar!").
+moveConfig(book_discussion_opinion, s2_no_1, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_opinion]).
+text(book_discussion_opinion, s2_no_1, "Wat vind jij eigenlijk van het boek %first_name%?").
+next(book_discussion_opinion, s2_no_1, "success", s6).
+next(book_discussion_opinion, s2_no_1, "fail", s2_no_1_f).
+
+move(book_discussion_opinion, s5, question).
+moveConfig(book_discussion_opinion, s5, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(book_discussion_opinion, s5, "En jij %first_name%, wat vond jij ervan? Was er een deel dat je bijzonder interessant vond?").
+next(book_discussion_opinion, s5, "success", s6).
+next(book_discussion_opinion, s5, "fail", s2_no_1_f).
+
+move(book_discussion_opinion, s6, say).
+text(book_discussion_opinion, s6, "Bizar Interessant!").
+next(book_discussion_opinion, s6, "true", s8).
+
+move(book_discussion_opinion, s2_no_1_f, say).
+text(book_discussion_opinion, s2_no_1_f, "Bizar!").
+next(book_discussion_opinion, s2_no_1_f, "true", s8).
+
+moveConfig(book_discussion_opinion, s8, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_opinion]).
+text(book_discussion_opinion, s8, "Waarom vond je dat deel van het boek aansprekend?").
+next(book_discussion_opinion, s8, "success", s9).
+next(book_discussion_opinion, s8, "fail", s9).
+
+move(book_discussion_opinion, s9, say).
+text(book_discussion_opinion, s9, "Ik snap wat je bedoelt.").
+next(book_discussion_opinion, s9, "true", s10).
+
+move(book_discussion_opinion, s10, say).
+text(book_discussion_opinion, s10, "Dank je wel voor het delen! Ik vind het echt leuk om te horen wat jou aantrekt in dit boek.").
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          Interest Discussion		   	   %%%
