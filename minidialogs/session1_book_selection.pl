@@ -252,7 +252,7 @@ text(book_preferences, s20, "Wederom Bizar!").
 next(book_preferences, s20, "true", s21).
 
 move(book_preferences, s21, say).
-text(book_preferences, s21, "Je mag nu zelf het begin van een verhaal bedenken.").
+text(book_preferences, s21, "Laten we eens bedenken hoe het verhaal zou kunnen beginnen. Een goed verhaal begint met een leuke eerste zin.").
 next(book_preferences, s21, "true", s22).
 
 move(book_preferences, s22, continuator).
@@ -317,18 +317,18 @@ text(book_preferences, s23ruimteschip_onbekend, "en het speelt zich af op een ru
 next(book_preferences, s23ruimteschip_onbekend, "true", s24).
 
 move(book_preferences, s24, say).
-text(book_preferences, s24, "Alles mag in jouw verhaal.").
+text(book_preferences, s24, "Alles mag in de eerste zin van jouw verhaal. Ik zal het eerste stukje van de zin bedenken. Dat gaat zo: Er was eens").
 next(book_preferences, s24, "true", s25).
 
 move(book_preferences, s25, say).
-text(book_preferences, s25, "Denk er maar even kort over na. Druk om mijn teen onder het groene lampje als je klaar bent om het te vertellen.").
+text(book_preferences, s25, "Denk maar even kort na over de eerste zin. Druk om mijn teen onder het groene lampje als je klaar bent om het te vertellen.").
 leds(book_preferences, s25, direct, ["RightFootLeds"], ["green"]).
 moveConfig(book_preferences, s25, [eventListener=['true'='RightBumperPressed']]).
 next(book_preferences, s25, "true", s26).
 
 move(book_preferences, s26, question).
 moveConfig(book_preferences, s26, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=verhaal_1]).
-text(book_preferences, s26, "Vertel het begin van je verhaal maar. Druk op mijn teen als je klaar bent.").
+text(book_preferences, s26, "Vertel het begin van je verhaal maar. Druk op mijn teen als je klaar bent. Er was eens:").
 leds(book_preferences, s26, reset).
 next(book_preferences, s26, "success", s27). 
 next(book_preferences, s26, "fail", s27).
@@ -339,20 +339,36 @@ moveConfig(book_preferences, s27, [eventListener=['true'='RightBumperPressed']])
 next(book_preferences, s27, "true", s30).
 
 move(book_preferences, s30, say).
-text(book_preferences, s30, "Wauw, dit is echt het begin van een goed verhaal.").
+text(book_preferences, s30, "Wauw, dit is echt een goed begin van een verhaal.").
 leds(book_preferences, s30, reset).
 next(book_preferences, s30, "true", s31).
 
 move(book_preferences, s31, say).
-text(book_preferences, s31, "Ik vind echt dat jij goed verhalen kan bedenken.").
-next(book_preferences, s31, "true", s32).
+text(book_preferences, s31, "Weet je, Verhalen hebben soms ook bijpassende tekeningen. Ik hou daar altijd zo van, alleen door mijn vingers kan ik zelf niet goed tekenen.").
+leds(book_preferences, s31, reset).
+next(book_preferences, s31, "true", s31a).
+
+move(book_preferences, s31, say).
+text(book_preferences, s31, "kinderen kunnen altijd erg goed tekenen. Ookal denken ze soms zelf van niet.").
+leds(book_preferences, s31, reset).
+next(book_preferences, s31, "true", s31a).
+
+move(book_preferences, s31a, say).
+text(book_preferences, s31a, "Ik zou het leuk vinden als jij voor mij een tekening over %preferred_book_subject% zou kunnen maken. Dan kan jij die volgende week voor mij meenemen.").
+leds(book_preferences, s31a, reset).
+next(book_preferences, s31a, "true", s31b).
+
+move(book_preferences, s31b, say).
+text(book_preferences, s31b, "Ik ben erg benieuwd wat je voor een tekening zal maken. Ik neem volgende week ook iets voor jou mee.").
+leds(book_preferences, s31b, reset).
+next(book_preferences, s31b, "true", s32).
 
 move(book_preferences, s32, say).
-text(book_preferences, s32, "Ik zou willen dat ik het als boek in mijn verzameling had.").
+text(book_preferences, s32, "Ik zou trouwens willen dat ik je bedachte verhaal als boek in mijn verzameling had.").
 next(book_preferences, s32, "true", s33).
 
 move(book_preferences, s33, say).
-text(book_preferences, s33, "Stel dat het echt een boek is, dat je zou lezen.").
+text(book_preferences, s33, "Stel dat je eerste zin het begin is van een echt boek, dat je zou lezen.").
 next(book_preferences, s33, "true", s34).
 
 move(book_preferences, s34, question).
@@ -456,11 +472,15 @@ text(goodbye_1_intervention, s7, "Ik ben benieuwd wat je er van gaat vinden!").
 next(goodbye_1_intervention, s7, "true", s8).
 
 move(goodbye_1_intervention, s8, say).
-text(goodbye_1_intervention, s8, "Doei %first_name%").
+text(goodbye_1_intervention, s8, "Ik hoop ook dat jij je tekening over %preferred_book_subject% voor mij mee kan nemen. Ik ben heel benieuwd wat je gaat maken. Er ligt speciaal een tekenblad voor jou. Die mag je meenemen naar huis.").
 next(goodbye_1_intervention, s8, "true", s9).
 
 move(goodbye_1_intervention, s9, say).
-audio(goodbye_1_intervention, s9, id, handshake_sound).
-anim(goodbye_1_intervention, s9, id, handshake_motion).
+text(goodbye_1_intervention, s9, "Doei %first_name%").
+next(goodbye_1_intervention, s9, "true", s10).
+
+move(goodbye_1_intervention, s10, say).
+audio(goodbye_1_intervention, s10, id, handshake_sound).
+anim(goodbye_1_intervention, s10, id, handshake_motion).
 
 

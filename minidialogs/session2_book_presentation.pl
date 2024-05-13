@@ -8,9 +8,31 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 minidialog(book_presentation, [type=placeholder]).
-move(book_presentation, s1, say).
-text(book_presentation,  s1, "Ik heb dus hard gezocht afgelopen week om speciaal voor jou een boek te kieze.").
-next(book_presentation,  s1, "true",  s2).
+move(book_presentation, s1, question).
+moveConfig(book_presentation, s1, [type=yesno, context='answer_yesno', inputModality=[speech=1]]).
+text(book_presentation, s1, "Heb jij toevallig een tekening van je verhaal over %preferred_book_subject% gemaakt deze week?").
+next(book_presentation, s1, 'answer_yes', s0yes).
+next(book_presentation, s1, 'answer_no', s0no).
+next(book_presentation, s1, 'answer_dontknow', s0no).
+next(book_presentation, s1, 'fail', s0no).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+move(book_presentation, s0yes, question).
+moveConfig(book_presentation, s0yes, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(book_presentation, s0yes, "Ohh ik ben erg benieuwd zeg. Vertel, waar gaat de tekening over?").
+next(book_presentation, s0yes, "success", s0a).
+next(book_presentation, s0yes, "fail", s0a).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+move(book_presentation, s0no, say).
+text(book_presentation,  s0no, "Ohh dat geeft niks. Soms heb je gewoon even geen inspiratie.").
+next(book_presentation,  s0no, "true",  s0notekening).
+
+move(book_presentation, s0a, say).
+text(book_presentation,  s0a, "Fascinerend zeg!!").
+next(book_presentation,  s0a, "true",  s1final).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+move(book_presentation, s1final, say).
+text(book_presentation,  s1final, "Ik heb dus hard gezocht afgelopen week om speciaal voor jou een boek te kieze.").
+next(book_presentation,  s1final, "true",  s2).
 
 move(book_presentation, s2, say).
 text(book_presentation,  s2, "Ik heb mijn boekenkast flink doorgespit, en gekeken wat er allemaal stond, en welk boek daarvan goed bij jou zou kunnen passen.").
