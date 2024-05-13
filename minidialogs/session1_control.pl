@@ -537,11 +537,7 @@ next(droom_op_bestelling, s30nee_toev1, "true", s30nee_toev2).
 
 move(droom_op_bestelling, s30nee_toev2, say).
 text(droom_op_bestelling, s30nee_toev2, "volgens mij is onze droom bizar genoeg zo.").
-next(droom_op_bestelling, s30nee_toev2, "true", s30nee_toev3).
-
-move(droom_op_bestelling, s30nee_toev3, say).
-text(droom_op_bestelling, s30nee_toev3, "Je hebt gelijk.").
-next(droom_op_bestelling, s30nee_toev3, "true", s31).
+next(droom_op_bestelling, s30nee_toev2, "true", s31).
 
 move(droom_op_bestelling, s31, say).
 text(droom_op_bestelling, s31, "Ik hoop dat ik deze droom de volgende keer kan dromen.").
