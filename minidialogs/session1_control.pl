@@ -138,25 +138,17 @@ text(robot_kan_dromen, s17, "Misschien weet je waar ik het over heb.").
 next(robot_kan_dromen, s17, "true", s18).
 
 move(robot_kan_dromen, s18, question).
-moveConfig(robot_kan_dromen, s18, [type=input, context="dromen_dromen_hoe_heet", options=['Dromen'], fast=yes, umVariable=dromen_hoe_heet]).
-text(robot_kan_dromen, s18, "Hoe heet dat, wanneer je slaapt en je van alles meemaakt en ineens wordt je wakker?").
-next(robot_kan_dromen, s18, "success", s19).
-next(robot_kan_dromen, s18, "fail", s19).
-
-move(robot_kan_dromen, s19, say).
-text(robot_kan_dromen, s19, "Ik heb het dus even opgezocht op wikipedia.").
-next(robot_kan_dromen, s19, "true", s20).
-
-move(robot_kan_dromen, s20, branchingPoint, dromen_hoe_heet).
-next(robot_kan_dromen, s20, "success", s21goed1).
-next(robot_kan_dromen, s20, "fail", s21fout1).
+moveConfig(robot_kan_dromen, s18, [type=input, context="dromen_dromen_hoe_heet", options=['Dromen'], fast=yes, inputModality=[speech=1], umVariable=dromen_hoe_heet]).
+text(robot_kan_dromen, s18, "Hoe heet dat, wanneer je slaapt en je van alles meemaakt en ineens wordt je wakker?"). 
+next(robot_kan_dromen, s18, "success", s21goed1).
+next(robot_kan_dromen, s18, "fail", s21fout1).
 
 move(robot_kan_dromen, s21fout1, say).
-text(robot_kan_dromen, s21fout1, "Dit heet dromen!").
+text(robot_kan_dromen, s21fout1, "Ik heb het dus even opgezocht op wikipedia. Dit heet dromen!"). 
 next(robot_kan_dromen, s21fout1, "true", s22).
 
 move(robot_kan_dromen, s21goed1, say).
-text(robot_kan_dromen, s21goed1, "Inderdaad dromen. Bizar.").
+text(robot_kan_dromen, s21goed1, "Ik heb het dus even opgezocht op wikipedia. Inderdaad dromen. Bizar.").
 next(robot_kan_dromen, s21goed1, "true", s22).
 
 move(robot_kan_dromen, s22, say).
