@@ -45,12 +45,16 @@ text(goodbye_1_control, s7, "Ik neem dan trouwens ook een boek voor je mee.").
 next(goodbye_1_control, s7, "true", s8).
 
 move(goodbye_1_control, s8, say).
-text(goodbye_1_control, s8, "Doei %first_name%").
+text(goodbye_1_control, s8, "Neem jij dan je zelfgemaakte dromentekening mee? Ik ben benieuwd naar wat je gaat tekenen!").
 next(goodbye_1_control, s8, "true", s9).
 
 move(goodbye_1_control, s9, say).
-audio(goodbye_1_control, s9, id, handshake_sound).
-anim(goodbye_1_control, s9, id, handshake_motion).
+text(goodbye_1_control, s9, "Doei %first_name%").
+next(goodbye_1_control, s9, "true", s10).
+
+move(goodbye_1_control, s10, say).
+audio(goodbye_1_control, s10, id, handshake_sound).
+anim(goodbye_1_control, s10, id, handshake_motion).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	        Narrative Dialog: Dromen part 1	   	   %%%
@@ -533,11 +537,15 @@ next(droom_op_bestelling, s30nee_toev2, "true", s31).
 
 move(droom_op_bestelling, s31, say).
 text(droom_op_bestelling, s31, "Ik hoop dat ik deze droom de volgende keer kan dromen.").
-next(droom_op_bestelling, s31, "true", s32).
+next(droom_op_bestelling, s31, "true", s31a).
 
 move(droom_op_bestelling, s32, say).
 text(droom_op_bestelling, s32, "En dat ik wakker wordt met een spannend avontuur in mijn %robot_name% hoofd.").
 next(droom_op_bestelling, s32, "true", s33).
+
+move(droom_op_bestelling, s33a, say).
+text(droom_op_bestelling, s33a, "Ik heb trouwens een goed idee. Zou jij op het tekenvel dat hier ligt deze week een tekening over een bizarre droom kunnen maken? Die mag je mee naar huis nemen. Dan kan je hem volgende keer meenemen naar ons gesprek. Ik ben benieuwd naar wat je zal maken!").
+next(droom_op_bestelling, s33a, "true", s33).
 
 move(droom_op_bestelling, s33, say).
 text(droom_op_bestelling, s33, "Doe je handen eens in de lucht.").

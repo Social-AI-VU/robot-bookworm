@@ -18,6 +18,39 @@ next(book_presentation_control,  s2, "true",  s3).
 
 move(book_presentation_control, s3, say).
 text(book_presentation_control,  s3, "Ik hoop dat je het leuk vindt!").
+next(book_presentation_control,  s3, "true",  s4).
+
+move(book_presentation_control, s4, question).
+moveConfig(book_presentation_control, s4, [type=yesno, context='answer_yesno', inputModality=[speech=1]]).
+text(book_presentation_control, s4, "Heb jij toevallig een tekening over een bizarre droom gemaakt deze week?").
+next(book_presentation_control, s4, 'answer_yes', s4yes).
+next(book_presentation_control, s4, 'answer_no', s4no).
+next(book_presentation_control, s4, 'answer_dontknow', s4no).
+next(book_presentation_controle, s4, 'fail', s4no).
+
+move(book_presentation_control, s4yes, say).
+text(book_presentation_control,  s4yes, "Cool! Vertel eens, waar gaat de tekening over?").
+next(book_presentation_control,  s4yes, "true",  s4yesleds).
+
+move(book_presentation_control, s4yesleds, question).
+moveConfig(book_presentation_control, s4yesleds, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(book_presentation_control, s4yesleds, "Wacht eventjes en druk op mijn teen als je klaar bent met vertellen.").
+leds(book_presentation_control, s4yesleds, reset).
+next(book_presentation_control, s4yesleds, "success", s0leds). 
+next(book_presentation_control, s4yesleds, "fail", s0leds).
+
+move(book_presentation_control, s0leds, say).
+leds(book_presentation_control, s0leds, direct, ["RightFootLeds"], ["green"]).
+moveConfig(book_presentation_control, s0leds, [eventListener=['true'='RightBumperPressed']]).
+next(book_presentation_control, s0leds, "true", s5).
+
+move(book_presentation_control, s4no, say).
+text(book_presentation_control,  s4no, "Oh dat geeft niks. Soms heb je gewoon geen inspiratie of weet je even niks bizars.").
+next(book_presentation_control,  s4no, "true",  s5).
+
+move(book_presentation_control, s5, say).
+text(book_presentation_control,  s5, "Wat een bizarre droom zeg!!").
+next(book_presentation_control,  s5, "true",  s6).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          	Presentation			   %%%

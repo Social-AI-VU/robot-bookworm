@@ -10,29 +10,45 @@
 minidialog(book_presentation, [type=placeholder]).
 move(book_presentation, s1, question).
 moveConfig(book_presentation, s1, [type=yesno, context='answer_yesno', inputModality=[speech=1]]).
-text(book_presentation, s1, "Heb jij toevallig een tekening van je verhaal over %preferred_book_subject% gemaakt deze week?").
+text(book_presentation, s1, "Heb jij toevallig een tekening gemaakt over ons zelfbedachte verhaal over %preferred_book_subject% deze week?").
 next(book_presentation, s1, 'answer_yes', s0yes).
 next(book_presentation, s1, 'answer_no', s0no).
 next(book_presentation, s1, 'answer_dontknow', s0no).
 next(book_presentation, s1, 'fail', s0no).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-move(book_presentation, s0yes, question).
-moveConfig(book_presentation, s0yes, [type=openend, context='answer_open', inputModality=[speech=1]]).
+move(book_presentation, s0yes, say).
 text(book_presentation, s0yes, "Ohh ik ben erg benieuwd zeg. Vertel, waar gaat de tekening over?").
-next(book_presentation, s0yes, "success", s0a).
-next(book_presentation, s0yes, "fail", s0a).
+next(book_presentation, s0yes, "true", s0toe).
+
+move(book_presentation, s0toe, question).
+moveConfig(book_presentation, s0toe, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(book_presentation, s0toe, "Wacht eventjes en druk op mijn teen als je klaar bent met vertellen.").
+leds(book_presentation, s0toe, reset).
+next(book_presentation, s0toe, "success", s0leds). 
+next(book_presentation, s0toe, "fail", s0leds).
+
+move(book_presentation, s0leds, say).
+leds(book_presentation, s0leds, direct, ["RightFootLeds"], ["green"]).
+moveConfig(book_presentation, s0leds, [eventListener=['true'='RightBumperPressed']]).
+next(book_presentation, s0leds, "true", s0a).
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 move(book_presentation, s0no, say).
 text(book_presentation,  s0no, "Ohh dat geeft niks. Soms heb je gewoon even geen inspiratie.").
 next(book_presentation,  s0no, "true",  s0notekening).
 
 move(book_presentation, s0a, say).
-text(book_presentation,  s0a, "Fascinerend zeg!!").
+text(book_presentation,  s0a, "Fascinerend zeg!! Als je wilt mag je hem hier bij mij achterlaten. Dan hang ik hem aan de muur bij mijn leesplekje voor wat inspiratie.").
 next(book_presentation,  s0a, "true",  s1final).
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 move(book_presentation, s1final, say).
-text(book_presentation,  s1final, "Ik heb dus hard gezocht afgelopen week om speciaal voor jou een boek te kieze.").
-next(book_presentation,  s1final, "true",  s2).
+text(book_presentation,  s1final, "Ik had vorige week ook beloofd iets voor jou mee te nemen.").
+next(book_presentation,  s1final, "true",  s1real).
+
+move(book_presentation, s1real, say).
+text(book_presentation,  s1real, "Ik heb dus hard gezocht afgelopen week om speciaal voor jou een boek te kieze.").
+next(book_presentation,  s1real, "true",  s2).
 
 move(book_presentation, s2, say).
 text(book_presentation,  s2, "Ik heb mijn boekenkast flink doorgespit, en gekeken wat er allemaal stond, en welk boek daarvan goed bij jou zou kunnen passen.").
@@ -124,7 +140,7 @@ text(book_presentation,  s13, "Ik dacht bij het boek dat ik vond: dit is top! di
 next(book_presentation,  s13, "true",  s14).
 
 move(book_presentation, s14, say).
-text(book_presentation,  s14, "Het boek is geworden:").
+text(book_presentation,  s14, "Bij het tromgeroffel mag je de doek van het boek afhalen. Het boek is geworden:").
 next(book_presentation,  s14, "true",  s14sound).
 
 move(book_presentation, s14sound, say).
