@@ -169,7 +169,7 @@ next(interest_hobbies, s8, "true", s9).
 
 move(interest_hobbies, s9, question).
 moveConfig(interest_hobbies, s9, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=interest_hobbies_motivation]).
-text(interest_hobbies, s9, "Wat vind je daar leuk aan?").
+text(interest_hobbies, s9, "Wat vind je daar leuk aan?"). 
 next(interest_hobbies, s9, "success", s10).
 next(interest_hobbies, s9, "fail", s10f).
 
@@ -274,7 +274,7 @@ text(interest_sports, s8ja1, "Wat lief van je!").
 minidialog(interest_animals, [type=chitchat, theme=interest, topic=animals]).
 
 move(interest_animals, s1, say).
-text(interest_animals, s1, "Ik zou graag fit genoeg willen zijn om een hond te kunnen spelen.").
+text(interest_animals, s1, "Ik zou graag fit genoeg willen zijn om met een hond te kunnen spelen.").
 next(interest_animals, s1, "true", s2).
 
 move(interest_animals, s2, question).
@@ -434,12 +434,16 @@ next(interest_movies, s5, "answer_dontknow", s6nee1).
 next(interest_movies, s5, "fail", s6nee1).
 
 move(interest_movies, s6ja1, say).
-text(interest_movies, s6ja1, "Ik hou wel van actiefilms of sprookjes.").
-next(interest_movies, s6ja1, "true", s6ja2).
+text(interest_movies, s6ja1, "Oh leuk! Ik hou zelf van veel verschillende soorten films.").
+next(interest_movies, s6ja1, "true", s6ja1_2).
+
+move(interest_movies, s6ja1_2, say).
+text(interest_movies, s6ja1_2, "Zoals actiefilms, sprookjesfilms, fantasiefilms en tekenfilms.").
+next(interest_movies, s6ja1_2, "true", s6ja2).
 
 move(interest_movies, s6ja2, question).
 moveConfig(interest_movies, s6ja2, [type=input, context="film_genres", options=['Actiefilms', 'Sprookjes', 'Avonturenfilms', 'Komedies'], fast=yes, umVariable=interest_movies_genre]).
-text(interest_movies, s6ja2, "Wat voor soort films vind je leuk?").
+text(interest_movies, s6ja2, "Wat voor soort films vind jij leuk?"). 
 next(interest_movies, s6ja2, "success", s7wel_film1).
 next(interest_movies, s6ja2, "fail", s7wel_film_21).
 
@@ -728,7 +732,7 @@ leds(secret_handshake_maken, s21, direct, ['RightFootLeds'], ['groen']).
 next(secret_handshake_maken, s21, "true", s22).
 
 move(secret_handshake_maken, s22, say).
-text(secret_handshake_maken, s22, "Pak mijn armen maar vast. Je kunt bewegen in 3. 2. 1.").
+text(secret_handshake_maken, s22, "Pak mijn armen maar vast. Je kunt bewegen in 3. 2. 1."). 
 leds(secret_handshake_maken, s22, direct, ['RightFootLeds'], ['wit']).
 next(secret_handshake_maken, s22, "true", s23).
 

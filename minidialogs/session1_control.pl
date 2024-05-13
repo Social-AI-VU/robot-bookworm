@@ -548,7 +548,7 @@ text(droom_op_bestelling, s32, "En dat ik wakker wordt met een spannend avontuur
 next(droom_op_bestelling, s32, "true", s33).
 
 move(droom_op_bestelling, s33, say).
-text(droom_op_bestelling, s33, "Doe je handen eens in de luchtf.").
+text(droom_op_bestelling, s33, "Doe je handen eens in de lucht.").
 next(droom_op_bestelling, s33, "true", s34).
 
 move(droom_op_bestelling, s34, say).
