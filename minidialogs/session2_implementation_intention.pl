@@ -132,10 +132,14 @@ next(implementation_intention, s19, 'true', s20).
 
 move(implementation_intention, s20, say).
 text(implementation_intention, s20, "Neem hem even over. Je mag even spieken hoe ik het heb gedaan als voorbeeld.").
-next(implementation_intention, s20, 'true', s21).
+next(implementation_intention, s20, 'true', s20a).
+
+move(implementation_intention, s20a, say).
+text(implementation_intention,  s20a, "Alle eerste in natuurlijk je eigen naam. Dit kan je zeker neetjes invoeren!").
+next(implementation_intention, s20a, 'true', s21).
 
 move(implementation_intention, s21, say).
-text(implementation_intention,  s21, "Het Leeskompas begint met wanneer je gaat lezen.").
+text(implementation_intention,  s21, "Daarna, het Leeskompas begint met je plan vooor wanneer je gaat lezen.").
 next(implementation_intention, s21, 'true', s22).
 
 move(implementation_intention, s22, say).
