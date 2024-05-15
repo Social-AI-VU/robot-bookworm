@@ -27,6 +27,7 @@ move(book_opinion, s13, question).
 moveConfig(book_opinion, s13, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(book_opinion, s13, "En jij, wat vond jij ervan? Was er een deel dat je bijzonder interessant vond?").
 next(book_opinion, s13, "success", s14).
+next(book_opinion, s13, "fail", s14).
 
 move(book_opinion, s14, say).
 text(book_opinion, s14, "Interessant! Waarom vond je dat deel van het boek aansprekend?").
