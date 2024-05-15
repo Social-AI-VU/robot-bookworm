@@ -27,7 +27,7 @@ text(transition_books, s5, "Ik heb een leuke grap over boekenleggers voor je!").
 next(transition_books, s5, "true", s6).
 
 move(transition_books, s6, question).
-moveConfig(transition_books, s6, [type=openend, context='answer_open'], inputModality=[speech=1]).
+moveConfig(transition_books, s6, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(transition_books, s6, "Wist je dat boekenleggers heel slecht zijn in verstoppertje spelen?").
 next(transition_books, s6, "true", s7).
 next(transition_books, s6, "false", s7).
