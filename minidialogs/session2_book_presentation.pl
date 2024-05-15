@@ -152,7 +152,7 @@ text(book_presentation,  s15, "%assigned_book%").
 next(book_presentation,  s15, "true",  s16).
 
 move(book_presentation, s16, say).
-placeholder_text(book_presentation, s16, why_assigned). % Templated variable
+placeholder_text(book_presentation, s16, llm_why_assigned). % Templated variable
 next(book_presentation,  s16, "true",  s17).
 
 move(book_presentation, s17, say).
@@ -355,7 +355,7 @@ text(book_hook,  s2, "Ik had me nog iets bedacht over jou en het boek.").
 next(book_hook,  s2, "true",  s3).
 
 move(book_hook, s3, say).
-placeholder_text(book_hook, s3, book_hook).
+placeholder_text(book_hook, s3, llm_book_hook).
 next(book_hook, s3, "true", s4).
 
 move(book_hook, s4, say).
