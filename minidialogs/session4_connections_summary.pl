@@ -22,8 +22,8 @@ next(connections_summary, s1, "true", s2).
 move(connections_summary, s2, question).
 moveConfig(connections_summary, s2, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(connections_summary, s2, "Nu je meer van het boek hebt gelezen, heb je dan meer verbindingen gezien tussen wat je leuk vindt en wat er in het boek gebeurt?").
-next(connections_summary, s2, "true", s3).
-next(connections_summary, s2, "false", s3).
+next(connections_summary, s2, "success", s3).
+next(connections_summary, s2, "fail", s3).
 
 move(connections_summary, s3, say).
 text(connections_summary, s3, "Dat is interessant! Het is altijd bijzonder om te zien hoe een verhaal kan aansluiten bij onze eigen interesses.").

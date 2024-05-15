@@ -68,8 +68,8 @@ next(discussion_favorites, s4fiction_1, "true", s4fiction_2).
 move(discussion_favorites, s4fiction_2, say).
 moveConfig(discussion_favorites, s4fiction_2, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s4fiction_2, "Kun je uitleggen wat er zo speciaal was aan die gebeurtenis?").
-next(discussion_favorites, s4fiction_2, "true", s4fiction_3).
-next(discussion_favorites, s4fiction_2, "false", s4fiction_3).
+next(discussion_favorites, s4fiction_2, "success", s4fiction_3).
+next(discussion_favorites, s4fiction_2, "fail", s4fiction_3).
 
 move(discussion_favorites, s4fiction_3, say).
 text(discussion_favorites, s4fiction_3, "Inderdaad, dat is echt een bijzonder moment! Ik begrijp goed waarom het je zo heeft geraakt.").
@@ -141,8 +141,8 @@ next(discussion_favorites, s8fiction_joke_end, "true", s8).
 move(discussion_favorites, s2nonfiction, question).
 moveConfig(discussion_favorites, s2nonfiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s2nonfiction, "Wat is het meest fascinerende dat je hebt geleerd uit dit boek? Vertel eens!").
-next(discussion_favorites, s2nonfiction, "true", s3nonfiction_intro).
-next(discussion_favorites, s2nonfiction, "false", s3nonfiction_intro).
+next(discussion_favorites, s2nonfiction, "success", s3nonfiction_intro).
+next(discussion_favorites, s2nonfiction, "fail", s3nonfiction_intro).
 
 
 move(discussion_favorites, s3nonfiction_intro, say).
