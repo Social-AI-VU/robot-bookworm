@@ -101,14 +101,14 @@ next(implementation_intention, s12, 'true', s13).
 
 move(implementation_intention, s13, say).
 text(implementation_intention,  s13, "Wij gaan ons Leeskompas maken met een boekenlegger.").
-next(implementation_intention, s13, 'true', s14).
+next(implementation_intention, s13, 'true', s14a).
 
-move(implementation_intention, s13, say).
-text(implementation_intention,  s13, "Wij gaan ons Leeskompas maken met een boekenlegger.").
-next(implementation_intention, s13, 'true', s14).
+move(implementation_intention, s14a, say).
+text(implementation_intention,  s14a, "Kijk maar goed onder de blauwe standaard.").
+next(implementation_intention, s14a, 'true', s14).
 
 move(implementation_intention, s14, say).
-text(implementation_intention,  s14, "Voor je liggen 4 verschillende boekenleggers.").
+text(implementation_intention,  s14, "Daar liggen 4 verschillende boekenleggers.").
 next(implementation_intention, s14, 'true', s15).
 
 move(implementation_intention, s15, say).
