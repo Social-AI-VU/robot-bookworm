@@ -36,7 +36,6 @@ move(book_presentation_control, s4yesleds, question).
 moveConfig(book_presentation_control, s4yesleds, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(book_presentation_control, s4yesleds, "Wacht eventjes en druk op mijn teen als je klaar bent met vertellen.").
 leds(book_presentation_control, s4yesleds, direct, ["RightFootLeds"], ["green"]).
-leds(book_presentation_control, s4yesleds, reset).
 next(book_presentation_control, s4yesleds, "success", s0leds). 
 next(book_presentation_control, s4yesleds, "fail", s0leds).
 
