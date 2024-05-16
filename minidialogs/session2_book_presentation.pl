@@ -23,13 +23,13 @@ next(book_presentation, s0yes, "true", s0toe).
 move(book_presentation, s0toe, question).
 moveConfig(book_presentation, s0toe, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(book_presentation, s0toe, "Wacht eventjes en druk op mijn teen als je klaar bent met vertellen.").
-leds(book_presentation, s0leds, direct, ["RightFootLeds"], ["green"]).
+leds(book_presentation, s0toe, direct, ["RightFootLeds"], ["green"]).
 next(book_presentation, s0toe, "success", s0leds). 
 next(book_presentation, s0toe, "fail", s0leds).
 
 move(book_presentation, s0leds, say).
-leds(book_presentation, s0toe, reset).
-moveConfig(book_presentation, s0toe, [eventListener=['true'='RightBumperPressed']]).
+leds(book_presentation, s0leds, reset).
+moveConfig(book_presentation, s0leds, [eventListener=['true'='RightBumperPressed']]).
 next(book_presentation, s0leds, "true", s0a).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
