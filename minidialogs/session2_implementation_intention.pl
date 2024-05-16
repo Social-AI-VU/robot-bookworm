@@ -150,6 +150,7 @@ next(implementation_intention, s20c, 'true', s21).
 
 move(implementation_intention, s21, say).
 text(implementation_intention,  s21, "Top! Nu begint het Leeskompas.").
+leds(implementation_intention, s21, reset).
 next(implementation_intention, s21, 'true', s22).
 
 move(implementation_intention, s22, say).
@@ -171,6 +172,7 @@ leds(implementation_intention, s23b, direct, ["RightFootLeds"], ["green"]).
 next(implementation_intention, s23b, 'true', s23c).
 
 move(implementation_intention, s23c, say).
+leds(implementation_intention, s23c, reset).
 text(implementation_intention, s23c, "Goede keuze! In het volgende gedeelte vul je in waar je graag zou willen lezen.").
 next(implementation_intention, s23c, 'true', s24).
 
@@ -189,6 +191,7 @@ leds(implementation_intention, s24b, direct, ["RightFootLeds"], ["green"]).
 next(implementation_intention, s24b, 'true', s24c).
 
 move(implementation_intention, s24c, say).
+leds(implementation_intention, s24c, reset).
 text(implementation_intention, s24c, "Nu vul je je doel in, namelijk hoeveel paginaas je gaat lezen op jouw moment en plek.").
 next(implementation_intention, s24c, 'true', s25).
 
@@ -203,6 +206,7 @@ leds(implementation_intention, s25a, direct, ["RightFootLeds"], ["green"]).
 next(implementation_intention, s25a, 'true', s25b).
 
 move(implementation_intention, s25b, say).
+leds(implementation_intention, s25b, reset).
 text(implementation_intention, s25b, "Zo, dat plan ziet er goed uit!").
 next(implementation_intention, s25b, 'true', s26).
 
