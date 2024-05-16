@@ -46,11 +46,10 @@ next(book_presentation_control, s0leds, "true", s5).
 
 move(book_presentation_control, s4no, say).
 text(book_presentation_control,  s4no, "Oh dat geeft niks. Soms heb je gewoon geen inspiratie of weet je even niks bizars.").
-next(book_presentation_control,  s4no, "true",  s5).
 
 move(book_presentation_control, s5, say).
 text(book_presentation_control,  s5, "Wat een bizarre droom zeg!!").
-next(book_presentation_control,  s5, "true",  s6).
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          	Presentation			   %%%
