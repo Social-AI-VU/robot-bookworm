@@ -29,7 +29,7 @@ next(book_presentation, s0toe, "fail", s0leds).
 
 move(book_presentation, s0leds, say).
 leds(book_presentation, s0toe, reset).
-moveConfig(book_presentation, s0leds, [eventListener=['true'='RightBumperPressed']]).
+moveConfig(book_presentation, s0toe, [eventListener=['true'='RightBumperPressed']]).
 next(book_presentation, s0leds, "true", s0a).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
