@@ -35,7 +35,7 @@ next(book_presentation, s0leds, "true", s0a).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 move(book_presentation, s0no, say).
 text(book_presentation,  s0no, "Ohh dat geeft niks. Soms heb je gewoon even geen inspiratie.").
-next(book_presentation,  s0no, "true",  s0notekening).
+next(book_presentation,  s0no, "true",  s1final).
 
 move(book_presentation, s0a, say).
 text(book_presentation,  s0a, "Fascinerend zeg!! Als je wilt mag je hem hier bij mij achterlaten. Dan hang ik hem aan de muur bij mijn leesplekje voor wat inspiratie.").
