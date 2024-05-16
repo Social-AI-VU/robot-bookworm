@@ -103,6 +103,10 @@ move(implementation_intention, s13, say).
 text(implementation_intention,  s13, "Wij gaan ons Leeskompas maken met een boekenlegger.").
 next(implementation_intention, s13, 'true', s14).
 
+move(implementation_intention, s13, say).
+text(implementation_intention,  s13, "Wij gaan ons Leeskompas maken met een boekenlegger.").
+next(implementation_intention, s13, 'true', s14).
+
 move(implementation_intention, s14, say).
 text(implementation_intention,  s14, "Voor je liggen 4 verschillende boekenleggers.").
 next(implementation_intention, s14, 'true', s15).
