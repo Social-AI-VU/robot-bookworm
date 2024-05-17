@@ -104,9 +104,9 @@ move(implementation_intention_control, s12, say).
 text(implementation_intention_control,  s12, "Jij gaat jouw Leeskompas maken met een boekenlegger.").
 next(implementation_intention_control,  s12, "true",  s13a).
 
-move(implementation_intention, s13a, say).
-text(implementation_intention,  s13a, "Kijk maar goed onder de blauwe standaard.").
-next(implementation_intention, s13a, 'true', s13).
+move(implementation_intention_control, s13a, say).
+text(implementation_intention_control,  s13a, "Kijk maar goed onder de blauwe standaard.").
+next(implementation_intention_control, s13a, 'true', s13).
 
 move(implementation_intention_control, s13, say).
 text(implementation_intention_control,  s13, "Voor je liggen 4 verschillende boekenleggers.").

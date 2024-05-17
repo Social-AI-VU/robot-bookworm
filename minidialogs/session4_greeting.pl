@@ -39,7 +39,7 @@ next(greeting_4, s6inprogress, "fail", s6inprogress_1).
 
 move(greeting_4, s6inprogress_1, say).
 text(greeting_4, s6inprogress_1, "Bedankt voor het delen!").
-next(greeting_4, s6inprogress_1, "true", s10).
+next(greeting_4, s6inprogress_1, "true", s7).
 
 move(greeting_4, s6finished, question).
 moveConfig(greeting_4, s6finished, [type=yesno, context='answer_yesno']).

@@ -8,11 +8,11 @@ minidialog(book_connections, [type=book, function=connection]).
 
 move(book_connections, s1, question).
 moveConfig(book_connections, s1, [type=yesno, context='answer_yesno']).
-text(book_connections, s1, "Heb je tijdens het lezen iets opgemerkt dat verband hield met dingen die je leuk vindt of interessant vindt?").
+text(book_connections, s1, "Heb je tijdens het lezen iets opgemerkt dat te maken heeft met dingen die je leuk vindt of interessant vindt?").
 next(book_connections, s1, 'answer_yes', s2_yes).
-next(book_connections, s1, 'answer_no', s17_no).
-next(book_connections, s1, 'answer_dontknow', s17_no).
-next(book_connections, s1, 'fail', s17_no).
+next(book_connections, s1, 'answer_no', s2_no).
+next(book_connections, s1, 'answer_dontknow', s2_no).
+next(book_connections, s1, 'fail', s2_no).
 
 move(book_connections, s2_yes, say).
 text(book_connections, s2_yes, "Dat is echt boeiend! Het is altijd speciaal als een boek iets persoonlijks raakt.").
