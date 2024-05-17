@@ -23,8 +23,8 @@ next(discussion_favorites, s2, "true", s2fiction). % default fallback
 move(discussion_favorites, s2fiction, question).
 moveConfig(discussion_favorites, s2fiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
 text(discussion_favorites, s2fiction, "Wie was jouw favoriete personage in het boek?").
-next(discussion_favorites, s2fiction, "success", s3).
-next(discussion_favorites, s2fiction, "fail", s3).
+next(discussion_favorites, s2fiction, "success", s3fiction).
+next(discussion_favorites, s2fiction, "fail", s3fiction).
 
 move(discussion_favorites, s3fiction, question).
 moveConfig(discussion_favorites, s3fiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
