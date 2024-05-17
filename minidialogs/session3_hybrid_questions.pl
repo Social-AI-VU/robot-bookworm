@@ -38,7 +38,7 @@ next(book_discussion_opinion, s2_no_1, "success", s6).
 next(book_discussion_opinion, s2_no_1, "fail", s2_no_1_f).
 
 move(book_discussion_opinion, s5, question).
-moveConfig(book_discussion_opinion, s5, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_opinion]]).
+moveConfig(book_discussion_opinion, s5, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_opinion]).
 text(book_discussion_opinion, s5, "En jij %first_name%, wat vond jij ervan? Was er een deel dat je bijzonder interessant vond?").
 next(book_discussion_opinion, s5, "success", s6).
 next(book_discussion_opinion, s5, "fail", s2_no_1_f).
