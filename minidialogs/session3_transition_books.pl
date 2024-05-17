@@ -33,7 +33,7 @@ next(transition_books, s6, "success", s7).
 next(transition_books, s6, "fail", s7).
 
 move(transition_books, s7, say).
-text(transition_books, s7, "Dat komt omdat ze zitten altijd tussen de bladzijden verstopt, maar je kunt ze altijd aan het topje zien!").
+text(transition_books, s7, "Dat komt omdat ze altijd tussen de bladzijden verstopt zitten, maar je kunt ze altijd aan het topje zien!").
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
