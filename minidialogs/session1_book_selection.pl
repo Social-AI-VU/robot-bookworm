@@ -77,7 +77,7 @@ text(backstory_bookworm, s15, "Door dat sparen raakte mijn boekenkast zo vol dat
 next(backstory_bookworm, s15, "true", s16).
 
 move(backstory_bookworm, s16, say).
-text(backstory_bookworm, s16, "Het zijn iets van 160!").
+text(backstory_bookworm, s16, "Het zijn er wel meer dan 160!").
 next(backstory_bookworm, s16, "true", s17).
 
 move(backstory_bookworm, s17, question).
