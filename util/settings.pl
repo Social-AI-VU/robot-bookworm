@@ -7,24 +7,31 @@
 %%% SESSION SETTINGS		    %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% User settings 		    %%%
-userId('1234').
-localVariable(first_name, "Adriana").
-localVariable(robot_name, "Leo").
-localVariable(operator_name, "Mike").
-localVariable(book_finished, "No"). % "book_finished = Yes, book_finished = No
+userId('999'). % Participant id
+localVariable(first_name, "Adriana"). % Participant name
+localVariable(operator_name, "Mike"). % Your name
+localVariable(book_finished, "No"). % Ask whether book is finished before start of session 3 and 4. book_finished = Yes, book_finished = No
 
 %%% Session settings		    %%%
-multiSessionDesignId(bookworm_pilot). 
-sessionId(1).
+multiSessionDesignId(bookworm_control). %Intervention: bookworm_intervention | Control: bookworm_control | Testing whether the set-up works: general_test
+sessionId(1). %Values: 1, 2, 3, or 4
 
 %%% Memory settings		    %%%
-continueSession(false).
+% In case of GOAL agent crash halfway interaction.
+% - Stop agent
+% - Set continueSession to true
+% - Start agent
+% - Set continueSession to false before next participant.
+continueSession(false). %true or false.
+
+
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% DEFAULT VALUES		    %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% ROBOT defaults		    %%%
+localVariable(robot_name, "Leo").
 pauseButton('MiddleTactilTouched').
 basePosture('Stand').
 tabletUse(repair). %can be repair, explicit, or always

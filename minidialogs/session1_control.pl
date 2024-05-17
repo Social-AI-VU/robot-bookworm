@@ -9,12 +9,8 @@
 
 minidialog(goodbye_1_control, [type=functional, function=goodbye]).
 move(goodbye_1_control, s1, say).
-text(goodbye_1_control, s1, "Zo dat was het weer voor vandaag.").
-next(goodbye_1_control, s1, "true", s2).
-
-move(goodbye_1_control, s2, say).
-text(goodbye_1_control, s2, "Ik vond het fijn om je een beetje te leren kennen %first_name%.").
-next(goodbye_1_control, s2, "true", s3).
+text(goodbye_1_control, s1, "Ik vond het fijn om je een beetje te leren kennen %first_name%.").
+next(goodbye_1_control, s1, "true", s3).
 
 move(goodbye_1_control, s3, question).
 moveConfig(goodbye_1_control, s3, [type=yesno, context='answer_yesno', umVariable=goodbye1_gezellig]).
@@ -537,14 +533,14 @@ next(droom_op_bestelling, s30nee_toev2, "true", s31).
 
 move(droom_op_bestelling, s31, say).
 text(droom_op_bestelling, s31, "Ik hoop dat ik deze droom de volgende keer kan dromen.").
-next(droom_op_bestelling, s31, "true", s31a).
+next(droom_op_bestelling, s31, "true", s32).
 
 move(droom_op_bestelling, s32, say).
 text(droom_op_bestelling, s32, "En dat ik wakker wordt met een spannend avontuur in mijn %robot_name% hoofd.").
-next(droom_op_bestelling, s32, "true", s33).
+next(droom_op_bestelling, s32, "true", s33a).
 
 move(droom_op_bestelling, s33a, say).
-text(droom_op_bestelling, s33a, "Ik heb trouwens een goed idee. Zou jij deze week een tekening over een bizarre droom kunnen maken? Die mag je mee naar huis nemen. Dan kan je hem volgende keer meenemen naar ons gesprek. Ik ben benieuwd naar wat je zal maken!").
+text(droom_op_bestelling, s33a, "Ik heb trouwens een goed idee. Zou jij deze week een tekening over een bizarre droom kunnen maken? Dan kan je hem volgende keer meenemen naar ons gesprek. Ik ben benieuwd naar wat je zal maken!").
 next(droom_op_bestelling, s33a, "true", s33).
 
 move(droom_op_bestelling, s33, say).
@@ -561,7 +557,7 @@ text(droom_op_bestelling, s35, "Zo.").
 next(droom_op_bestelling, s35, "true", s36).
 
 move(droom_op_bestelling, s36, say).
-text(droom_op_bestelling, s36, "Op deze manier kan ik proberen vanavond in te loggen in jouw droom.").
+text(droom_op_bestelling, s36, "Op deze manier kan ik proberen vanavond jou te bezoeken in jouw droom.").
 leds(droom_op_bestelling, s36, reset).
 next(droom_op_bestelling, s36, "true", s37).
 
@@ -578,11 +574,11 @@ text(droom_op_bestelling, s39, "Daarin staat:").
 next(droom_op_bestelling, s39, "true", s40).
 
 move(droom_op_bestelling, s40, say).
-text(droom_op_bestelling, s40, "%robot_name% probeert in te loggen in uw droom.").
+text(droom_op_bestelling, s40, "%robot_name% probeert u te bezoeken in uw droom.").
 next(droom_op_bestelling, s40, "true", s41).
 
 move(droom_op_bestelling, s41, say).
-text(droom_op_bestelling, s41, "Geeft u hier toestemming voor?").
+text(droom_op_bestelling, s41, "Vind u dat goed?").
 next(droom_op_bestelling, s41, "true", s42).
 
 move(droom_op_bestelling, s42, say).

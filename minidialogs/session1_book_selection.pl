@@ -162,7 +162,7 @@ text(book_preferences, s9, "Of juist iets magisch of avontuurlijks, zoals buiten
 next(book_preferences, s9, "true", s10).
 
 move(book_preferences, s10, question).
-moveConfig(book_preferences, s10, [type=input, context="book_subject", options=['schoolleven', 'vriendschap', 'geheimen','magie', 'dieren', 'buitenaardse wezens'], umVariable=preferred_book_subject]).
+moveConfig(book_preferences, s10, [type=input, context="book_subject", options=['schoolleven', 'vriendschap', 'geheimen','magie', 'dieren', 'verliefdheid'], maxAnswerTime=[speechinputfirst=8000, speechinputnoninitial=5000], umVariable=preferred_book_subject]).
 text(book_preferences, s10, "Waar moet het verhaal over gaan?").
 next(book_preferences, s10, "success", s11).
 next(book_preferences, s10, "fail", s11).
@@ -172,12 +172,12 @@ text(book_preferences, s11, "Dat is een goed onderwerp voor een verhaal!").
 next(book_preferences, s11, "true", s12).
 
 move(book_preferences, s12, continuator).
-next(book_preferences, s12, [[umVariable=book_subject, filter=green, values=["_any"]]], s13).
+next(book_preferences, s12, [[umVariable=preferred_book_subject, filter=green, values=["_any"]]], s13).
 next(book_preferences, s12, "true", s13f).
 
 move(book_preferences, s13, question).
 moveConfig(book_preferences, s13, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(book_preferences, s13, "Waarom vind je %book_subject% een interessant onderwerp?").
+text(book_preferences, s13, "Waarom vind je %preferred_book_subject% een interessant onderwerp?").
 next(book_preferences, s13, "success", s14).
 next(book_preferences, s13, "fail", s14).
 
@@ -252,15 +252,15 @@ text(book_preferences, s20, "Wederom Bizar!").
 next(book_preferences, s20, "true", s21).
 
 move(book_preferences, s21, say).
-text(book_preferences, s21, "Laten we eens bedenken hoe het verhaal zou kunnen beginnen. Een goed verhaal begint met een leuke eerste zin.").
+text(book_preferences, s21, "Laten we een leuke eerste zin van het verhaal bedenken. Ik begin.").
 next(book_preferences, s21, "true", s22).
 
 move(book_preferences, s22, continuator).
-next(book_preferences, s22, [[umVariable=book_subject, filter=green, values=["_any"]]], s22book_subject).
+next(book_preferences, s22, [[umVariable=preferred_book_subject, filter=green, values=["_any"]]], s22book_subject).
 next(book_preferences, s22, "true", s23).
 
 move(book_preferences, s22book_subject, say).
-text(book_preferences, s22book_subject, "Het verhaal gaat over %preferred_book_subject%").
+text(book_preferences, s22book_subject, "Er was eens iets met %preferred_book_subject%").
 next(book_preferences, s22book_subject, "true", s23).
 
 move(book_preferences, s23, continuator).
@@ -317,18 +317,18 @@ text(book_preferences, s23ruimteschip_onbekend, "en het speelt zich af op een ru
 next(book_preferences, s23ruimteschip_onbekend, "true", s24).
 
 move(book_preferences, s24, say).
-text(book_preferences, s24, "Alles mag in de eerste zin van jouw verhaal. Ik zal het eerste stukje van de zin bedenken. Dat gaat zo: Er was eens").
+text(book_preferences, s24, "Nu mag jij de zin afmaken.").
 next(book_preferences, s24, "true", s25).
 
 move(book_preferences, s25, say).
-text(book_preferences, s25, "Denk maar even kort na over de eerste zin. Druk om mijn teen onder het groene lampje als je klaar bent om het te vertellen.").
+text(book_preferences, s25, "Denk maar even kort over na. Als je wat hebt kun je op mijn teen onder het groene lampje drukken.").
 leds(book_preferences, s25, direct, ["RightFootLeds"], ["green"]).
 moveConfig(book_preferences, s25, [eventListener=['true'='RightBumperPressed']]).
 next(book_preferences, s25, "true", s26).
 
 move(book_preferences, s26, question).
 moveConfig(book_preferences, s26, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=verhaal_1]).
-text(book_preferences, s26, "Vertel het begin van je verhaal maar. Druk op mijn teen als je klaar bent. Er was eens:").
+text(book_preferences, s26, "Oke, goed nagedacht. Zeg je zin en druk op mijn teen als je klaar bent. Ik luister.").
 leds(book_preferences, s26, reset).
 next(book_preferences, s26, "success", s27). 
 next(book_preferences, s26, "fail", s27).
@@ -436,51 +436,47 @@ text(book_preferences, s45, "Maar nu even genoeg over boeken!").
 
 minidialog(goodbye_1_intervention, [type=functional, function=goodbye]).
 move(goodbye_1_intervention, s1, say).
-text(goodbye_1_intervention, s1, "Zo dat was het weer voor vandaag.").
+text(goodbye_1_intervention, s1, "Ik vond het fijn om je een beetje te leren kennen %first_name%.").
 next(goodbye_1_intervention, s1, "true", s2).
 
-move(goodbye_1_intervention, s2, say).
-text(goodbye_1_intervention, s2, "Ik vond het fijn om je een beetje te leren kennen %first_name%.").
-next(goodbye_1_intervention, s2, "true", s3).
+move(goodbye_1_intervention, s2, question).
+moveConfig(goodbye_1_intervention, s2, [type=yesno, context='answer_yesno', umVariable=goodbye1_gezellig]).
+text(goodbye_1_intervention, s2, "Vond jij het ook gezellig?").
+next(goodbye_1_intervention, s2, 'answer_yes', s3y).
+next(goodbye_1_intervention, s2, 'answer_no', s3n).
+next(goodbye_1_intervention, s2, 'answer_dontknow', s4).
+next(goodbye_1_intervention, s2, 'fail', s4).
 
-move(goodbye_1_intervention, s3, question).
-moveConfig(goodbye_1_intervention, s3, [type=yesno, context='answer_yesno', umVariable=goodbye1_gezellig]).
-text(goodbye_1_intervention, s3, "Vond jij het ook gezellig?").
-next(goodbye_1_intervention, s3, 'answer_yes', s4y).
-next(goodbye_1_intervention, s3, 'answer_no', s4n).
-next(goodbye_1_intervention, s3, 'answer_dontknow', s5).
-next(goodbye_1_intervention, s3, 'fail', s5).
+move(goodbye_1_intervention, s3y, say).
+text(goodbye_1_intervention, s3y, "Wat fijn om te horen.").
+next(goodbye_1_intervention, s3y, "true", s4).
 
-move(goodbye_1_intervention, s4y, say).
-text(goodbye_1_intervention, s4y, "Wat fijn om te horen.").
-next(goodbye_1_intervention, s4y, "true", s5).
+move(goodbye_1_intervention, s3n, say).
+text(goodbye_1_intervention, s3n, "Volgende keer probeer ik het nog gezelliger te maken.").
+next(goodbye_1_intervention, s3n, "true", s4).
 
-move(goodbye_1_intervention, s4n, say).
-text(goodbye_1_intervention, s4n, "Volgende keer probeer ik het nog gezelliger te maken.").
-next(goodbye_1_intervention, s4n, "true", s5).
+move(goodbye_1_intervention, s4, say).
+text(goodbye_1_intervention, s4, "Ik ga mijn boekenkast in duiken om een boek speciaal voor jou uit te kiezen").
+next(goodbye_1_intervention, s4, "true", s5).
 
 move(goodbye_1_intervention, s5, say).
-text(goodbye_1_intervention, s5, "Ik ga mijn boekenkast in duiken om een boek speciaal voor jou uit te kiezen").
+text(goodbye_1_intervention, s5, "Die neem ik de volgende keer voor je mee.").
 next(goodbye_1_intervention, s5, "true", s6).
 
 move(goodbye_1_intervention, s6, say).
-text(goodbye_1_intervention, s6, "Die neem ik de volgende keer voor je mee.").
+text(goodbye_1_intervention, s6, "Ik ben benieuwd wat je er van gaat vinden!").
 next(goodbye_1_intervention, s6, "true", s7).
 
 move(goodbye_1_intervention, s7, say).
-text(goodbye_1_intervention, s7, "Ik ben benieuwd wat je er van gaat vinden!").
+text(goodbye_1_intervention, s7, "Ik hoop ook dat jij je tekening over %preferred_book_subject% voor mij mee kan nemen. Ik ben heel benieuwd wat je gaat maken. Er ligt speciaal een tekenblad voor jou. Die mag je meenemen naar huis.").
 next(goodbye_1_intervention, s7, "true", s8).
 
 move(goodbye_1_intervention, s8, say).
-text(goodbye_1_intervention, s8, "Ik hoop ook dat jij je tekening over %preferred_book_subject% voor mij mee kan nemen. Ik ben heel benieuwd wat je gaat maken. Er ligt speciaal een tekenblad voor jou. Die mag je meenemen naar huis.").
+text(goodbye_1_intervention, s8, "Doei %first_name%").
 next(goodbye_1_intervention, s8, "true", s9).
 
 move(goodbye_1_intervention, s9, say).
-text(goodbye_1_intervention, s9, "Doei %first_name%").
-next(goodbye_1_intervention, s9, "true", s10).
-
-move(goodbye_1_intervention, s10, say).
-audio(goodbye_1_intervention, s10, id, handshake_sound).
-anim(goodbye_1_intervention, s10, id, handshake_motion).
+audio(goodbye_1_intervention, s9, id, handshake_sound).
+anim(goodbye_1_intervention, s9, id, handshake_motion).
 
 
