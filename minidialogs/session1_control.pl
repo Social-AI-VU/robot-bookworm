@@ -544,7 +544,7 @@ text(droom_op_bestelling, s32, "En dat ik wakker wordt met een spannend avontuur
 next(droom_op_bestelling, s32, "true", s33).
 
 move(droom_op_bestelling, s33a, say).
-text(droom_op_bestelling, s33a, "Ik heb trouwens een goed idee. Zou jij op het tekenvel dat hier ligt deze week een tekening over een bizarre droom kunnen maken? Die mag je mee naar huis nemen. Dan kan je hem volgende keer meenemen naar ons gesprek. Ik ben benieuwd naar wat je zal maken!").
+text(droom_op_bestelling, s33a, "Ik heb trouwens een goed idee. Zou jij deze week een tekening over een bizarre droom kunnen maken? Die mag je mee naar huis nemen. Dan kan je hem volgende keer meenemen naar ons gesprek. Ik ben benieuwd naar wat je zal maken!").
 next(droom_op_bestelling, s33a, "true", s33).
 
 move(droom_op_bestelling, s33, say).
