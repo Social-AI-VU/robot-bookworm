@@ -162,7 +162,7 @@ text(book_preferences, s9, "Of juist iets magisch of avontuurlijks, zoals buiten
 next(book_preferences, s9, "true", s10).
 
 move(book_preferences, s10, question).
-moveConfig(book_preferences, s10, [type=input, context="book_subject", options=['schoolleven', 'vriendschap', 'geheimen','magie', 'dieren', 'verliefdheid'], maxAnswerTime=[speechinputfirst=8000, speechinputnoninitial=5000], umVariable=preferred_book_subject]).
+moveConfig(book_preferences, s10, [type=input, context="book_subject", options=['schoolleven', 'vriendschap', 'avontuur','magie', 'dieren', 'verliefdheid'], maxAnswerTime=[speechinputfirst=8000, speechinputnoninitial=5000], umVariable=preferred_book_subject]).
 text(book_preferences, s10, "Waar moet het verhaal over gaan?").
 next(book_preferences, s10, "success", s11).
 next(book_preferences, s10, "fail", s11).
