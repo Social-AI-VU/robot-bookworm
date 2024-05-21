@@ -26,7 +26,7 @@ text(book_presentation_control, s4, "Heb jij toevallig een tekening over een biz
 next(book_presentation_control, s4, 'answer_yes', s4yes).
 next(book_presentation_control, s4, 'answer_no', s4no).
 next(book_presentation_control, s4, 'answer_dontknow', s4no).
-next(book_presentation_controle, s4, 'fail', s4no).
+next(book_presentation_control, s4, 'fail', s4no).
 
 move(book_presentation_control, s4yes, say).
 text(book_presentation_control,  s4yes, "Cool! Vertel eens, waar gaat de tekening over?").
