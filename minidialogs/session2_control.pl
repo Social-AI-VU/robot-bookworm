@@ -26,7 +26,7 @@ text(book_presentation_control, s4, "Heb jij toevallig een tekening over een biz
 next(book_presentation_control, s4, 'answer_yes', s4yes).
 next(book_presentation_control, s4, 'answer_no', s4no).
 next(book_presentation_control, s4, 'answer_dontknow', s4no).
-next(book_presentation_controle, s4, 'fail', s4no).
+next(book_presentation_control, s4, 'fail', s4no).
 
 move(book_presentation_control, s4yes, say).
 text(book_presentation_control,  s4yes, "Cool! Vertel eens, waar gaat de tekening over?").
@@ -131,11 +131,11 @@ text(implementation_intention_control,  s17, "Om het Leeskompas compleet te make
 next(implementation_intention_control,  s17, "true",  s18).
 
 move(implementation_intention_control, s18, say).
-text(implementation_intention_control,  s18, "Ik heb er ook een meegenomen als voorbeeld.").
+text(implementation_intention_control,  s18, "Ik heb er ook een meegenomen als voorbeeld, in het boek wat ik nu aan het lezen ben.").
 next(implementation_intention_control,  s18, "true",  s19).
 
 move(implementation_intention_control, s19, say).
-text(implementation_intention_control,  s19, "Pak hem maar. Je mag even spieken op dit voorbeeld.").
+text(implementation_intention_control,  s19, "Pak hem maar uit mijn boek. Je mag even spieken op dit voorbeeld.").
 next(implementation_intention_control,  s19, "true",  s20).
 
 move(implementation_intention_control, s20, say).
@@ -179,7 +179,7 @@ text(implementation_intention_control,  s29, "Daarom is het goed om een ander pl
 next(implementation_intention_control,  s29, "true",  s30).
 
 move(implementation_intention_control, s30, say).
-text(implementation_intention_control,  s30, "Bijvoorbeeld om dan toch minstens 1 bladzijde te lezen.").
+text(implementation_intention_control,  s30, "Bijvoorbeeld om dan toch minstens 1 bladzijde te leezen.").
 next(implementation_intention_control,  s30, "true",  s31).
 
 move(implementation_intention_control, s31, say).

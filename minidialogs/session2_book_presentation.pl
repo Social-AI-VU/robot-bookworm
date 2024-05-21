@@ -187,7 +187,7 @@ next(book_presentation, s20yes, "answer_dontknow", s22readno).
 next(book_presentation, s20yes, "fail", s22readno).
 
 move(book_presentation, s21readyes, say).
-text(book_presentation,  s21readyes, "Wat goed zeg! Weet je, het kan dus hartstikke leuk zijn om een boek nog een keer te leezen: je ontdenkt dan vaak allemaal nieuwe dingen in het boek.").
+text(book_presentation,  s21readyes, "Wat goed zeg! Weet je, het kan dus hartstikke leuk zijn om een boek nog een keer te leezen: je ontdekt dan vaak allemaal nieuwe dingen in het boek.").
 next(book_presentation, s21readyes, "true", s22readyes).
 
 move(book_presentation, s22readyes, say).
@@ -257,7 +257,7 @@ text(co_reading,  s6nee, "Weet je wat. Lees maar een stukje in je hoofd.").
 next(co_reading,  s6nee, "true",  s7nee).
 
 move(co_reading, s7nee, say).
-text(co_reading,  s7nee, "Gewoon, 1 of 2 alinea van het eerste hoofdstuk.").
+text(co_reading,  s7nee, "Gewoon, 1 of 2 alineaas van het eerste hoofdstuk.").
 next(co_reading,  s7nee, "true",  s8nee).
 
 move(co_reading, s8nee, say).
