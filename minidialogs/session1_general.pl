@@ -26,11 +26,13 @@ next(greeting_1, s4, "true", s5).
 
 move(greeting_1, s5, say).
 moveConfig(greeting_1, s5, [waitTimer=5000]).
+leds(greeting_1, s5, direct, ["FaceLeds"], ["groen"]).
 text(greeting_1, s5, "Hoe heet jij?").
 next(greeting_1, s5, "true", s6).
 
 move(greeting_1, s6, say).
 text(greeting_1, s6, "Aangenaam %first_name%!").
+leds(greeting_1,  s6, reset).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          	Tutorial			   %%%
@@ -59,7 +61,6 @@ next(tutorial,  s5, "true",  s6).
 
 move(tutorial, s6, question).
 moveConfig(tutorial, s6, [type=quiz, context='color', inputModality=[speech=2], options=['groen'], correctAnswer=['groen']]).
-%leds(tutorial, s6, direct, ["FaceLeds"], ["groen"]).
 text(tutorial, s6, "Welke kleuren zijn mijn ogen nu?").
 next(tutorial, s6, 'correct', s6cor).
 next(tutorial, s6, 'incorrect', s6incor).
