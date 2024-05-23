@@ -15,6 +15,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%% Initial setup and introduction to the connection summary
+minidialog(connections_summary, [type=placeholder]).
 move(connections_summary, s1, say).
 text(connections_summary, s1, "We hebben het al gehad over zoveel leuke dingen in ons boek!").
 next(connections_summary, s1, "true", s2).
