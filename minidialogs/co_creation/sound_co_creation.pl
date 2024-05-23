@@ -52,31 +52,29 @@ audio(co_sound, sdownload5, option, 2).
 next(co_sound, sdownload5, "true", sdownload6).
 
 move(co_sound, sdownload6, question).
-moveConfig(co_sound, sdownload6, [type = input, context = "involvement_which_option_or_robot", options = ['eerste', 'tweede', 'hero'], defaultAnswer='eerste', fast=yes]).
+moveConfig(co_sound, sdownload6, [type = input, context = "involvement_which_option_or_robot", options = ['eerste', 'tweede', 'leo'], defaultAnswer='eerste', fast=yes]).
 text(co_sound, sdownload6, "Wil jij het eerste of tweede geluid, of zal ik kiezen?").
-next(co_sound, sdownload6, "success", sdownload7).
+next(co_sound, sdownload6, "eerste", sdownload7eerste).
+next(co_sound, sdownload6, "tweede", sdownload7tweede).
+next(co_sound, sdownload6, "ik", sdownload7robot).
+next(co_sound, sdownload6, "leo", sdownload7robot).
 next(co_sound, sdownload6, "fail", sdownload7f).
+
+move(co_sound, sdownload7eerste, say).
+text(co_sound,  sdownload7eerste, "eerste, goede keuze.").
+save_sound(co_sound, sdownload7eerste, 1).
+
+move(co_sound, sdownload7tweede, say).
+text(co_sound,  sdownload7tweede, "tweede, goede keuze.").
+save_sound(co_sound, sdownload7tweede, 2).
+
+move(co_sound, sdownload7robot, say).
+text(co_sound,  sdownload7robot, "Prima! De eerste vond ik het leukst. Dus die heb ik gekozen.").
+save_sound(co_sound, sdownload7robot, 1).
 
 move(co_sound, sdownload7f, say).
 text(co_sound,  sdownload7f, "Sorry, ik verstond je niet zo goed. Laten we voor de eerste keuze gaan.").
-next(co_sound,  sdownload7f, "true",  sdownload8robot).
-
-move(co_sound, sdownload7, branchingPoint, co_sound_sdownload6).
-next(co_sound, sdownload7, "eerste", sdownload8eerste).
-next(co_sound, sdownload7, "tweede", sdownload8tweede).
-next(co_sound, sdownload7, "hero", sdownload8robot).
-
-move(co_sound, sdownload8eerste, say).
-text(co_sound,  sdownload8eerste, "Het eerste, goede keuze.").
-save_sound(co_sound, sdownload8eerste, 1).
-
-move(co_sound, sdownload8tweede, say).
-text(co_sound,  sdownload8tweede, "Het tweede, goede keuze.").
-save_sound(co_sound, sdownload8tweede, 2).
-
-move(co_sound, sdownload8robot, say).
-text(co_sound,  sdownload8robot, "Prima! De eerste vond ik het leukst. Dus die heb ik gekozen.").
-save_sound(co_sound, sdownload8robot, 1).
+save_sound(co_sound, sdownload7f, 1).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Maken						   %%%

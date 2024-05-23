@@ -65,7 +65,7 @@ next(implementation_intention, s6df, 'true', s8).
 
 move(implementation_intention, s8, question).
 moveConfig(implementation_intention, s8, [type=yesno, context='answer_yesno']).
-text(implementation_intention,  s8, "Wil je er samen met mij een maken?").
+text(implementation_intention,  s8, "Wil je er samen met mij 1 maken?").
 next(implementation_intention, s8, 'answer_yes', s9y).
 next(implementation_intention, s8, 'answer_no', s9n).
 next(implementation_intention, s8, 'answer_dontknow', s9d).
@@ -260,7 +260,7 @@ next(implementation_intention, s30n_1, "success", s31).
 next(implementation_intention, s30n_1, "fail", s31).
 
 move(implementation_intention, s31, say).
-text(implementation_intention, s31, "Bizar! Dit kompas opent de deur naar een wereld vol avonturen en elke keer als je een bladzijde omslaat, begin je aan een nieuwe ontdekkingsreis.").
+text(implementation_intention, s31, "Bizar! Dit kompas opent de deur naar een wereld vol avonturen. En elke keer als je een bladzijde omslaat, begin je aan een nieuwe ontdekkingsreis.").
 next(implementation_intention, s31, "true", s32).
 
 move(implementation_intention, s32, say).
@@ -272,6 +272,6 @@ text(implementation_intention, s33, "Ik ben zo benieuwd naar alle verhalen die j
 next(implementation_intention, s33, "true", s34).
 
 move(implementation_intention, s34, say).
-text(implementation_intention, s34, "Veel plezier op je leesavonturen, stoere avonturier!").
+text(implementation_intention, s34, "Veel plezier op je leesavontuur, stoere avonturier!").
 
 
