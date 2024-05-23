@@ -162,7 +162,7 @@ text(book_preferences, s9, "Of juist iets magisch of avontuurlijks, zoals buiten
 next(book_preferences, s9, "true", s10).
 
 move(book_preferences, s10, question).
-moveConfig(book_preferences, s10, [type=input, context="book_subject", options=['schoolleven', 'vriendschap', 'geheimen','magie', 'dieren', 'verliefdheid'], maxAnswerTime=[speechinputfirst=8000, speechinputnoninitial=5000], umVariable=preferred_book_subject]).
+moveConfig(book_preferences, s10, [type=input, context="book_subject", options=['schoolleven', 'vriendschap', 'avontuur','magie', 'dieren', 'verliefdheid'], maxAnswerTime=[speechinputfirst=8000, speechinputnoninitial=5000], umVariable=preferred_book_subject]).
 text(book_preferences, s10, "Waar moet het verhaal over gaan?").
 next(book_preferences, s10, "success", s11).
 next(book_preferences, s10, "fail", s11).
@@ -396,7 +396,11 @@ next(book_preferences, s37, "true", s38).
 
 move(book_preferences, s38, say).
 text(book_preferences, s38, "Trouwens, sommige kinderen lezen liever boeken met feitjes in plaats van een verhaal.").
-next(book_preferences, s38, "true", s39).
+next(book_preferences, s38, "true", s38b).
+
+move(book_preferences, s38b, say).
+text(book_preferences, s38b, "Een boek met feitjes, bevat dan allemaal informatie en weetjes over 1 onderwerp.").
+next(book_preferences, s38b, "true", s39).
 
 move(book_preferences, s39, say).
 text(book_preferences, s39, "Ook fantastisch leuk natuurlijk.").

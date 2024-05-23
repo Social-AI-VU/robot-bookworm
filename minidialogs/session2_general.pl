@@ -75,7 +75,7 @@ text(interest_family,  s7y, "Leuk zeg. Ondanks dat ik soms een beetje jaloers be
 next(interest_family,  s7y, "true",  s8).
 
 move(interest_family, s7n, say).
-text(interest_family,  s7n, "Je mag er wel eetje van mij lenen hoor.").
+text(interest_family,  s7n, "Je mag er wel eetje van mij leenen hoor.").
 next(interest_family,  s7n, "true",  s8).
 
 move(interest_family, s7dn, say).

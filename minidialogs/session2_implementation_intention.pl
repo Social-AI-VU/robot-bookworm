@@ -131,11 +131,11 @@ text(implementation_intention,  s18, "Om het Leeskompas compleet te maken, gaan 
 next(implementation_intention, s18, 'true', s19).
 
 move(implementation_intention, s19, say).
-text(implementation_intention,  s19, "Ik heb de mijne ook meegenomen als voorbeeld.").
+text(implementation_intention,  s19, "Ik heb de mijne ook meegenomen als voorbeeld, in het boek wat ik nu aan het lezen ben.").
 next(implementation_intention, s19, 'true', s20).
 
 move(implementation_intention, s20, say).
-text(implementation_intention, s20, "Pak hem maar. Je mag even spieken hoe ik het heb gedaan als voorbeeld.").
+text(implementation_intention, s20, "Pak hem maar uit mijn boek. Je mag even spieken hoe ik het heb gedaan als voorbeeld.").
 next(implementation_intention, s20, 'true', s20a).
 
 move(implementation_intention, s20a, say).
@@ -260,7 +260,7 @@ next(implementation_intention, s30n_1, "success", s31).
 next(implementation_intention, s30n_1, "fail", s31).
 
 move(implementation_intention, s31, say).
-text(implementation_intention, s31, "Top! Dit kompas opent de deur naar een wereld vol avonturen en elke keer als je een bladzijde omslaat, begin je aan een nieuwe ontdekkingsreis.").
+text(implementation_intention, s31, "Bizar! Dit kompas opent de deur naar een wereld vol avonturen en elke keer als je een bladzijde omslaat, begin je aan een nieuwe ontdekkingsreis.").
 next(implementation_intention, s31, "true", s32).
 
 move(implementation_intention, s32, say).

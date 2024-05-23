@@ -26,11 +26,13 @@ next(greeting_1, s4, "true", s5).
 
 move(greeting_1, s5, say).
 moveConfig(greeting_1, s5, [waitTimer=5000]).
+leds(greeting_1, s5, direct, ["FaceLeds"], ["groen"]).
 text(greeting_1, s5, "Hoe heet jij?").
 next(greeting_1, s5, "true", s6).
 
 move(greeting_1, s6, say).
 text(greeting_1, s6, "Aangenaam %first_name%!").
+leds(greeting_1,  s6, reset).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          	Tutorial			   %%%
@@ -59,7 +61,6 @@ next(tutorial,  s5, "true",  s6).
 
 move(tutorial, s6, question).
 moveConfig(tutorial, s6, [type=quiz, context='color', inputModality=[speech=2], options=['groen'], correctAnswer=['groen']]).
-leds(tutorial, s6, direct, ["FaceLeds"], ["groen"]).
 text(tutorial, s6, "Welke kleuren zijn mijn ogen nu?").
 next(tutorial, s6, 'correct', s6cor).
 next(tutorial, s6, 'incorrect', s6incor).
@@ -302,6 +303,7 @@ moveConfig(interest_animals, s4ja, [type=input, context="integer", options=[1, '
 text(interest_animals, s4ja, "Hoeveel huisdieren heb je?").
 next(interest_animals, s4ja, 0, s3dontknow).
 next(interest_animals, s4ja, 1, s5een).
+next(interest_animals, s4ja, '1', s5een).
 next(interest_animals, s4ja, "_others", s5meer).
 next(interest_animals, s4ja, "fail", s3dontknow).
 
@@ -681,11 +683,12 @@ audio(secret_handshake_maken, s14, file, "resources/sounds/song_kungfu.wav").
 next(secret_handshake_maken, s14, "true", s15).
 
 move(secret_handshake_maken, s15, question).
-moveConfig(secret_handshake_maken, s15, [type=input, context="involvement_which_option_or_robot", options=['eerste', 'tweede', 'ik'], fast=yes, umVariable=keuze_liedje_handshake]).
+moveConfig(secret_handshake_maken, s15, [type=input, context="involvement_which_option_or_robot", options=['eerste', 'tweede', 'leo'], fast=yes, umVariable=keuze_liedje_handshake]).
 text(secret_handshake_maken, s15, "Vind je het eerste of tweede liedje leuker, of zal ik kiezen?").
 next(secret_handshake_maken, s15, "eerste", s16eerste1).
 next(secret_handshake_maken, s15, "tweede", s16tweede1).
 next(secret_handshake_maken, s15, "ik", s16robot1).
+next(secret_handshake_maken, s15, "leo", s16robot1).
 next(secret_handshake_maken, s15, "fail", s16fail1).
 
 move(secret_handshake_maken, s16eerste1, say).
