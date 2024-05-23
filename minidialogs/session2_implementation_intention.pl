@@ -49,7 +49,7 @@ next(implementation_intention, s7n, 'true', s8).
 
 move(implementation_intention, s4d, say).
 text(implementation_intention,  s4d, "Nee, snap ik!").
-next(implementation_intention, s4d, 'true', s5d).
+next(implementation_intention, s4d, 'true', s5df).
 
 move(implementation_intention, s4f, say).
 text(implementation_intention,  s4f, "Oh, oké.").
@@ -57,7 +57,7 @@ next(implementation_intention, s4f, 'true', s5df).
 
 move(implementation_intention, s5df, say).
 text(implementation_intention,  s5df, "Mijn truuk werkt bij mensen die hier moeite mee hebben.").
-next(implementation_intention, s5df, 'true', s6d).
+next(implementation_intention, s5df, 'true', s6df).
 
 move(implementation_intention, s6df, say).
 text(implementation_intention,  s6df, "Maar het helpt ook mensen die er juist geen moeite mee hebben.").
