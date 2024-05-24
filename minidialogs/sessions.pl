@@ -12,7 +12,7 @@ multiSessionDesign(bookworm_intervention, [bookworm_intervention_1, bookworm_int
 sessionDesign(bookworm_intervention_1, [general_wakeup, greeting_1, tutorial, interest_hobbies, backstory_bookworm, book_preferences, interest_sports, interest_animals, secret_handshake_maken, goodbye_1_intervention, general_rest]).
 sessionDesign(bookworm_intervention_2, [general_wakeup, greeting_2, [placeholder='generated_book_motivation'], co_reading, first_connections, interest_family, implementation_intention, [placeholder='generated_book_hook'], goodbye_2, general_rest]).
 sessionDesign(bookworm_intervention_3, [general_wakeup, greeting_3, transition_books, reading_progress, book_connections, [placeholder='generated_book_opinion'], [placeholder='generated_book_interest'], [placeholder='generated_book_humor'], reading_strategy_tips, general_rest]).
-sessionDesign(bookworm_intervention_4, [general_wakeup, greeting_4, discussion_favorites, discussion_humor, connections_summary, general_rest]).
+sessionDesign(bookworm_intervention_4, [general_wakeup, greeting_4, discussion_favorites, connections_summary, general_rest]).
 %
 % Control condition 
 multiSessionDesign(bookworm_control, [bookworm_control_1, bookworm_control_2, bookworm_control_3, bookworm_control_4]).
