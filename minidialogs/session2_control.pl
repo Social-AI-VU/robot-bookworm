@@ -117,7 +117,7 @@ text(implementation_intention_control,  s13a, "Kijk maar goed onder de blauwe st
 next(implementation_intention_control, s13a, 'true', s13).
 
 move(implementation_intention_control, s13, say).
-text(implementation_intention_control,  s13, "Voor je liggen 4 verschillende boekenleggers.").
+text(implementation_intention_control,  s13, "Voor je liggen 2 verschillende boekenleggers.").
 next(implementation_intention_control,  s13, "true",  s14).
 
 move(implementation_intention_control, s14, say).

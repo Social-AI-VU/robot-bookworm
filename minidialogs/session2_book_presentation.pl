@@ -239,7 +239,8 @@ next(co_reading,  s7ja, "true",  s8ja).
 move(co_reading, s8ja, say).
 text(co_reading,  s8ja, "En als je klaar bent kun je op mijn teen drukken onder het groene lampje.").
 moveConfig(co_reading, s8ja, [eventListener=['true'='RightBumperPressed']]).
-leds(co_reading, s8ja, direct, ["RightFootLeds"], ["green"]).
+%this adds "FaceLeds" and "green" to the two lists of the leds command that is already there.
+leds(co_reading, s8ja, direct, ["RightFootLeds", "FaceLeds"], ["green", "green"]). 
 next(co_reading,  s8ja, "true",  s9ja).
 
 move(co_reading, s9ja, say).
