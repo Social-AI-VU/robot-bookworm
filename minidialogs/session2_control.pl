@@ -120,7 +120,12 @@ move(implementation_intention_control, s14, say).
 text(implementation_intention_control,  s14, "Kijk maar even, kies diegene die je de mooiste vind, en druk op mijn teen als je gekozen hebt.").
 moveConfig(implementation_intention_control, s14, [eventListener=['true'='RightBumperPressed']]).
 leds(implementation_intention_control, s14, direct, ["RightFootLeds"], ["green"]).
-next(implementation_intention_control, s14, 'true', s16).
+next(implementation_intention_control, s14, 'true', s15).
+
+move(implementation_intention_control, s15, say).
+text(implementation_intention_control, s15, "Top! Nu begint het Leeskompas.").
+leds(implementation_intention_control, s15, reset).
+next(implementation_intention_control, s15, 'true', s16).
 
 move(implementation_intention_control, s16, say).
 text(implementation_intention_control,  s16, "Het Leeskompas helpt je om te plennen hoe laat, waar, en hoeveel paginaas je leest.").
@@ -145,6 +150,7 @@ next(implementation_intention_control,  s20, "true",  s21).
 
 move(implementation_intention_control, s21, say).
 text(implementation_intention_control,  s21, "Dan begint het Leeskompas.").
+anim(implementation_intention_control, s21, file, "resources/gestures/head_up.json").
 next(implementation_intention_control,  s21, "true",  s22).
 
 move(implementation_intention_control, s22, say).
