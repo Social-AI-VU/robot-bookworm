@@ -97,26 +97,32 @@ next(interest_family, s9y, 'success', s10y).
 next(interest_family, s9y, 'fail', s11).
 
 move(interest_family, s10y, say).
+moveConfig(interest_family, s10y, [noAnimation="true"]).
 text(interest_family,  s10y, "Wat leuk om te horen zeg. Laat ik ook een verhaal delen.").
 next(interest_family,  s10y, "true",  s11).
 
 move(interest_family, s9n, say).
+moveConfig(interest_family, s9n, [noAnimation="true"]).
 text(interest_family,  s9n, "Helemaal prima. Ik heb nog wel een grappig verhaal.").
 next(interest_family,  s9n, "true",  s11).
 
 move(interest_family, s11, say).
+moveConfig(interest_family, s11, [noAnimation="true"]).
 text(interest_family,  s11, "Ik heb met mijn familie eens mee gedaan aan een robot voetbal toernooi.").
 next(interest_family,  s11, "true",  s12).
 
 move(interest_family, s12, say).
+moveConfig(interest_family, s12, [noAnimation="true"]).
 text(interest_family,  s12, "Het was echt een zootje ongeregeld, met veel vallen en opstaan.").
 next(interest_family,  s12, "true",  s13).
 
 move(interest_family, s13, say).
+moveConfig(interest_family, s12, [noAnimation="true"]).
 text(interest_family,  s13, "Kijk maar eens op juw Tube, je kunt zoeken op WK robot voetbal.").
 next(interest_family,  s13, "true",  s14).
 
 move(interest_family, s14, say).
+moveConfig(interest_family, s14, [noAnimation="true"]).
 text(interest_family,  s14, "Dan valt er heel wat te lachen. We hadden zelf ook de grootste lol.").
 
 
