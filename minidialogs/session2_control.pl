@@ -109,12 +109,8 @@ text(implementation_intention_control,  s11, "Het heet zo omdat je er je leespla
 next(implementation_intention_control,  s11, "true",  s12).
 
 move(implementation_intention_control, s12, say).
-text(implementation_intention_control,  s12, "Jij gaat jouw Leeskompas maken met een boekenlegger.").
-next(implementation_intention_control,  s12, "true",  s13a).
-
-move(implementation_intention_control, s13a, say).
-text(implementation_intention_control,  s13a, "Kijk maar goed onder de blauwe standaard.").
-next(implementation_intention_control, s13a, 'true', s13).
+text(implementation_intention_control,  s12, "Kijk maar goed onder de blauwe standaard.").
+next(implementation_intention_control, s12, 'true', s13).
 
 move(implementation_intention_control, s13, say).
 text(implementation_intention_control,  s13, "Voor je liggen 2 verschillende boekenleggers.").
@@ -124,19 +120,15 @@ move(implementation_intention_control, s14, say).
 text(implementation_intention_control,  s14, "Kijk maar even, kies diegene die je de mooiste vind, en druk op mijn teen als je gekozen hebt.").
 moveConfig(implementation_intention_control, s14, [eventListener=['true'='RightBumperPressed']]).
 leds(implementation_intention_control, s14, direct, ["RightFootLeds"], ["green"]).
-next(implementation_intention_control, s14, 'true', s15).
-
-move(implementation_intention_control, s15, say).
-text(implementation_intention_control,  s15, "Pak ook een pen.").
-leds(implementation_intention_control, s15, reset).
-next(implementation_intention_control,  s15, "true",  s16).
+next(implementation_intention_control, s14, 'true', s16).
 
 move(implementation_intention_control, s16, say).
 text(implementation_intention_control,  s16, "Het Leeskompas helpt je om te plennen hoe laat, waar, en hoeveel paginaas je leest.").
+leds(implementation_intention_control, s16, reset).
 next(implementation_intention_control,  s16, "true",  s17).
 
 move(implementation_intention_control, s17, say).
-text(implementation_intention_control,  s17, "Om het Leeskompas compleet te maken, ga je deze vier regels invullen.").
+text(implementation_intention_control,  s17, "Om het Leeskompas compleet te maken, moet je deze vier regels invullen.").
 next(implementation_intention_control,  s17, "true",  s18).
 
 move(implementation_intention_control, s18, say).
@@ -148,7 +140,7 @@ text(implementation_intention_control,  s19, "Pak hem maar uit mijn boek. Je mag
 next(implementation_intention_control,  s19, "true",  s20).
 
 move(implementation_intention_control, s20, say).
-text(implementation_intention_control,  s20, "Als eerste vul je natuurlijk je eigen naam in.").
+text(implementation_intention_control,  s20, "Als eerste kun je eigen naam invullen.").
 next(implementation_intention_control,  s20, "true",  s21).
 
 move(implementation_intention_control, s21, say).
@@ -156,7 +148,7 @@ text(implementation_intention_control,  s21, "Dan begint het Leeskompas.").
 next(implementation_intention_control,  s21, "true",  s22).
 
 move(implementation_intention_control, s22, say).
-text(implementation_intention_control,  s22, "Eerst vul je in hoe laat je gaat lezen.").
+text(implementation_intention_control,  s22, "Het start met hoe je gaat lezen.").
 next(implementation_intention_control,  s22, "true",  s23).
 
 move(implementation_intention_control, s23, say).
