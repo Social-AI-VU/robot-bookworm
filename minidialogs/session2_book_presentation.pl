@@ -299,7 +299,7 @@ next(first_connections, s4f, "true", s5).
 
 move(first_connections, s5, question).
 moveConfig(first_connections, s5, [type=yesno, context='answer_yesno', inputModality=[speech=1], umVariable=reading_found_first_connection]).
-text(first_connections, s5, "In dit stuk, was er iets dat te maken heeft met jou, jouw hobbies, of iets dat je leuk vind?").
+text(first_connections, s5, "In dit stuk, was er iets dat voor je interessant is?").
 next(first_connections, s5, 'answer_yes', s6yes).
 next(first_connections, s5, 'answer_no', s6no).
 next(first_connections, s5, 'answer_dontknow', s6no).
