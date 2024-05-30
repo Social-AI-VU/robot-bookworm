@@ -65,14 +65,14 @@ next(implementation_intention, s6df, 'true', s8).
 
 move(implementation_intention, s8, question).
 moveConfig(implementation_intention, s8, [type=yesno, context='answer_yesno']).
-text(implementation_intention,  s8, "Wil je er samen met mij 1 maken?").
+text(implementation_intention,  s8, "Wil je ontdekken wat mijn geheime truuk is?").
 next(implementation_intention, s8, 'answer_yes', s9y).
 next(implementation_intention, s8, 'answer_no', s9n).
 next(implementation_intention, s8, 'answer_dontknow', s9d).
 next(implementation_intention, s8, 'fail', s9f).
 
 move(implementation_intention, s9y, say).
-text(implementation_intention,  s9y, "Leuk! Dan zal ik mijn geheime truuk uitleggen.").
+text(implementation_intention,  s9y, "Leuk! Ik ben blij dat ik het aan jou mag leren.").
 next(implementation_intention, s9y, 'true', s11).
 
 move(implementation_intention, s9n, say).
@@ -80,7 +80,7 @@ text(implementation_intention,  s9n, "Ah toe, laten we het toch proberen!").
 next(implementation_intention, s9n, 'true', s10n).
 
 move(implementation_intention, s10n, say).
-text(implementation_intention,  s10n, "Ik beloof dat het je zal helpen!").
+text(implementation_intention,  s10n, "Ik beloof dat het niet moeilijk is en nog leuk ook!").
 next(implementation_intention, s10n, 'true', s11).
 
 move(implementation_intention, s9d, say).
@@ -108,7 +108,7 @@ text(implementation_intention,  s14a, "Kijk maar goed onder de blauwe standaard.
 next(implementation_intention, s14a, 'true', s14).
 
 move(implementation_intention, s14, say).
-text(implementation_intention,  s14, "Daar liggen 4 verschillende boekenleggers.").
+text(implementation_intention,  s14, "Daar liggen 2 verschillende boekenleggers.").
 next(implementation_intention, s14, 'true', s15).
 
 move(implementation_intention, s15, say).
@@ -127,7 +127,7 @@ text(implementation_intention,  s17, "Het Leeskompas helpt je om te plennen hoe 
 next(implementation_intention, s17, 'true', s18).
 
 move(implementation_intention, s18, say).
-text(implementation_intention,  s18, "Om het Leeskompas compleet te maken, gaan we saamen deze vier regels invullen.").
+text(implementation_intention,  s18, "Om het Leeskompas compleet te maken, gaan we samen deze vier regels invullen.").
 next(implementation_intention, s18, 'true', s19).
 
 move(implementation_intention, s19, say).
