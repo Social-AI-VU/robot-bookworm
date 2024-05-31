@@ -366,15 +366,15 @@ next(lievelingseten_vervolg_pizza, s11pizza_wel_gemaakt1, "answer_dontknow", s11
 
 move(lievelingseten_vervolg_pizza, s11pizza_wel_gelukt1, say).
 text(lievelingseten_vervolg_pizza, s11pizza_wel_gelukt1, "Wat goed! Bij mij ging het een beetje mis.").
-next(lievelingseten_vervolg_pizza, s11pizza_wel_gelukt1, "true", s12).
+next(lievelingseten_vervolg_pizza, s11pizza_wel_gelukt1, "true", s14).
 
 move(lievelingseten_vervolg_pizza, s11pizza_niet_gelukt1, say).
 text(lievelingseten_vervolg_pizza, s11pizza_niet_gelukt1, "O jee! Nou, bij mij ging het ook niet helemaal goed!").
-next(lievelingseten_vervolg_pizza, s11pizza_niet_gelukt1, "true", s12).
+next(lievelingseten_vervolg_pizza, s11pizza_niet_gelukt1, "true", s14).
 
 move(lievelingseten_vervolg_pizza, s11pizza_eerste_fail1, say).
 text(lievelingseten_vervolg_pizza, s11pizza_eerste_fail1, "Bij mij ging het gisteren een beetje mis.").
-next(lievelingseten_vervolg_pizza, s11pizza_eerste_fail1, "true", s12).
+next(lievelingseten_vervolg_pizza, s11pizza_eerste_fail1, "true", s14).
 
 move(lievelingseten_vervolg_pizza, s11pizza_niet_gemaakt1, say).
 text(lievelingseten_vervolg_pizza, s11pizza_niet_gemaakt1, "Ik had het dus ook nog nooit gedaan!").
