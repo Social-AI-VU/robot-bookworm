@@ -7,7 +7,7 @@
 %%% 	          	Control	condition		   %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 move(algemene_leestip, s1, say).
-text(algemene_leestip,  s1, "Ik zou je vandaag graag een tip willen geven om het lezen van boeken nog leuker te maken. Let goed op, hier komt de tip").
+text(algemene_leestip,  s1, "Ik zou je vandaag graag een tip willen geven om het lezen van boek kun nog leuker te maken. Let goed op, hier komt de tip").
 next(algemene_leestip,  s1, "true", s2).
 
 move(algemene_leestip, s2, say).
@@ -17,12 +17,12 @@ next(algemene_leestip, s2, "true", s3).
 move(algemene_leestip, s3, say).
 text(algemene_leestip,  s3, "Ik hoop dat je er wat aan hebt.").
 
-book_general_reading_tips("Kies vooral boeken die je leuk lijken").
-book_general_reading_tips("Neem de tijd om te lezen en wees geduldig.").
-book_general_reading_tips("Laat je niet afleiden tijdens het lezen.").
-book_general_reading_tips("Maak een gewoonte van het lezen van boeken.").
-book_general_reading_tips("Laat je niet afschrikken door moeilijke woorden.").
-book_general_reading_tips("Blijf doorgaan met het lezen van boeken, ook al vind je het saai.").
+book_general_reading_tips("Kies vooral boeken die je leuk lijken \pau=300\ ").
+book_general_reading_tips("Neem de tijd om te lezen en wees geduldig. \pau=300\ ").
+book_general_reading_tips("Laat je niet afleiden tijdens het lezen. \pau=300\ ").
+book_general_reading_tips("Maak een gewoonte van het lezen van boeken. \pau=300\ ").
+book_general_reading_tips("Laat je niet afschrikken door moeilijke woorden. \pau=300\ ").
+book_general_reading_tips("Blijf doorgaan met het lezen van boeken, ook al vind je het saai. \pau=300\ ").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	            Intervention condition		   %%%
@@ -30,7 +30,7 @@ book_general_reading_tips("Blijf doorgaan met het lezen van boeken, ook al vind 
 
 %%%%%%%%%%%%%%%%%%%%%% Tip Diagnose %%%%%%%%%%%%%%%%%%%%%%%%%%
 move(gepersonaliseerde_leestip, s1, say).
-text(gepersonaliseerde_leestip,  s1, "Ik zou je vandaag graag een tip willen geven om het lezen van boeken nog leuker te maken.").
+text(gepersonaliseerde_leestip,  s1, "Ik zou je vandaag graag een tip willen geven om het lezen van boek kun nog leuker te maken.").
 next(gepersonaliseerde_leestip,  s1, "true",  s2).
 
 move(gepersonaliseerde_leestip, s2, say).
@@ -39,7 +39,7 @@ next(gepersonaliseerde_leestip,  s2, "true",  s3).
 
 move(gepersonaliseerde_leestip, s3, question).
 moveConfig(gepersonaliseerde_leestip, s3, [type=yesno, context='answer_yesno', umVariable=tip_check_concentration]).
-text(gepersonaliseerde_leestip, s3, "Heb je soms moeite om je te concreren bij het lezen?").
+text(gepersonaliseerde_leestip, s3, "Heb je soms moeite om je te concentreren bij het lezen?").
 next(gepersonaliseerde_leestip, s3, 'answer_yes', s4concentration).
 next(gepersonaliseerde_leestip, s3, 'answer_no', s4n).
 next(gepersonaliseerde_leestip, s3, 'answer_dontknow', s4dn).
@@ -133,7 +133,7 @@ text(gepersonaliseerde_leestip, s11con_doorlezen, "Begin gewoon eens met een kle
 next(gepersonaliseerde_leestip, s11con_doorlezen, "true",  s12con_doorlezen).
 
 move(gepersonaliseerde_leestip, s12con_doorlezen, say).
-text(gepersonaliseerde_leestip, s12con_doorlezen, "Als dat goed gaat kun je steeds iets langer gaan lezen.").
+text(gepersonaliseerde_leestip, s12con_doorlezen, "Als dat goed gaat kun je steeds iets langer gaan lezen. \pau=400\ ").
 next(gepersonaliseerde_leestip, s12con_doorlezen, "true",  s13).
 
 move(gepersonaliseerde_leestip, s11con_afgeleid, say).
@@ -141,7 +141,7 @@ text(gepersonaliseerde_leestip, s11con_afgeleid, "Ga op een rustige plek zitten 
 next(gepersonaliseerde_leestip, s11con_afgeleid, "true",  s12con_afgeleid).
 
 move(gepersonaliseerde_leestip, s12con_afgeleid, say).
-text(gepersonaliseerde_leestip, s12con_afgeleid, "Als je vaak afgeleid wordt door je telefoon of tablet, zet deze dan op stil en leg hem in een andere ruimte neer.").
+text(gepersonaliseerde_leestip, s12con_afgeleid, "Als je vaak afgeleid wordt door je telefoon of tè blèet, zet deze dan op stil en leg hem in een andere ruimte neer. \pau=400\ ").
 next(gepersonaliseerde_leestip, s12con_afgeleid, "true",  s13).
 
 move(gepersonaliseerde_leestip, s11con_moe, say).
@@ -149,7 +149,7 @@ text(gepersonaliseerde_leestip, s11con_moe, "Als je moe begint te worden tijdens
 next(gepersonaliseerde_leestip, s11con_moe, "true",  s12con_moe).
 
 move(gepersonaliseerde_leestip, s12con_moe, say).
-text(gepersonaliseerde_leestip, s12con_moe, "Je zult merken dat dit wonderen doet!").
+text(gepersonaliseerde_leestip, s12con_moe, "Je zult merken dat dit wonderen doet! \pau=400\ ").
 next(gepersonaliseerde_leestip, s12con_moe, "true",  s13).
 
 %%% Moeilijke woorden %%%
@@ -196,7 +196,7 @@ text(gepersonaliseerde_leestip, s12words_betekenis, "Wanneer je een woord tegenk
 next(gepersonaliseerde_leestip, s12words_betekenis, "true",  s13words_betekenis).
 
 move(gepersonaliseerde_leestip, s13words_betekenis, say).
-text(gepersonaliseerde_leestip, s13words_betekenis, "Door goed te kijken naar de rest van de zin of alinea, kun je vaak ontdekken wat het woord betekent!").
+text(gepersonaliseerde_leestip, s13words_betekenis, "Door goed te kijken naar de rest van de zinnen, kun je vaak ontdekken wat het woord betekent! \pau=400\ ").
 next(gepersonaliseerde_leestip, s13words_betekenis, "true",  s14words_betekenis).
 
 move(gepersonaliseerde_leestip, s14words_betekenis, say).
@@ -204,7 +204,7 @@ text(gepersonaliseerde_leestip, s14words_betekenis, "En vergeet vooral niet dat 
 next(gepersonaliseerde_leestip, s14words_betekenis, "true",  s15words_betekenis).
 
 move(gepersonaliseerde_leestip, s15words_betekenis, say).
-text(gepersonaliseerde_leestip, s15words_betekenis, "Hoe meer je leest, hoe meer woorden je leert!").
+text(gepersonaliseerde_leestip, s15words_betekenis, "Hoe meer je leest, hoe meer woorden je leert! \pau=400\ ").
 next(gepersonaliseerde_leestip, s15words_betekenis, "true",  s13).
 
 %Lange woorden
@@ -213,7 +213,7 @@ text(gepersonaliseerde_leestip, s12words_lange, "Als een woord erg lang of ingew
 next(gepersonaliseerde_leestip, s12words_lange, "true",  s13words_lange).
 
 move(gepersonaliseerde_leestip, s13words_lange, say).
-text(gepersonaliseerde_leestip, s13words_lange, "Het begrijpen van deze kleinere delen kan je soms helpen het hele woord te begrijpen.").
+text(gepersonaliseerde_leestip, s13words_lange, "Het begrijpen van deze kleinere delen kan je soms helpen het hele woord te begrijpen. \pau=400\ ").
 next(gepersonaliseerde_leestip, s13words_lange, "true",  s14words_lange).
 
 move(gepersonaliseerde_leestip, s14words_lange, say).
@@ -221,7 +221,7 @@ text(gepersonaliseerde_leestip, s14words_lange, "En vergeet vooral niet dat het 
 next(gepersonaliseerde_leestip, s14words_lange, "true",  s15words_lange).
 
 move(gepersonaliseerde_leestip, s15words_lange, say).
-text(gepersonaliseerde_leestip, s15words_lange, "Hoe meer je leest, hoe beter je erin wordt!").
+text(gepersonaliseerde_leestip, s15words_lange, "Hoe meer je leest, hoe beter je erin wordt! \pau=400\ ").
 next(gepersonaliseerde_leestip, s15words_lange, "true",  s13).
 
 % Hulp vragen
@@ -230,7 +230,7 @@ text(gepersonaliseerde_leestip, s12words_hulp, "Als je het niet fijn vindt om hu
 next(gepersonaliseerde_leestip, s12words_hulp, "true",  s13words_hulp).
 
 move(gepersonaliseerde_leestip, s13words_hulp, say).
-text(gepersonaliseerde_leestip, s13words_hulp, "Maar mocht dat niet lukken dan hoef je echt niet bang te zijn om toch hulp te zoeken!").
+text(gepersonaliseerde_leestip, s13words_hulp, "Maar mocht dat niet lukken dan hoef je echt niet bang te zijn om toch hulp te zoeken! \pau=400\ ").
 next(gepersonaliseerde_leestip, s13words_hulp, "true",  s14words_hulp).
 
 move(gepersonaliseerde_leestip, s14words_hulp, say).
@@ -238,7 +238,7 @@ text(gepersonaliseerde_leestip, s14words_hulp, "Iedereen komt wel eens woorden t
 next(gepersonaliseerde_leestip, s14words_hulp, "true",  s15words_hulp).
 
 move(gepersonaliseerde_leestip, s15words_hulp, say).
-text(gepersonaliseerde_leestip, s15words_hulp, "Vraag bijvoorbeeld hulp aan de juf of meester, je ouders of zelfs een vriend of vriendin, ik weet zeker dat zij je willen helpen!").
+text(gepersonaliseerde_leestip, s15words_hulp, "Vraag bijvoorbeeld hulp aan de juf of meester, je ouders of zelfs een vriend of vriendin, ik weet zeker dat zij je willen helpen! \pau=400\ ").
 next(gepersonaliseerde_leestip, s15words_hulp, "true",  s13).
 
 
@@ -256,11 +256,11 @@ next(gepersonaliseerde_leestip,  s9saai, "true",  s10saai).
 
 move(gepersonaliseerde_leestip, s10saai, say).
 text(gepersonaliseerde_leestip,  s10saai, "Probeer tijdens het lezen de scènes en personages in je gedachten voor te stellen, het verhaal zal dan een stuk echter en spannender aanvoelen!").
-next(gepersonaliseerde_leestip,  s10saai, "true",  s11friend).
+next(gepersonaliseerde_leestip,  s10saai, "true",  s11saai).
 
-move(gepersonaliseerde_leestip, s11friend, say).
-text(gepersonaliseerde_leestip,  s11friend, "Laat je fantasie de vrije loop!").
-next(gepersonaliseerde_leestip,  s11friend, "true",  s13).
+move(gepersonaliseerde_leestip, s11saai, say).
+text(gepersonaliseerde_leestip,  s11saai, "Laat je fantasie de vrije loop! \pau=400\ ").
+next(gepersonaliseerde_leestip,  s11saai, "true",  s13).
 
 
 %%% Fallback: leesvriend %%%
@@ -276,11 +276,11 @@ leds(gepersonaliseerde_leestip, s10friend, reset).
 next(gepersonaliseerde_leestip,  s10friend, "true",  s11friend).
 
 move(gepersonaliseerde_leestip, s11friend, say).
-text(gepersonaliseerde_leestip,  s11friend, "Zoek een leesmaatje. Vraag een van je vriendjes, vriendinnetjes of een familielid om hetzelfde boek te lezen als jij, zodat je er samen over kunt praten.").
+text(gepersonaliseerde_leestip,  s11friend, "Zoek een leesmaatje. Vraag een van je vriendjes, vriendinnetjes of een familielid om hetzelfde boek te lezen als jij, zodat je er sámen over kunt praten.").
 next(gepersonaliseerde_leestip,  s11friend, "true",  s12friend).
 
 move(gepersonaliseerde_leestip, s12friend, say).
-text(gepersonaliseerde_leestip,  s12friend, "Het is alsof je je eigen boekenclubje hebt.").
+text(gepersonaliseerde_leestip,  s12friend, "Het is alsof je je eigen boekenclubje hebt. \pau=400\ ").
 next(gepersonaliseerde_leestip,  s12friend, "true",  s13).
 
 % Afronding

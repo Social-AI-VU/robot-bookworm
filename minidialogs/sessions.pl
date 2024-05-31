@@ -32,4 +32,4 @@ multiSessionDesign(test_placeholder, [test_placeholder]).
 sessionDesign(test_placeholder, [general_wakeup,  [placeholder='generated_book_motivation'], [placeholder='generated_book_hook'], general_rest]).
 
 multiSessionDesign(test, [feature_test, feature_test, feature_test, feature_test]).
-sessionDesign(feature_test, [general_wakeup, book_presentation_control, general_rest]).
+sessionDesign(feature_test, [general_wakeup, gepersonaliseerde_leestip, general_rest]).
