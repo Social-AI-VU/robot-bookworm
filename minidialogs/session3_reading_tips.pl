@@ -7,15 +7,23 @@
 %%% 	          	Control	condition		   %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 move(algemene_leestip, s1, say).
-text(algemene_leestip,  s1, "Ik zou je vandaag graag een tip willen geven om het lezen van boek kun nog leuker te maken. Let goed op, hier komt de tip").
+text(algemene_leestip,  s1, "We zijn weer bijna klaar.").
 next(algemene_leestip,  s1, "true", s2).
 
 move(algemene_leestip, s2, say).
-text_generator(algemene_leestip, s2, book_general_reading_tips).
-next(algemene_leestip, s2, "true", s3).
+text(algemene_leestip,  s2, "Maar voor je gaat zou ik je graag een tip willen geven, om het lezen van boek kun nog leuker te maken. ").
+next(algemene_leestip,  s2, "true", s3).
 
 move(algemene_leestip, s3, say).
-text(algemene_leestip,  s3, "Ik hoop dat je er wat aan hebt.").
+text(algemene_leestip,  s3, "Let goed op, hier komt de tip").
+next(algemene_leestip,  s3, "true", s4).
+
+move(algemene_leestip, s4, say).
+text_generator(algemene_leestip, s4, book_general_reading_tips).
+next(algemene_leestip, s4, "true", s5).
+
+move(algemene_leestip, s5, say).
+text(algemene_leestip,  s5, "Ik hoop dat je er wat aan hebt.").
 
 book_general_reading_tips("Kies vooral boeken die je leuk lijken \pau=300\ ").
 book_general_reading_tips("Neem de tijd om te lezen en wees geduldig. \pau=300\ ").

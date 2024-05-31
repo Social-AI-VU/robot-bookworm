@@ -18,7 +18,7 @@ sessionDesign(bookworm_intervention_4, [general_wakeup, greeting_4, [placeholder
 multiSessionDesign(bookworm_control, [bookworm_control_1, bookworm_control_2, bookworm_control_3, bookworm_control_4]).
 sessionDesign(bookworm_control_1, [general_wakeup, greeting_1, tutorial, interest_hobbies, robot_kan_dromen, droom_op_bestelling, interest_sports, interest_animals, interest_movies, secret_handshake_maken, goodbye_1_control, general_rest]).
 sessionDesign(bookworm_control_2, [general_wakeup, greeting_2, book_presentation_control, autonome_droom, interest_family, implementation_intention_control, lievelingseten, goodbye_2, general_rest]).
-sessionDesign(bookworm_control_3, [general_wakeup, greeting_3, book_discussion_intro, algemene_leestip, goodbye_3, general_rest]).
+sessionDesign(bookworm_control_3, [general_wakeup, greeting_3, book_discussion_intro, [topic=eten], dromen_achtbaan, youtubefilmpjes, algemene_leestip, goodbye_3, general_rest]).
 sessionDesign(bookworm_control_4, [general_wakeup, general_rest]).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -32,4 +32,4 @@ multiSessionDesign(test_placeholder, [test_placeholder]).
 sessionDesign(test_placeholder, [general_wakeup,  [placeholder='generated_book_motivation'], [placeholder='generated_book_hook'], general_rest]).
 
 multiSessionDesign(test, [feature_test, feature_test, feature_test, feature_test]).
-sessionDesign(feature_test, [general_wakeup, gepersonaliseerde_leestip, general_rest]).
+sessionDesign(feature_test, [general_wakeup, youtubefilmpjes, general_rest]).
