@@ -35,7 +35,7 @@ next(book_discussion_intro, s1, "true", s2).
 
 move(book_discussion_intro, s2, question).
 moveConfig(book_discussion_intro, s2, [type=yesno, context='answer_yesno']).
-text(book_discussion_intro, s2, "Heb je hem nog steeds in je boek zitten?").
+text(book_discussion_intro, s2, "Heb je het nog steeds in je boek zitten?").
 next(book_discussion_intro, s2, 'answer_yes', s3y).
 next(book_discussion_intro, s2, 'answer_no', s3n).
 next(book_discussion_intro, s2, 'answer_dontknow', s3n).
@@ -70,7 +70,7 @@ text(book_discussion_intro, s8, "Laten we het maar over het boek hebben, voordat
 next(book_discussion_intro, s8, "true", s9).
 
 move(book_discussion_intro, s9, say).
-text(book_discussion_intro, s9, "Ik ben echt benieuwd naar jouw leeservaaring!").
+text(book_discussion_intro, s9, "Ik ben echt benieuwd naar jouw lees ervaaring!").
 next(book_discussion_intro, s9, "true", s10).
 
 move(book_discussion_intro, s10, question).
@@ -84,7 +84,7 @@ text(book_discussion_intro, s11, "Bedankt voor het delen! Dat is heel nuttig om 
 
  
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% 	          	Greeting			   %%%
+%%% 	          	Goodbye       			   %%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 minidialog(goodbye_3, [type=functional, function=greeting]).
 move(goodbye_3, s1, say).
