@@ -178,7 +178,7 @@ next(book_presentation,  s19yes, "true",  s20yes).
 
 move(book_presentation, s20yes, question).
 moveConfig(book_presentation, s20yes, [type=yesno, context='answer_yesno', umVariable=assigned_book_already_read]).
-text(book_presentation,  s20yes, "Heb jij het boek toevallig al een keer gelezen?").
+text(book_presentation, s20yes, "Heb jij het boek toevallig al een keer gelezen?").
 next(book_presentation, s20yes, "answer_yes", s21readyes).
 next(book_presentation, s20yes, "answer_no", s21readno).
 next(book_presentation, s20yes, "answer_dontknow", s22readno).
@@ -196,7 +196,7 @@ text(book_presentation,  s21readno, "Dat komt goed uit!").
 next(book_presentation, s21readno, "true", s22readno).
 
 move(book_presentation, s22readno, say).
-text(book_presentation,  s22readno, "Ik ben erg benieuwd of je het leuk vindt!").
+text(book_presentation, s22readno, "Ik ben erg benieuwd of je het leuk vindt!").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          	Co-reading			   %%%

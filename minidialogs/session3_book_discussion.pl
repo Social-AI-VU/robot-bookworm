@@ -262,7 +262,7 @@ next(book_discussion_humor,  s8, "true",  s8a).
 
 move(book_discussion_humor, s8a, say).
 text(book_discussion_humor, s8a, "Bizar!").
-leds(book_discussion_interest, s8a, reset).
+leds(book_discussion_humor, s8a, reset).
 next(book_discussion_humor, s8a, "true", s9).
 
 move(book_discussion_humor, s9, say).
