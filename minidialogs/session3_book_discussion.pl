@@ -22,7 +22,7 @@ next(book_discussion_connections, s2y, "true", s3y).
 
 move(book_discussion_connections, s3y, question).
 moveConfig(book_discussion_connections, s3y, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(book_discussion_connections, s3y, "Wat maakt dat speciaal?").
+text(book_discussion_connections, s3y, "Wat vond je vooral interessant of leuk?").
 next(book_discussion_connections, s3y, "success", s6).
 next(book_discussion_connections, s3y, "fail", s6).
 
@@ -91,8 +91,16 @@ next(book_discussion_opinion, s6y, "success", s7y).
 next(book_discussion_opinion, s6y, "fail", s7y).
 
 move(book_discussion_opinion, s7y, say).
-text(book_discussion_opinion, s7y, "Bizar!").
-next(book_discussion_opinion, s7y, "true", s8y).
+text(book_discussion_opinion, s7y, "Neem je tijd als je wilt nadenken. Ik luister aandachtig. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
+moveConfig(book_discussion_opinion, s7y, [eventListener=['true'='RightBumperPressed']]).
+%this adds "FaceLeds" and "green" to the two lists of the leds command that is already there.
+leds(book_discussion_opinion, s7y, direct, ["RightFootLeds", "FaceLeds"], ["green", "green"]).
+next(book_discussion_opinion,  s7y, "true",  s7y1).
+
+move(book_discussion_opinion, s7y1, say).
+text(book_discussion_opinion, s7y1, "Bizar!").
+leds(book_discussion_opinion, s7y1, reset).
+next(book_discussion_opinion, s7y1, "true", s8y).
 
 move(book_discussion_opinion, s8y, question).
 moveConfig(book_discussion_opinion, s8y, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_opinion]).
@@ -129,8 +137,16 @@ next(book_discussion_opinion, s6n, "success", s7n).
 next(book_discussion_opinion, s6n, "fail", s7n).
 
 move(book_discussion_opinion, s7n, say).
-text(book_discussion_opinion, s7n, "Ik snap wat je bedoelt.").
-next(book_discussion_opinion, s7n, "true", s8n).
+text(book_discussion_opinion, s7n, "Neem je tijd als je wilt nadenken. Ik luister aandachtig. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
+moveConfig(book_discussion_opinion, s7n, [eventListener=['true'='RightBumperPressed']]).
+%this adds "FaceLeds" and "green" to the two lists of the leds command that is already there.
+leds(book_discussion_opinion, s7n, direct, ["RightFootLeds", "FaceLeds"], ["green", "green"]).
+next(book_discussion_opinion,  s7n, "true",  s7n_2).
+
+move(book_discussion_opinion, s7n_2, say).
+text(book_discussion_opinion, s7n_2, "Ik snap wat je bedoelt.").
+leds(book_discussion_opinion, s7n_2, reset).
+next(book_discussion_opinion, s7n_2, "true", s8n).
 
 move(book_discussion_opinion, s8n, say).
 text(book_discussion_opinion, s8n, "Nu ikke").
@@ -156,11 +172,19 @@ next(book_discussion_interest, s1, "true", s2).
 move(book_discussion_interest, s2, question).
 moveConfig(book_discussion_interest, s2, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_discussion_interest]).
 placeholder_text(book_discussion_interest, s2, llm_interest_question).
-next(book_discussion_interest, s2, "success", s3).
+next(book_discussion_interest, s2, "success", s2a).
 next(book_discussion_interest, s2, "fail", s3f).
+
+move(book_discussion_interest, s2a, say).
+text(book_discussion_interest, s2a, "Neem je tijd als je wilt nadenken. Ik luister aandachtig. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
+moveConfig(book_discussion_interest, s2a, [eventListener=['true'='RightBumperPressed']]).
+%this adds "FaceLeds" and "green" to the two lists of the leds command that is already there.
+leds(book_discussion_interest, s2a, direct, ["RightFootLeds", "FaceLeds"], ["green", "green"]).
+next(book_discussion_interest,  s2a, "true",  s3).
 
 move(book_discussion_interest, s3, say).
 text(book_discussion_interest, s3, "Wat goed om te weten joh.").
+leds(book_discussion_interest, s3, reset).
 next(book_discussion_interest, s3, "true", s4).
 
 move(book_discussion_interest, s3f, say).
@@ -178,8 +202,16 @@ next(book_discussion_interest, s5, "success", s6).
 next(book_discussion_interest, s5, "fail", s6).
 
 move(book_discussion_interest, s6, say).
-text(book_discussion_interest, s6, "Bizar!").
-next(book_discussion_interest, s6, "true", s7).
+text(book_discussion_interest, s6, "Neem je tijd als je wilt nadenken. Ik luister aandachtig. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
+moveConfig(book_discussion_interest, s6, [eventListener=['true'='RightBumperPressed']]).
+%this adds "FaceLeds" and "green" to the two lists of the leds command that is already there.
+leds(book_discussion_interest, s6, direct, ["RightFootLeds", "FaceLeds"], ["green", "green"]).
+next(book_discussion_interest,  s6, "true",  s6a).
+
+move(book_discussion_interest, s6a, say).
+text(book_discussion_interest, s6a, "Bizar!").
+leds(book_discussion_interest, s6a, reset).
+next(book_discussion_interest, s6a, "true", s7).
 
 move(book_discussion_interest, s7, say).
 placeholder_text(book_discussion_interest, s7, llm_content_question_1_follow_up).
@@ -222,8 +254,16 @@ next(book_discussion_humor, s7, "success", s8).
 next(book_discussion_humor, s7, "fail", s8).
 
 move(book_discussion_humor, s8, say).
-text(book_discussion_humor, s8, "Bizar!").
-next(book_discussion_humor, s8, "true", s9).
+text(book_discussion_humor, s8, "Neem je tijd als je wilt nadenken. Ik luister aandachtig. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
+moveConfig(book_discussion_humor, s8, [eventListener=['true'='RightBumperPressed']]).
+%this adds "FaceLeds" and "green" to the two lists of the leds command that is already there.
+leds(book_discussion_humor, s8, direct, ["RightFootLeds", "FaceLeds"], ["green", "green"]).
+next(book_discussion_humor,  s8, "true",  s8a).
+
+move(book_discussion_humor, s8a, say).
+text(book_discussion_humor, s8a, "Bizar!").
+leds(book_discussion_interest, s8a, reset).
+next(book_discussion_humor, s8a, "true", s9).
 
 move(book_discussion_humor, s9, say).
 placeholder_text(book_discussion_humor, s9, llm_content_question_2_follow_up). 
