@@ -9,7 +9,6 @@ move(discussion_favorites, s1, say).
 text(discussion_favorites,  s1, "Last session for conclusion.").
 next(discussion_favorites,  s1, "true",  s2).
 
-%TODO: lead the dialog in different ways based on fiction vs non_fiction
 move(discussion_favorites, s2, continuator).
 next(discussion_favorites, s2, [[umVariable=assigned_book_type , filter=green, values=["fiction"]]], s2fiction). % filter=green means match. filter=red means anything but
 next(discussion_favorites, s2, [[umVariable=assigned_book_type, filter=green, values=["non_fiction"]]], s2nonfiction).
@@ -105,38 +104,16 @@ next(discussion_favorites, s8fiction_yes, "true", s8fiction_tell_joke).
 
 move(discussion_favorites, s7fiction_no, say).
 text(discussion_favorites, s7fiction_no, "Dat geeft niet. Mag ik je vertellen wat ik grappig vond?").
-next(discussion_favorites, s7fiction_no, "true", s8fiction_tell_joke).
+next(discussion_favorites, s7fiction_no, "true", s8fiction_joke_transition).
 
-move(discussion_favorites, s8fiction_tell_joke, say).
-text(discussion_favorites, s8fiction_tell_joke, "Ik wil ook delen wat ik grappig vond.").
-next(discussion_favorites, s8fiction_tell_joke, "true", s8fiction_tell_joke_2).
-
-move(discussion_favorites, s8fiction_tell_joke_2, say).
-moveConfig(discussion_favorites, s8fiction_tell_joke_2, [type=openend, context='answer_open', inputModality=[speech=1]]).
-placeholder_text(discussion_favorites, s8fics8fiction_tell_joke_2tion_joke, llm_joke_question).
-next(discussion_favorites, s8fiction_tell_joke_2, "success", s8fiction_tell_joke_3).
-next(discussion_favorites, s8fiction_tell_joke_2, "fail", s8fiction_tell_joke_3).
-
-move(discussion_favorites, s8fiction_tell_joke_3, say).
-placeholder_text(discussion_favorites, s8fiction_tell_joke_3, llm_joke_punchline).
-next(discussion_favorites, s8fiction_tell_joke_3, "true", s8fiction_joke_react).
-
-move(discussion_favorites, s8fiction_joke_react, question).
-moveConfig(discussion_favorites, s8fiction_joke_react, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s8fiction_joke_react, "Grappig toch? Wat vond je ervan?").
-next(discussion_favorites, s8fiction_joke_react, "success", s8fiction_joke_end).
-next(discussion_favorites, s8fiction_joke_react, "fail", s8fiction_joke_end).
-
-move(discussion_favorites, s8fiction_joke_end, say).
-text(discussion_favorites, s8fiction_joke_end, "Humor brengt zoveel vreugde, nietwaar? Het maakt verhalen levendiger en onvergetelijker.").
-next(discussion_favorites, s8fiction_joke_end, "true", s8).
+% Transition to humor
+move(discussion_favorites, s8fiction_joke_transition, say).
+text(discussion_favorites, s8fiction_joke_transition, "Ik wil ook delen wat ik grappig vond.").
+next(discussion_favorites, s8fiction_joke_transition, "true", tell_joke).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%    Non Fiction          %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% TODO: add follow-ups etc
-
 % Asking about the most interesting learning
 move(discussion_favorites, s2nonfiction, question).
 moveConfig(discussion_favorites, s2nonfiction, [type=openend, context='answer_open', inputModality=[speech=1]]).
@@ -201,43 +178,66 @@ text(discussion_favorites, s7nonfiction_discuss, "Kun je delen wat dat precies w
 next(discussion_favorites, s7nonfiction_discuss, "success", s7nonfiction_discuss_conclude).
 next(discussion_favorites, s7nonfiction_discuss, "fail", s7nonfiction_discuss_conclude).
 
-
 % Response to the child's sharing about a surprising element or question
 move(discussion_favorites, s7nonfiction_discuss_conclude, say).
 text(discussion_favorites, s7nonfiction_discuss_conclude, "Wow, dat is echt een scherpe opmerking! Het is altijd spannend om zulke verrassingen in een boek te ontdekken!").
-next(discussion_favorites, s7nonfiction_discuss_conclude, "true", s8).
+next(discussion_favorites, s7nonfiction_discuss_conclude, "true", s8nonfiction_joke_transition).
 
 % Response for no significant surprise or new questions
 move(discussion_favorites, s6nonfiction_no, say).
 text(discussion_favorites, s6nonfiction_no, "Dat is ook prima! Soms biedt een boek gewoon interessante informatie zonder ons te verrassen. Het belangrijkste is dat je er iets van hebt kunnen leren.").
-next(discussion_favorites, s6nonfiction_no, "true", s8).
+next(discussion_favorites, s6nonfiction_no, "true", s8nonfiction_joke_transition).
 
-% TODO: add non-fiction LLM humor
+% Transition to humor
+move(discussion_favorites, s8nonfiction_joke_transition, say).
+text(discussion_favorites, s8nonfiction_joke_transition, "Weet je, ik ben soms zo serieus dat ik mijn eigen lach verstop waar ik het niet kan vinden!").
+next(discussion_favorites, s8nonfiction_joke_transition, "true", s8nonfiction_joke_transition).
 
+move(discussion_favorites, s8nonfiction_joke_transition, say).
+text(discussion_favorites, s8nonfiction_joke_transition, "Nu we het toch over leren hebben, ink ben klaar voor iets luchtigs. Hier komt een grapje!").
+next(discussion_favorites, s8nonfiction_joke_transition, "true", tell_joke).
 
 %%%%%%%%%%%              Both          %%%%%%%%%%%%%%%%%%%%%%%%%%
+% Humor
+move(discussion_favorites, tell_joke, say).
+moveConfig(discussion_favorites, tell_joke, [type=openend, context='answer_open', inputModality=[speech=1]]).
+placeholder_text(discussion_favorites, tell_joke, llm_joke_question).
+next(discussion_favorites, tell_joke, "success", tell_joke_3).
+next(discussion_favorites, tell_joke, "fail", tell_joke_3).
 
-% TODO add follow-ups etc
+move(discussion_favorites, tell_joke_3, say).
+placeholder_text(discussion_favorites, tell_joke_3, llm_joke_punchline).
+next(discussion_favorites, tell_joke_3, "true", joke_react).
 
-move(discussion_favorites, s8, question).
-moveConfig(discussion_favorites, s8, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s8, "Eigelijk, wat denk je dat je over een jaar of zo van dit boek zult herinneren?").
-next(discussion_favorites, s8, "success", s9).
-next(discussion_favorites, s8, "fail", s9).
+move(discussion_favorites, joke_react, question).
+moveConfig(discussion_favorites, joke_react, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(discussion_favorites, joke_react, "Grappig toch? Wat vond je ervan?").
+next(discussion_favorites, joke_react, "success", joke_end).
+next(discussion_favorites, joke_react, "fail", joke_end).
 
-move(discussion_favorites, s9, question).
-moveConfig(discussion_favorites, s9, [type=openend, context='answer_open', inputModality=[speech=1]]).
-text(discussion_favorites, s9, "Waarom is dit zo bijzonder herinneringswaardig?").
-next(discussion_favorites, s9, "success", s10).
-next(discussion_favorites, s9, "fail", s10).
+move(discussion_favorites, joke_end, say).
+text(discussion_favorites, joke_end, "Humor brengt zoveel vreugde, nietwaar? Het maakt verhalen levendiger en onvergetelijker.").
+next(discussion_favorites, joke_end, "true", s_favorite_insight).
 
-move(discussion_favorites, s10, say).
-text(discussion_favorites, s10, "Bizar").
-next(discussion_favorites, s10, "true", s11).
+% Memorable moment
+move(discussion_favorites, s_favorite_insight, question).
+moveConfig(discussion_favorites, s_favorite_insight, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(discussion_favorites, s_favorite_insight, "Eigelijk, wat denk je dat je over een jaar of zo van dit boek zult herinneren?").
+next(discussion_favorites, s_favorite_insight, "success", s2_favorite_insight).
+next(discussion_favorites, s_favorite_insight, "fail", s2_favorite_insight).
 
-move(discussion_favorites, s11, say).
-placeholder_text(discussion_favorites, s11, llm_favorite_insight).
+move(discussion_favorites, s2_favorite_insight, question).
+moveConfig(discussion_favorites, s2_favorite_insight, [type=openend, context='answer_open', inputModality=[speech=1]]).
+text(discussion_favorites, s2_favorite_insight, "Waarom is dit zo bijzonder herinneringswaardig?").
+next(discussion_favorites, s2_favorite_insight, "success", s3_favorite_insight).
+next(discussion_favorites, s2_favorite_insight, "fail", s3_favorite_insight).
 
+move(discussion_favorites, s3_favorite_insight, say).
+text(discussion_favorites, s3_favorite_insight, "Bizar").
+next(discussion_favorites, s3_favorite_insight, "true", robots_favorite_insight).
+
+move(discussion_favorites, robots_favorite_insight, say).
+placeholder_text(discussion_favorites, robots_favorite_insight, llm_favorite_insight).
 
 
 

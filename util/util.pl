@@ -299,13 +299,16 @@ is_nested_list(Canditate):- atom_chars(Canditate, ['[' | _]).
 delete_minidialogs(MinidialogsList, [H | Minidialog], NewMinidialogsList) :- delete(MinidialogsList, H, IntermidiateList), delete_minidialogs(IntermidiateList, Minidialog, NewMinidialogsList), !.
 delete_minidialogs(MinidialogsList, [H | []], NewMinidialogsList):- delete(MinidialogsList, H, NewMinidialogsList), !.
 
-% Text generation
+% Text generation: Math
 generate_text_from_source(math_correct_acknowledge, SelectedText) :- findall(Text, math_correct_acknowledge(Text), Texts), random_select(SelectedText, Texts, _).
 generate_text_from_source(math_correct_praise, SelectedText) :- findall(Text, math_correct_praise(Text), Texts), random_select(SelectedText, Texts, _).
 generate_text_from_source(math_incorrect, SelectedText) :- findall(Text, math_incorrect(Text), Texts), random_select(SelectedText, Texts, _).
 generate_text_from_source(math_no_answer, SelectedText) :- findall(Text, math_no_answer(Text), Texts), random_select(SelectedText, Texts, _).
 generate_text_from_source(math_move_on, SelectedText) :- findall(Text, math_move_on(Text), Texts), random_select(SelectedText, Texts, _).
 generate_text_from_source(math_incorrect_after_hint, SelectedText) :- findall(Text, math_incorrect_after_hint(Text), Texts), random_select(SelectedText, Texts, _).
+% Text generation: Bookworm
+generate_text_from_source(book_general_reading_tips, SelectedText) :- findall(Text, book_general_reading_tips(Text), Texts), random_select(SelectedText, Texts, _).
+
 
 % Session pruning
 excludePrunning(Minidialog) :- atom_string(Minidialog, MDS), split_string(MDS, "_", "", ["math" | _]).
