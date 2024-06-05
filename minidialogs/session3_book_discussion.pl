@@ -106,12 +106,15 @@ next(book_discussion_opinion, s7y1, "true", s8y).
 
 move(book_discussion_opinion, s8y, question).
 moveConfig(book_discussion_opinion, s8y, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_opinion]).
-text(book_discussion_opinion, s8y, "Waarom vind je dat interessant?").
+text(book_discussion_opinion, s8y, "Waarom vind je dat interessant? Je mag op mijn teen drukken als je klaar bent.").
+leds(book_discussion_opinion, s8y, direct, ["RightFootLeds"], ["green"]).
+moveConfig(book_discussion_opinion, s8y, [eventListener=['true'='RightBumperPressed']]).
 next(book_discussion_opinion, s8y, "success", s9y).
 next(book_discussion_opinion, s8y, "fail", s9y).
 
 move(book_discussion_opinion, s9y, say).
 text(book_discussion_opinion, s9y, "Ik snap wat je bedoelt.").
+leds(book_discussion_opinion, s9y, reset).
 next(book_discussion_opinion, s9y, "true", s10y).
 
 move(book_discussion_opinion, s10y, say).
