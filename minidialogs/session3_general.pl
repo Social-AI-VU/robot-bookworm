@@ -8,7 +8,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 minidialog(greeting_3, [type=functional, function=greeting]).
 move(greeting_3, s1, say).
-text(greeting_3, s1, "Hallo %first_name% !").
+text(greeting_3, s1, "Hallo %first_name% ! Hier komt onze geheime begroeting.").
 next(greeting_3, s1, "true", s2).
 
 move(greeting_3, s2, say).
@@ -21,8 +21,7 @@ text(greeting_3, s3, "Leuk je weer te zien!").
 next(greeting_3, s3, "true", s4).
 
 move(greeting_3, s4, say).
-text(greeting_3, s4, "We hebben veel te bespreken, laten we snel beginnen.").
-
+text(greeting_3, s4, "Ik heb veel zin in ons gesprek. We hebben veel te bespreken, laten we lekker beginnen!").
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% 	          General book discussion	   	   %%%
