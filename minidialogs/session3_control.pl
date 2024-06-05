@@ -302,6 +302,7 @@ next(youtubefilmpjes, s9, "fail", s10).
 
 move(youtubefilmpjes, s10, say).
 text(youtubefilmpjes, s10, "Oké, te gek!").
+anim(youtubefilmpjes, s10, file, 'resources/gestures/head_up.json').
 next(youtubefilmpjes, s10, "true", s11).
 
 move(youtubefilmpjes, s11, say).
