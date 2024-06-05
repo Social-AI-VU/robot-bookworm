@@ -247,9 +247,9 @@ move(book_discussion_humor, s6, say).
 text(book_discussion_humor, s6, "Flauw hè. Maar nog even over het boek").
 next(book_discussion_humor, s6, "true", s7_0).
 
-move(book_discussion_humor, s7_o, say).
-text(book_discussion_humor, s7_o, "Ik ga nog iets vragen, en druk op mijn teen als je klaar bent met vertellen.").
-next(book_discussion_humor, s7_o, "true", s7).
+move(book_discussion_humor, s7_0, say).
+text(book_discussion_humor, s7_0, "Ik ga nog iets vragen, en druk op mijn teen als je klaar bent met vertellen.").
+next(book_discussion_humor, s7_0, "true", s7).
 
 move(book_discussion_humor, s7, question).
 moveConfig(book_discussion_humor, s7, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_discussion_content_2]).
