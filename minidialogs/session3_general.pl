@@ -30,7 +30,7 @@ text(greeting_3, s4, "We hebben veel te bespreken, laten we snel beginnen.").
 
 minidialog(book_discussion_intro, [type=book, function=books]).
 move(book_discussion_intro, s1, say).
-text(book_discussion_intro, s1, "Vorige keer heb je een speciale boekenlegger gekregen.").
+text(book_discussion_intro, s1, "Vorige keer heb je een boek en een speciale boekenlegger gekregen.").
 next(book_discussion_intro, s1, "true", s2).
 
 move(book_discussion_intro, s2, question).
