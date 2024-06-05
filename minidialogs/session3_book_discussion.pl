@@ -84,18 +84,20 @@ move(book_discussion_opinion, s5y, say).
 placeholder_text(book_discussion_opinion, s5y, llm_book_opinion).
 next(book_discussion_opinion, s5y, "true", s6y).
 
-move(book_discussion_opinion, s6y, question).
-moveConfig(book_discussion_opinion, s6y, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_opinion]).
-text(book_discussion_opinion, s6y, "En jij %first_name%, welk deel van het boek vind jij bijzonder interessant?").
-next(book_discussion_opinion, s6y, "success", s7y).
-next(book_discussion_opinion, s6y, "fail", s7y).
+move(book_discussion_opinion, s6y, say).
+text(book_discussion_opinion, s6y, "Nou, ik ben ook erg benieuwd naar je mening. Ik ga aandachtig luisteren. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
+next(book_discussion_opinion, s6y, "true", s6y_q).
 
-move(book_discussion_opinion, s7y, say).
-text(book_discussion_opinion, s7y, "Neem je tijd als je wilt nadenken. Ik luister aandachtig. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
-moveConfig(book_discussion_opinion, s7y, [eventListener=['true'='RightBumperPressed']]).
-%this adds "FaceLeds" and "green" to the two lists of the leds command that is already there.
-leds(book_discussion_opinion, s7y, direct, ["RightFootLeds", "FaceLeds"], ["green", "green"]).
-next(book_discussion_opinion,  s7y, "true",  s7y1).
+move(book_discussion_opinion, s6y_q, question).
+moveConfig(book_discussion_opinion, s6y_q, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_opinion]).
+text(book_discussion_opinion, s6y_q, "En jij %first_name%, welk deel van het boek vind jij bijzonder interessant? ").
+next(book_discussion_opinion, s6y_q, "success", s6y_toe).
+next(book_discussion_opinion, s6y_q, "fail", s6y_toe).
+
+move(book_discussion_opinion, s6y_toe, say).
+leds(book_discussion_opinion, s6y_toe, direct, ["RightFootLeds"], ["green"]).
+moveConfig(book_discussion_opinion, s6y_toe, [eventListener=['true'='RightBumperPressed']]).
+next(book_discussion_opinion, s6y_toe, "true", s7y1).
 
 move(book_discussion_opinion, s7y1, say).
 text(book_discussion_opinion, s7y1, "Bizar!").
@@ -132,16 +134,14 @@ next(book_discussion_opinion, s5n, "true", s6n).
 
 move(book_discussion_opinion, s6n, question).
 moveConfig(book_discussion_opinion, s6n, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_opinion]).
-text(book_discussion_opinion, s6n, "Waarom vind je dat deel van het boek aansprekend?").
+text(book_discussion_opinion, s6n, "Waarom vind je dat deel van het boek aansprekend? Ik ga aandachtig luisteren. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
 next(book_discussion_opinion, s6n, "success", s7n).
 next(book_discussion_opinion, s6n, "fail", s7n).
 
 move(book_discussion_opinion, s7n, say).
-text(book_discussion_opinion, s7n, "Neem je tijd als je wilt nadenken. Ik luister aandachtig. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
+leds(book_discussion_opinion, s7n, direct, ["RightFootLeds"], ["green"]).
 moveConfig(book_discussion_opinion, s7n, [eventListener=['true'='RightBumperPressed']]).
-%this adds "FaceLeds" and "green" to the two lists of the leds command that is already there.
-leds(book_discussion_opinion, s7n, direct, ["RightFootLeds", "FaceLeds"], ["green", "green"]).
-next(book_discussion_opinion,  s7n, "true",  s7n_2).
+next(book_discussion_opinion, s7n, "true", s7n_2).
 
 move(book_discussion_opinion, s7n_2, say).
 text(book_discussion_opinion, s7n_2, "Ik snap wat je bedoelt.").
@@ -167,20 +167,22 @@ minidialog(book_discussion_interest, [type=placeholder]).
 
 move(book_discussion_interest, s1, say).
 placeholder_text(book_discussion_interest, s1, llm_interest_observation).
-next(book_discussion_interest, s1, "true", s2).
+next(book_discussion_interest, s1, "true", s2_0).
+
+move(book_discussion_interest, s2_0, say).
+text(book_discussion_interest, s2_0, "En nog een vraagje voor je. Ik ga aandachtig luisteren. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
+next(book_discussion_interest, s2_0, "true", s2).
 
 move(book_discussion_interest, s2, question).
 moveConfig(book_discussion_interest, s2, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_discussion_interest]).
 placeholder_text(book_discussion_interest, s2, llm_interest_question).
-next(book_discussion_interest, s2, "success", s2a).
+next(book_discussion_interest, s2, "success", s2_toe).
 next(book_discussion_interest, s2, "fail", s3f).
 
-move(book_discussion_interest, s2a, say).
-text(book_discussion_interest, s2a, "Neem je tijd als je wilt nadenken. Ik luister aandachtig. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
-moveConfig(book_discussion_interest, s2a, [eventListener=['true'='RightBumperPressed']]).
-%this adds "FaceLeds" and "green" to the two lists of the leds command that is already there.
-leds(book_discussion_interest, s2a, direct, ["RightFootLeds", "FaceLeds"], ["green", "green"]).
-next(book_discussion_interest,  s2a, "true",  s3).
+move(book_discussion_interest, s2_toe, say).
+leds(book_discussion_interest, s2_toe, direct, ["RightFootLeds"], ["green"]).
+moveConfig(book_discussion_interest, s2_toe, [eventListener=['true'='RightBumperPressed']]).
+next(book_discussion_interest, s2_toe, "true", s3).
 
 move(book_discussion_interest, s3, say).
 text(book_discussion_interest, s3, "Wat goed om te weten joh.").
@@ -192,7 +194,7 @@ text(book_discussion_interest, s3f, "Oke!").
 next(book_discussion_interest, s3, "true", s4).
 
 move(book_discussion_interest, s4, say).
-text(book_discussion_interest, s4, "En wat betreft het boek").
+text(book_discussion_interest, s4, "En wat betreft het boek. Mag je weer mijn teen drukken als je klaar bent met vertellen.").
 next(book_discussion_interest, s4, "true", s5).
 
 move(book_discussion_interest, s5, question).
@@ -202,10 +204,8 @@ next(book_discussion_interest, s5, "success", s6).
 next(book_discussion_interest, s5, "fail", s6).
 
 move(book_discussion_interest, s6, say).
-text(book_discussion_interest, s6, "Neem je tijd als je wilt nadenken. Ik luister aandachtig. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
+leds(book_discussion_interest, s6, direct, ["RightFootLeds"], ["green"]).
 moveConfig(book_discussion_interest, s6, [eventListener=['true'='RightBumperPressed']]).
-%this adds "FaceLeds" and "green" to the two lists of the leds command that is already there.
-leds(book_discussion_interest, s6, direct, ["RightFootLeds", "FaceLeds"], ["green", "green"]).
 next(book_discussion_interest,  s6, "true",  s6a).
 
 move(book_discussion_interest, s6a, say).
@@ -245,20 +245,22 @@ next(book_discussion_humor, s5, "true", s6).
 
 move(book_discussion_humor, s6, say).
 text(book_discussion_humor, s6, "Flauw hè. Maar nog even over het boek").
-next(book_discussion_humor, s6, "true", s7).
+next(book_discussion_humor, s6, "true", s7_0).
+
+move(book_discussion_humor, s7_o, say).
+text(book_discussion_humor, s7_o, "Ik ga nog iets vragen, en druk op mijn teen als je klaar bent met vertellen.").
+next(book_discussion_humor, s7_o, "true", s7).
 
 move(book_discussion_humor, s7, question).
 moveConfig(book_discussion_humor, s7, [type=openend, context='answer_open', inputModality=[speech=1], umVariable=child_book_discussion_content_2]).
 placeholder_text(book_discussion_humor, s7, llm_content_question_2).
-next(book_discussion_humor, s7, "success", s8).
-next(book_discussion_humor, s7, "fail", s8).
+next(book_discussion_humor, s7, "success", s8toe).
+next(book_discussion_humor, s7, "fail", s8toe).
 
-move(book_discussion_humor, s8, say).
-text(book_discussion_humor, s8, "Neem je tijd als je wilt nadenken. Ik luister aandachtig. En als je klaar bent met vertellen, kun je op mijn teen drukken onder het groene lampje.").
-moveConfig(book_discussion_humor, s8, [eventListener=['true'='RightBumperPressed']]).
-%this adds "FaceLeds" and "green" to the two lists of the leds command that is already there.
-leds(book_discussion_humor, s8, direct, ["RightFootLeds", "FaceLeds"], ["green", "green"]).
-next(book_discussion_humor,  s8, "true",  s8a).
+move(book_discussion_humor, s8toe, say).
+leds(book_discussion_humor, s8toe, direct, ["RightFootLeds"], ["green"]).
+moveConfig(book_discussion_humor, s8toe, [eventListener=['true'='RightBumperPressed']]).
+next(book_discussion_humor, s8toe, "true", s8a).
 
 move(book_discussion_humor, s8a, say).
 text(book_discussion_humor, s8a, "Bizar!").
