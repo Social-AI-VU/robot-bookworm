@@ -100,7 +100,7 @@ next(discussion_favorites, s7fiction_yes, "fail", s8fiction_yes).
 
 move(discussion_favorites, s8fiction_yes, say).
 text(discussion_favorites, s8fiction_yes, "Grappig hè? Het is geweldig dat je dat moment zo grappig vond. Humor maakt een verhaal zoveel leuker.").
-next(discussion_favorites, s8fiction_yes, "true", s8fiction_tell_joke).
+next(discussion_favorites, s8fiction_yes, "true", s8fiction_joke_transition).
 
 move(discussion_favorites, s7fiction_no, say).
 text(discussion_favorites, s7fiction_no, "Dat geeft niet. Mag ik je vertellen wat ik grappig vond?").
