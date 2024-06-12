@@ -97,7 +97,14 @@ next(book_discussion_opinion, s6y_q, "fail", s6y_toe).
 move(book_discussion_opinion, s6y_toe, say).
 leds(book_discussion_opinion, s6y_toe, direct, ["RightFootLeds"], ["green"]).
 moveConfig(book_discussion_opinion, s6y_toe, [eventListener=['true'='RightBumperPressed']]).
-next(book_discussion_opinion, s6y_toe, "true", s7y1).
+next(book_discussion_opinion, s6y_toe, "true", s6y_c).
+
+move(book_discussion_opinion, s6y_c, continuator).
+next(book_discussion_opinion, s6y_c, [[umVariable=child_book_opinion , filter=green, values=["weet ik niet", "ik weet het niet", "ik weet niet", "weet it het niet", "geen idee", "weet ik echt niet", "dat weet ik niet", "ik ben niet zeker", "ik ben er niet zeker van", "weet ik niet zeker", "geen flauw idee", "ik heb geen idee", "geen benul", "weet het niet precies", "ik weet het echt niet"]]], s6y_dontknow). % filter=green means match. filter=red means anything but "
+next(book_discussion_opinion, s6y_c, "true", s7y1). % default fallback
+
+move(book_discussion_opinion, s6y_dontknow, say).
+text(book_discussion_opinion, s6y_dontknow, "Geen zorgen, soms is het ook lastig om zoiets te weten. Maar ik zou het echt leuk vinden als je voor de volgende vragen probeert wel iets te bedenken. Bij mij zijn er geen foute antwoorden en ik ben heel benieuwd naar jouw gedachten. En nu, gaan we lekker door.").
 
 move(book_discussion_opinion, s7y1, say).
 text(book_discussion_opinion, s7y1, "Bizar!").
@@ -209,7 +216,15 @@ next(book_discussion_interest, s5, "fail", s6).
 move(book_discussion_interest, s6, say).
 leds(book_discussion_interest, s6, direct, ["RightFootLeds"], ["green"]).
 moveConfig(book_discussion_interest, s6, [eventListener=['true'='RightBumperPressed']]).
-next(book_discussion_interest,  s6, "true",  s6a).
+next(book_discussion_interest,  s6, "true",  s6_c).
+
+move(book_discussion_interest, s6_c, continuator).
+next(book_discussion_interest, s6_c, [[umVariable=child_book_discussion_content_1 , filter=green, values=["weet ik niet", "ik weet het niet", "ik weet niet", "weet it het niet", "geen idee", "weet ik echt niet", "dat weet ik niet", "ik ben niet zeker", "ik ben er niet zeker van", "weet ik niet zeker", "geen flauw idee", "ik heb geen idee", "geen benul", "weet het niet precies", "ik weet het echt niet"]]], s6y_dontknow).
+next(book_discussion_interest, s6_c, "true", s6a). % default fallback
+
+move(book_discussion_interest, s6y_dontknow, say).
+leds(book_discussion_interest, s6y_dontknow, reset).
+text(book_discussion_interest, s6y_dontknow, "Oke.").
 
 move(book_discussion_interest, s6a, say).
 text(book_discussion_interest, s6a, "Bizar!").
@@ -263,7 +278,15 @@ next(book_discussion_humor, s7, "fail", s8toe).
 move(book_discussion_humor, s8toe, say).
 leds(book_discussion_humor, s8toe, direct, ["RightFootLeds"], ["green"]).
 moveConfig(book_discussion_humor, s8toe, [eventListener=['true'='RightBumperPressed']]).
-next(book_discussion_humor, s8toe, "true", s8a).
+next(book_discussion_humor, s8toe, "true", s8_c).
+
+move(book_discussion_humor, s8_c, continuator).
+next(book_discussion_humor, s8_c, [[umVariable=child_book_discussion_content_2 , filter=green, values=["weet ik niet", "ik weet het niet", "ik weet niet", "weet it het niet", "geen idee", "weet ik echt niet", "dat weet ik niet", "ik ben niet zeker", "ik ben er niet zeker van", "weet ik niet zeker", "geen flauw idee", "ik heb geen idee", "geen benul", "weet het niet precies", "ik weet het echt niet"]]], s6_dontknow). % filter=green means match. filter=red means anything but
+next(book_discussion_humor, s8_c, "true", s8a). % default fallback
+
+move(book_discussion_humor, s6_dontknow, say).
+leds(book_discussion_humor, s6_dontknow, reset).
+text(book_discussion_humor, s6_dontknow, "Helemaal goed.").
 
 move(book_discussion_humor, s8a, say).
 text(book_discussion_humor, s8a, "Bizar!").
