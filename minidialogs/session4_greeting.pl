@@ -4,8 +4,10 @@
 minidialog(greeting_4, [type=book, function=chat]).
 
 move(greeting_4, s1, say).
-text(greeting_4, s1, "Hallo daar! Wat fijn om je weer te zien.").
+text(greeting_4, s1, "Hallo %first_name% ! Wat fijn om je weer te zien.").
 next(greeting_4, s1, "true", s2).
+
+%TODO add the handshake
 
 move(greeting_4, s2, say).
 text(greeting_4, s2, "Vandaag is een bijzondere dag, want dit is onze laatste boekgesprek.").

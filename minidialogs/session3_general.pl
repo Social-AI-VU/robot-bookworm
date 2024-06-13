@@ -79,7 +79,7 @@ next(book_discussion_intro, s10, "success", s11).
 next(book_discussion_intro, s10, "fail", s11).
 
 move(book_discussion_intro, s11, say).
-text(book_discussion_intro, s11, "Bedankt voor het delen! Dat is heel nuttig om te weten, want ik probeer altijd van alles te leren, en te verbeteren.").
+text(book_discussion_intro, s11, "Dat is heel nuttig om te weten, want ik probeer altijd van alles te leren, en te verbeteren.").
 
  
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

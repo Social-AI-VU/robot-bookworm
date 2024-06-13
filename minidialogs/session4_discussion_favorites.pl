@@ -6,7 +6,7 @@
 
 minidialog(discussion_favorites, [type=placeholder]).
 move(discussion_favorites, s1, say).
-text(discussion_favorites,  s1, "Last session for conclusion.").
+text(discussion_favorites,  s1, "Ik wil graag voor even over onze boekje kletsen.").
 next(discussion_favorites,  s1, "true",  s2).
 
 move(discussion_favorites, s2, continuator).
@@ -63,6 +63,7 @@ moveConfig(discussion_favorites, s4fiction, [type=openend, context='answer_open'
 text(discussion_favorites, s4fiction, "Welk moment in het boek vond je bijzonder boeiend?").
 next(discussion_favorites, s4fiction, "success", s4fiction_1).
 next(discussion_favorites, s4fiction, "fail", s4fiction_1).
+%TODO add listening and button
 
 move(discussion_favorites, s4fiction_1, say).
 text(discussion_favorites, s4fiction_1, "Aha, dat klinkt als een moment dat echt indruk heeft gemaakt!").
@@ -96,11 +97,11 @@ moveConfig(discussion_favorites, s7fiction_yes, [type=openend, context='answer_o
 text(discussion_favorites, s7fiction_yes, "Dat is leuk! Vertel, welk moment was dat?").
 next(discussion_favorites, s7fiction_yes, "success", s8fiction_yes).
 next(discussion_favorites, s7fiction_yes, "fail", s8fiction_yes).
-
+%TODO add listening and button
 
 move(discussion_favorites, s8fiction_yes, say).
 text(discussion_favorites, s8fiction_yes, "Grappig hè? Het is geweldig dat je dat moment zo grappig vond. Humor maakt een verhaal zoveel leuker.").
-next(discussion_favorites, s8fiction_yes, "true", s8fiction_tell_joke).
+next(discussion_favorites, s8fiction_yes, "true", s8fiction_joke_transition).
 
 move(discussion_favorites, s7fiction_no, say).
 text(discussion_favorites, s7fiction_no, "Dat geeft niet. Mag ik je vertellen wat ik grappig vond?").
@@ -199,7 +200,7 @@ next(discussion_favorites, s8nonfiction_joke_transition, "true", tell_joke).
 
 %%%%%%%%%%%              Both          %%%%%%%%%%%%%%%%%%%%%%%%%%
 % Humor
-move(discussion_favorites, tell_joke, say).
+move(discussion_favorites, tell_joke, question).
 moveConfig(discussion_favorites, tell_joke, [type=openend, context='answer_open', inputModality=[speech=1]]).
 placeholder_text(discussion_favorites, tell_joke, llm_joke_question).
 next(discussion_favorites, tell_joke, "success", tell_joke_3).

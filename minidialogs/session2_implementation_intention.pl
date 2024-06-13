@@ -365,6 +365,7 @@ next(implementation_intention_control,  s20, "true",  s21).
 
 move(implementation_intention_control, s21, say).
 text(implementation_intention_control,  s21, "Dan begint het Leeskompas.").
+anim(implementation_intention_control, s21, file, "resources/gestures/head_up.json").
 next(implementation_intention_control,  s21, "true",  s22).
 
 move(implementation_intention_control, s22, say).
